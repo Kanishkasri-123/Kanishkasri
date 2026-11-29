@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Code, Terminal, Database, CheckCircle, ArrowRight, Briefcase, Sparkles, Star, Phone, X, Layers, Target, Trophy, Users, BookOpen, Clock, BadgeCheck, Zap, Laptop, ShieldCheck, TrendingUp, Info } from 'lucide-react';
-import { courses as rawCourses, jobOffers } from '../../data/mockData';
-import { useUI } from '../../context/UIContext';
+import { Code, Terminal, Database, CheckCircle, ArrowRight, Briefcase, Sparkles, Star, Phone, X, Layers, Target, Trophy, Users, BookOpen, Clock, BadgeCheck, Zap, Laptop, ShieldCheck, TrendingUp, Info, CreditCard } from 'lucide-react';
+import { courses as rawCourses, jobOffers, ENROLLMENT_FEE_INR } from '../../data/mockData';
+import { useUI } from '../../context/useUI';
 import api from '../../api/client';
 
 // Detailed data per course including descriptive paragraphs
@@ -160,8 +160,13 @@ const ITServices = () => {
                                                 <div className="flex items-center gap-1.5 text-amber-500 font-bold text-sm">
                                                     <Star size={14} fill="currentColor" /> {course.rating} <span className="text-gray-400 font-medium ml-1 text-xs">({course.reviews} Students)</span>
                                                 </div>
-                                                <div className="flex items-center gap-1.5 text-gray-400 font-semibold text-xs">
-                                                    <Clock size={13} /> {course.duration}
+                                                <div className="flex items-center gap-2 text-xs">
+                                                    <span className="flex items-center gap-1 text-gray-400 font-semibold">
+                                                        <Clock size={13} /> {course.duration}
+                                                    </span>
+                                                    <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100 font-bold">
+                                                        ₹{course.priceInr ?? ENROLLMENT_FEE_INR} Fee
+                                                    </span>
                                                 </div>
                                             </div>
 
@@ -205,18 +210,36 @@ const ITServices = () => {
                                                 </div>
                                             </div>
 
-                                            <div className="flex flex-col sm:flex-row gap-2">
+                                            <div className="flex flex-wrap gap-2">
                                                 <button
+                                                    type="button"
+                                                    onClick={() => openServiceModal(
+                                                        'it-checkout',
+                                                        `Enroll: ${course.title}`,
+                                                        false,
+                                                        {
+                                                            courseId: course.id,
+                                                            amountInr: course.priceInr ?? ENROLLMENT_FEE_INR,
+                                                            courseTitle: course.title,
+                                                        }
+                                                    )}
+                                                    className="px-5 py-2.5 bg-blue-600 text-white rounded-xl font-bold text-sm hover:bg-indigo-700 transition-all shadow-lg shadow-blue-100 flex items-center justify-center gap-1.5"
+                                                >
+                                                    <CreditCard size={14} /> Enroll & Pay ₹{course.priceInr ?? ENROLLMENT_FEE_INR}
+                                                </button>
+                                                <button
+                                                    type="button"
                                                     onClick={() => toggleDetails(course.id)}
-                                                    className={`px-5 py-2.5 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-1.5 border-2 ${expandedCourse === course.id ? 'bg-gray-100 border-gray-200 text-gray-600' : 'bg-white border-blue-600 text-blue-600 hover:bg-blue-50'}`}
+                                                    className={`px-4 py-2.5 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-1.5 border-2 ${expandedCourse === course.id ? 'bg-gray-100 border-gray-200 text-gray-600' : 'bg-white border-blue-600 text-blue-600 hover:bg-blue-50'}`}
                                                 >
                                                     {expandedCourse === course.id ? 'Hide Details' : 'View Syllabus'} <BookOpen size={14} />
                                                 </button>
                                                 <button
+                                                    type="button"
                                                     onClick={openEnrollment}
-                                                    className="px-5 py-2.5 bg-blue-600 text-white rounded-xl font-bold text-sm hover:bg-gray-900 transition-all shadow-lg shadow-blue-100 flex items-center justify-center gap-1.5"
+                                                    className="px-4 py-2.5 bg-gray-900 text-white rounded-xl font-bold text-sm hover:bg-blue-600 transition-all flex items-center justify-center gap-1.5"
                                                 >
-                                                    Apply Now <ArrowRight size={14} />
+                                                    Enquire <ArrowRight size={14} />
                                                 </button>
                                             </div>
 

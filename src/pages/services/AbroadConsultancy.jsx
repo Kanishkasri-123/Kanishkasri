@@ -1,7 +1,45 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Plane, GraduationCap, Briefcase, FileCheck, ArrowRight, Sparkles, Globe, Award, BookOpen, Star, Search, CheckCircle, X } from 'lucide-react';
-import { useUI } from '../../context/UIContext';
+import { useUI } from '../../context/useUI';
+
+const EXAM_COLOR_CLASSES = {
+    blue: {
+        cardHover: 'hover:border-blue-200',
+        title: 'text-blue-600',
+        iconBox: 'bg-blue-50 text-blue-600',
+        dot: 'bg-blue-400',
+        button: 'bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white',
+    },
+    purple: {
+        cardHover: 'hover:border-purple-200',
+        title: 'text-purple-600',
+        iconBox: 'bg-purple-50 text-purple-600',
+        dot: 'bg-purple-400',
+        button: 'bg-purple-50 text-purple-600 hover:bg-purple-600 hover:text-white',
+    },
+    indigo: {
+        cardHover: 'hover:border-indigo-200',
+        title: 'text-indigo-600',
+        iconBox: 'bg-indigo-50 text-indigo-600',
+        dot: 'bg-indigo-400',
+        button: 'bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white',
+    },
+    emerald: {
+        cardHover: 'hover:border-emerald-200',
+        title: 'text-emerald-600',
+        iconBox: 'bg-emerald-50 text-emerald-600',
+        dot: 'bg-emerald-400',
+        button: 'bg-emerald-50 text-emerald-600 hover:bg-emerald-600 hover:text-white',
+    },
+    teal: {
+        cardHover: 'hover:border-teal-200',
+        title: 'text-teal-600',
+        iconBox: 'bg-teal-50 text-teal-600',
+        dot: 'bg-teal-400',
+        button: 'bg-teal-50 text-teal-600 hover:bg-teal-600 hover:text-white',
+    },
+};
 
 const examsData = [
     {
@@ -372,51 +410,54 @@ const AbroadConsultancy = () => {
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                            {examsData.map((exam, idx) => (
-                                <div key={idx} className={`bg-white rounded-[2rem] p-8 shadow-lg border border-gray-100 hover:border-${exam.color}-200 transition-colors group flex flex-col`}>
-                                    <div className="flex justify-between items-start mb-6">
-                                        <div>
-                                            <h3 className={`text-2xl font-bold text-${exam.color}-600 font-display`}>{exam.name}</h3>
-                                            <p className="text-xs text-gray-400 font-bold uppercase tracking-tight">{exam.fullName}</p>
+                            {examsData.map((exam, idx) => {
+                                const palette = EXAM_COLOR_CLASSES[exam.color] || EXAM_COLOR_CLASSES.blue;
+                                return (
+                                    <div key={idx} className={`bg-white rounded-[2rem] p-8 shadow-lg border border-gray-100 ${palette.cardHover} transition-colors group flex flex-col`}>
+                                        <div className="flex justify-between items-start mb-6">
+                                            <div>
+                                                <h3 className={`text-2xl font-bold ${palette.title} font-display`}>{exam.name}</h3>
+                                                <p className="text-xs text-gray-400 font-bold uppercase tracking-tight">{exam.fullName}</p>
+                                            </div>
+                                            <div className={`w-12 h-12 rounded-2xl ${palette.iconBox} flex items-center justify-center`}>
+                                                <BookOpen size={24} />
+                                            </div>
                                         </div>
-                                        <div className={`w-12 h-12 rounded-2xl bg-${exam.color}-50 text-${exam.color}-600 flex items-center justify-center`}>
-                                            <BookOpen size={24} />
-                                        </div>
-                                    </div>
-                                    
-                                    <p className="text-gray-600 text-sm mb-6 leading-relaxed flex-grow">{exam.description}</p>
-                                    
-                                    <div className="grid grid-cols-2 gap-4 mb-8">
-                                        <div className="space-y-2">
-                                            <h4 className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Test Format</h4>
-                                            <ul className="space-y-1">
-                                                {exam.testFormat.slice(0, 3).map((f, i) => (
-                                                    <li key={i} className="text-xs text-gray-600 flex items-center gap-1.5">
-                                                        <div className={`w-1 h-1 rounded-full bg-${exam.color}-400`}></div> {f}
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        </div>
-                                        <div className="space-y-2">
-                                            <h4 className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Key Details</h4>
-                                            <ul className="space-y-1">
-                                                {exam.details.slice(0, 3).map((d, i) => (
-                                                    <li key={i} className="text-xs text-gray-600 flex items-center gap-1.5">
-                                                        <div className={`w-1 h-1 rounded-full bg-${exam.color}-400`}></div> {d}
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        </div>
-                                    </div>
 
-                                    <button 
-                                        onClick={() => openServiceModal('exams', `Enquiry: ${exam.name}`)}
-                                        className={`w-full py-3 bg-${exam.color}-50 text-${exam.color}-600 rounded-xl font-bold hover:bg-${exam.color}-600 hover:text-white transition-all text-sm`}
-                                    >
-                                        View Details
-                                    </button>
-                                </div>
-                            ))}
+                                        <p className="text-gray-600 text-sm mb-6 leading-relaxed flex-grow">{exam.description}</p>
+
+                                        <div className="grid grid-cols-2 gap-4 mb-8">
+                                            <div className="space-y-2">
+                                                <h4 className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Test Format</h4>
+                                                <ul className="space-y-1">
+                                                    {exam.testFormat.slice(0, 3).map((f, i) => (
+                                                        <li key={i} className="text-xs text-gray-600 flex items-center gap-1.5">
+                                                            <div className={`w-1 h-1 rounded-full ${palette.dot}`}></div> {f}
+                                                        </li>
+                                                    ))}
+                                                </ul>
+                                            </div>
+                                            <div className="space-y-2">
+                                                <h4 className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Key Details</h4>
+                                                <ul className="space-y-1">
+                                                    {exam.details.slice(0, 3).map((d, i) => (
+                                                        <li key={i} className="text-xs text-gray-600 flex items-center gap-1.5">
+                                                            <div className={`w-1 h-1 rounded-full ${palette.dot}`}></div> {d}
+                                                        </li>
+                                                    ))}
+                                                </ul>
+                                            </div>
+                                        </div>
+
+                                        <button
+                                            onClick={() => openServiceModal('exams', `Enquiry: ${exam.name}`)}
+                                            className={`w-full py-3 ${palette.button} rounded-xl font-bold transition-all text-sm`}
+                                        >
+                                            View Details
+                                        </button>
+                                    </div>
+                                );
+                            })}
                         </div>
                     </motion.div>
                 )}

@@ -1,3 +1,5 @@
+export const ENROLLMENT_FEE_INR = 499;
+
 export const courses = [
     {
         id: 1,
@@ -5,6 +7,7 @@ export const courses = [
         tech: ["React", "Node.js", "MongoDB", "Express"],
         duration: "6 Months",
         level: "Beginner to Advanced",
+        priceInr: ENROLLMENT_FEE_INR,
         rating: 4.8,
         reviews: 124,
         image: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?q=80&w=2070&auto=format&fit=crop"
@@ -15,6 +18,7 @@ export const courses = [
         tech: ["AWS", "Docker", "Kubernetes", "Terraform"],
         duration: "4 Months",
         level: "Intermediate",
+        priceInr: ENROLLMENT_FEE_INR,
         rating: 4.9,
         reviews: 89,
         image: "/images/it/cloud-devops.png"
@@ -25,6 +29,7 @@ export const courses = [
         tech: ["Python", "TensorFlow", "Pandas", "Scikit-learn"],
         duration: "5 Months",
         level: "Advanced",
+        priceInr: ENROLLMENT_FEE_INR,
         rating: 4.7,
         reviews: 156,
         image: "/images/it/ai-data.png"
@@ -35,6 +40,7 @@ export const courses = [
         tech: ["Ethical Hacking", "Network Security", "Linux", "Python"],
         duration: "6 Months",
         level: "Intermediate - Advanced",
+        priceInr: ENROLLMENT_FEE_INR,
         rating: 4.8,
         reviews: 94,
         image: "/images/it/cyber-security.png"
@@ -45,6 +51,7 @@ export const courses = [
         tech: ["Flutter", "Dart", "Firebase", "iOS/Android"],
         duration: "4 Months",
         level: "Beginner",
+        priceInr: ENROLLMENT_FEE_INR,
         rating: 4.6,
         reviews: 210,
         image: "/images/it/mobile-dev.png"
@@ -55,6 +62,7 @@ export const courses = [
         tech: ["Figma", "Adobe XD", "Prototyping", "User Research"],
         duration: "3 Months",
         level: "Beginner",
+        priceInr: ENROLLMENT_FEE_INR,
         rating: 4.9,
         reviews: 340,
         image: "/images/it/ui-ux.png"
@@ -65,6 +73,7 @@ export const courses = [
         tech: ["SSIS", "SSRS", "SSAS", "SQL Server"],
         duration: "2 Months (Fast-Track)",
         level: "Intermediate",
+        priceInr: ENROLLMENT_FEE_INR,
         rating: 4.7,
         reviews: 98,
         image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop"
@@ -75,6 +84,7 @@ export const courses = [
         tech: ["Power BI Desktop", "DAX", "Power Query", "Data Modeling"],
         duration: "2 Months (Fast-Track)",
         level: "Beginner to Advanced",
+        priceInr: ENROLLMENT_FEE_INR,
         rating: 4.9,
         reviews: 215,
         image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2015&auto=format&fit=crop"
@@ -85,6 +95,7 @@ export const courses = [
         tech: ["Microsoft Azure", "AWS", "Cloud Architecture", "DevOps"],
         duration: "2 Months (Fast-Track)",
         level: "Intermediate",
+        priceInr: ENROLLMENT_FEE_INR,
         rating: 4.8,
         reviews: 173,
         image: "https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?q=80&w=2070&auto=format&fit=crop"
@@ -95,6 +106,7 @@ export const courses = [
         tech: ["Apache Spark", "Delta Lake", "PySpark", "MLflow"],
         duration: "2 Months (Fast-Track)",
         level: "Advanced",
+        priceInr: ENROLLMENT_FEE_INR,
         rating: 4.8,
         reviews: 87,
         image: "https://images.unsplash.com/photo-1518186285589-2f7649de83e0?q=80&w=2074&auto=format&fit=crop"
@@ -105,6 +117,7 @@ export const courses = [
         tech: ["Zoho Analytics", "Dashboards", "Reports", "Data Blending"],
         duration: "2 Months (Fast-Track)",
         level: "Beginner",
+        priceInr: ENROLLMENT_FEE_INR,
         rating: 4.6,
         reviews: 64,
         image: "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?q=80&w=2076&auto=format&fit=crop"

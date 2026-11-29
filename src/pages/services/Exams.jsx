@@ -1,7 +1,54 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { BookOpen, GraduationCap, CheckCircle, ArrowRight, Sparkles, Star, Award, Search, Globe } from 'lucide-react';
-import { useUI } from '../../context/UIContext';
+import { useUI } from '../../context/useUI';
+
+const EXAM_STYLES = {
+    blue: {
+        borderHover: 'hover:border-blue-200',
+        bar: 'bg-blue-500',
+        title: 'text-blue-600',
+        badge: 'bg-blue-50 text-blue-600',
+        btn: 'bg-blue-600 hover:bg-blue-700 shadow-blue-100',
+        softBox: 'bg-blue-50/30 border-blue-50',
+        icon: 'text-blue-500',
+        dot: 'bg-blue-400',
+        numBox: 'bg-blue-50 text-blue-600',
+    },
+    purple: {
+        borderHover: 'hover:border-purple-200',
+        bar: 'bg-purple-500',
+        title: 'text-purple-600',
+        badge: 'bg-purple-50 text-purple-600',
+        btn: 'bg-purple-600 hover:bg-purple-700 shadow-purple-100',
+        softBox: 'bg-purple-50/30 border-purple-50',
+        icon: 'text-purple-500',
+        dot: 'bg-purple-400',
+        numBox: 'bg-purple-50 text-purple-600',
+    },
+    indigo: {
+        borderHover: 'hover:border-indigo-200',
+        bar: 'bg-indigo-500',
+        title: 'text-indigo-600',
+        badge: 'bg-indigo-50 text-indigo-600',
+        btn: 'bg-indigo-600 hover:bg-indigo-700 shadow-indigo-100',
+        softBox: 'bg-indigo-50/30 border-indigo-50',
+        icon: 'text-indigo-500',
+        dot: 'bg-indigo-400',
+        numBox: 'bg-indigo-50 text-indigo-600',
+    },
+    emerald: {
+        borderHover: 'hover:border-emerald-200',
+        bar: 'bg-emerald-500',
+        title: 'text-emerald-600',
+        badge: 'bg-emerald-50 text-emerald-600',
+        btn: 'bg-emerald-600 hover:bg-emerald-700 shadow-emerald-100',
+        softBox: 'bg-emerald-50/30 border-emerald-50',
+        icon: 'text-emerald-500',
+        dot: 'bg-emerald-400',
+        numBox: 'bg-emerald-50 text-emerald-600',
+    },
+};
 
 const examsData = [
     {
@@ -125,7 +172,12 @@ const Exams = () => {
             {/* Hero Section */}
             <section className="relative rounded-[2.5rem] margin-x-custom mx-4 md:mx-6 mb-16 overflow-hidden min-h-[500px] flex items-center shadow-2xl shadow-blue-100/50">
                 <div className="absolute inset-0">
-                    <img src="https://images.unsplash.com/photo-1434031211b08-3129f7988cd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Exams Preparation" className="w-full h-full object-cover" />
+                    <img
+                        src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1920&q=80"
+                        onError={(e) => { e.currentTarget.src = '/abroad.png'; }}
+                        alt="Exams Preparation"
+                        className="w-full h-full object-cover"
+                    />
                 </div>
                 
                 <div className="absolute inset-0 bg-gradient-to-r from-blue-950/90 via-blue-900/60 to-transparent"></div>
@@ -198,93 +250,96 @@ const Exams = () => {
                     </div>
 
                     <div className="grid grid-cols-1 gap-12 max-w-5xl mx-auto">
-                        {examsData.map((exam, idx) => (
-                            <motion.div
-                                key={idx}
-                                initial={{ opacity: 0, y: 30 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                className={`bg-white rounded-[2.5rem] overflow-hidden shadow-xl border border-gray-100 group hover:border-${exam.color}-200 transition-all duration-500`}
-                            >
-                                <div className={`h-2 bg-${exam.color}-500 w-full`}></div>
-                                
-                                <div className="p-8 md:p-12">
-                                    <div className="flex flex-col md:flex-row justify-between items-start gap-8 mb-10">
-                                        <div className="flex-1">
-                                            <div className="flex items-center gap-4 mb-4">
-                                                <h3 className={`text-4xl font-bold text-${exam.color}-600 font-display`}>{exam.name}</h3>
-                                                <div className={`px-3 py-1 bg-${exam.color}-50 text-${exam.color}-600 rounded-full text-xs font-bold uppercase tracking-wider`}>
-                                                    Certified Course
+                        {examsData.map((exam, idx) => {
+                            const palette = EXAM_STYLES[exam.color] || EXAM_STYLES.blue;
+                            return (
+                                <motion.div
+                                    key={idx}
+                                    initial={{ opacity: 0, y: 30 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true }}
+                                    className={`bg-white rounded-[2.5rem] overflow-hidden shadow-xl border border-gray-100 group ${palette.borderHover} transition-all duration-500`}
+                                >
+                                    <div className={`h-2 ${palette.bar} w-full`}></div>
+
+                                    <div className="p-8 md:p-12">
+                                        <div className="flex flex-col md:flex-row justify-between items-start gap-8 mb-10">
+                                            <div className="flex-1">
+                                                <div className="flex items-center gap-4 mb-4">
+                                                    <h3 className={`text-4xl font-bold ${palette.title} font-display`}>{exam.name}</h3>
+                                                    <div className={`px-3 py-1 ${palette.badge} rounded-full text-xs font-bold uppercase tracking-wider`}>
+                                                        Certified Course
+                                                    </div>
+                                                </div>
+                                                <p className="text-gray-500 font-medium mb-4 text-sm uppercase tracking-wide">{exam.fullName}</p>
+                                                <p className="text-gray-600 text-lg leading-relaxed">{exam.description}</p>
+                                            </div>
+                                            <div className="w-full md:w-auto">
+                                                <button
+                                                    onClick={() => openServiceModal('exams', `Enroll: ${exam.name}`)}
+                                                    className={`w-full md:w-auto px-8 py-4 ${palette.btn} text-white rounded-2xl font-bold transition-colors shadow-lg flex items-center justify-center gap-2`}
+                                                >
+                                                    Enroll Now <ArrowRight size={18} />
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+                                            <div className={`${palette.softBox} rounded-3xl p-8 border`}>
+                                                <h4 className="font-bold text-gray-900 mb-6 flex items-center gap-2">
+                                                    <CheckCircle size={20} className={palette.icon} /> Who Should Take This
+                                                </h4>
+                                                <p className="text-gray-600 leading-relaxed text-sm mb-8">{exam.whoShouldTake}</p>
+
+                                                <h4 className="font-bold text-gray-900 mb-6 flex items-center gap-2">
+                                                    <Star size={20} className={palette.icon} /> Key Details
+                                                </h4>
+                                                <ul className="space-y-3">
+                                                    {exam.details.map((detail, i) => (
+                                                        <li key={i} className="flex items-start gap-2 text-sm text-gray-600">
+                                                            <div className={`w-1.5 h-1.5 rounded-full ${palette.dot} mt-1.5 shrink-0`}></div>
+                                                            {detail}
+                                                        </li>
+                                                    ))}
+                                                </ul>
+                                            </div>
+
+                                            <div className="space-y-10">
+                                                <div>
+                                                    <h4 className="font-bold text-gray-900 mb-6 flex items-center gap-2">
+                                                        <Search size={20} className={palette.icon} /> Test Format
+                                                    </h4>
+                                                    <ul className="space-y-4">
+                                                        {exam.testFormat.map((format, i) => (
+                                                            <li key={i} className="flex items-start gap-3 bg-white p-4 rounded-2xl border border-gray-50 shadow-sm hover:translate-x-1 transition-transform">
+                                                                <div className={`w-8 h-8 rounded-lg ${palette.numBox} flex items-center justify-center shrink-0`}>
+                                                                    {i + 1}
+                                                                </div>
+                                                                <span className="text-sm text-gray-600 font-medium">{format}</span>
+                                                            </li>
+                                                        ))}
+                                                    </ul>
+                                                </div>
+
+                                                <div>
+                                                    <h4 className="font-bold text-gray-900 mb-6 flex items-center gap-2">
+                                                        <Sparkles size={20} className={palette.icon} /> Preparation Tips
+                                                    </h4>
+                                                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                                        {exam.preparationTips.map((tip, i) => (
+                                                            <li key={i} className="flex items-start gap-2 text-xs text-gray-500 bg-gray-50/50 p-3 rounded-xl">
+                                                                <div className={`w-1 h-1 rounded-full ${palette.dot} mt-1.5 shrink-0`}></div>
+                                                                {tip}
+                                                            </li>
+                                                        ))}
+                                                    </ul>
                                                 </div>
                                             </div>
-                                            <p className="text-gray-500 font-medium mb-4 text-sm uppercase tracking-wide">{exam.fullName}</p>
-                                            <p className="text-gray-600 text-lg leading-relaxed">{exam.description}</p>
-                                        </div>
-                                        <div className="w-full md:w-auto">
-                                            <button 
-                                                onClick={() => openServiceModal('exams', `Enroll: ${exam.name}`)}
-                                                className={`w-full md:w-auto px-8 py-4 bg-${exam.color}-600 text-white rounded-2xl font-bold hover:bg-${exam.color}-700 transition-colors shadow-lg shadow-${exam.color}-100 flex items-center justify-center gap-2`}
-                                            >
-                                                Enroll Now <ArrowRight size={18} />
-                                            </button>
                                         </div>
                                     </div>
-
-                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-                                        <div className={`bg-${exam.color}-50/30 rounded-3xl p-8 border border-${exam.color}-50`}>
-                                            <h4 className="font-bold text-gray-900 mb-6 flex items-center gap-2">
-                                                <CheckCircle size={20} className={`text-${exam.color}-500`} /> Who Should Take This
-                                            </h4>
-                                            <p className="text-gray-600 leading-relaxed text-sm mb-8">{exam.whoShouldTake}</p>
-                                            
-                                            <h4 className="font-bold text-gray-900 mb-6 flex items-center gap-2">
-                                                <Star size={20} className={`text-${exam.color}-500`} /> Key Details
-                                            </h4>
-                                            <ul className="space-y-3">
-                                                {exam.details.map((detail, i) => (
-                                                    <li key={i} className="flex items-start gap-2 text-sm text-gray-600">
-                                                        <div className={`w-1.5 h-1.5 rounded-full bg-${exam.color}-400 mt-1.5 shrink-0`}></div>
-                                                        {detail}
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        </div>
-
-                                        <div className="space-y-10">
-                                            <div>
-                                                <h4 className="font-bold text-gray-900 mb-6 flex items-center gap-2">
-                                                    <Search size={20} className={`text-${exam.color}-500`} /> Test Format
-                                                </h4>
-                                                <ul className="space-y-4">
-                                                    {exam.testFormat.map((format, i) => (
-                                                        <li key={i} className="flex items-start gap-3 bg-white p-4 rounded-2xl border border-gray-50 shadow-sm hover:translate-x-1 transition-transform">
-                                                            <div className={`w-8 h-8 rounded-lg bg-${exam.color}-50 text-${exam.color}-600 flex items-center justify-center shrink-0`}>
-                                                                {i + 1}
-                                                            </div>
-                                                            <span className="text-sm text-gray-600 font-medium">{format}</span>
-                                                        </li>
-                                                    ))}
-                                                </ul>
-                                            </div>
-
-                                            <div>
-                                                <h4 className="font-bold text-gray-900 mb-6 flex items-center gap-2">
-                                                    <Sparkles size={20} className={`text-${exam.color}-500`} /> Preparation Tips
-                                                </h4>
-                                                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                                    {exam.preparationTips.map((tip, i) => (
-                                                        <li key={i} className="flex items-start gap-2 text-xs text-gray-500 bg-gray-50/50 p-3 rounded-xl">
-                                                            <div className={`w-1 h-1 rounded-full bg-${exam.color}-400 mt-1.5 shrink-0`}></div>
-                                                            {tip}
-                                                        </li>
-                                                    ))}
-                                                </ul>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </motion.div>
-                        ))}
+                                </motion.div>
+                            );
+                        })}
                     </div>
                 </div>
             </section>

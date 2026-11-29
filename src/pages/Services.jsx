@@ -1,7 +1,45 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { Code, Heart, Flower, ArrowRight, Sparkles, Building, Globe, ShoppingCart } from 'lucide-react';
+import { Code, Heart, Flower, ArrowRight, Sparkles, Building, Globe, ShoppingCart, GraduationCap } from 'lucide-react';
+
+const SERVICE_COLOR_CLASSES = {
+    blue: {
+        bgIcon: 'text-blue-500',
+        badge: 'bg-blue-50 text-blue-500 ring-1 ring-blue-100',
+        link: 'text-blue-600',
+    },
+    rose: {
+        bgIcon: 'text-rose-500',
+        badge: 'bg-rose-50 text-rose-500 ring-1 ring-rose-100',
+        link: 'text-rose-600',
+    },
+    indigo: {
+        bgIcon: 'text-indigo-500',
+        badge: 'bg-indigo-50 text-indigo-500 ring-1 ring-indigo-100',
+        link: 'text-indigo-600',
+    },
+    emerald: {
+        bgIcon: 'text-emerald-500',
+        badge: 'bg-emerald-50 text-emerald-500 ring-1 ring-emerald-100',
+        link: 'text-emerald-600',
+    },
+    sky: {
+        bgIcon: 'text-sky-500',
+        badge: 'bg-sky-50 text-sky-500 ring-1 ring-sky-100',
+        link: 'text-sky-600',
+    },
+    purple: {
+        bgIcon: 'text-purple-500',
+        badge: 'bg-purple-50 text-purple-500 ring-1 ring-purple-100',
+        link: 'text-purple-600',
+    },
+    orange: {
+        bgIcon: 'text-orange-500',
+        badge: 'bg-orange-50 text-orange-500 ring-1 ring-orange-100',
+        link: 'text-orange-600',
+    },
+};
 
 const Services = () => {
     const [isLoading, setIsLoading] = useState(true);
@@ -53,6 +91,14 @@ const Services = () => {
             link: "/services/abroad-consultancy"
         },
         {
+            id: 'exams',
+            title: "Competitive Exams Preparation",
+            desc: "Targeted coaching for IELTS, GRE, GMAT, and TOEFL.",
+            icon: GraduationCap,
+            color: "purple",
+            link: "/services/exams"
+        },
+        {
             id: 'groceries',
             title: "Premium Groceries",
             desc: "Organic staples and farm-fresh essentials delivered home.",
@@ -63,8 +109,8 @@ const Services = () => {
     ];
 
     return (
-        <div className="pt-24 min-h-screen">
-            <div className="container-custom py-12">
+        <div className="pt-28 min-h-screen">
+            <div className="container-custom pb-16 pt-6">
                 {/* Header */}
                 <div className="text-center mb-16 relative">
                     <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-gradient-to-r from-blue-50 to-gold-50 blur-3xl rounded-full opacity-60 -z-10"></div>
@@ -105,31 +151,34 @@ const Services = () => {
                             </div>
                         ))
                     ) : (
-                        services.map((service, idx) => (
-                            <motion.div
-                                key={service.id}
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: idx * 0.1 }}
-                                className="bg-white/90 backdrop-blur-sm rounded-[2rem] p-8 card-shadow border border-gray-100 hover:border-gold-200 transition-all duration-300 group h-full flex flex-col relative overflow-hidden"
-                            >
-                                <div className={`absolute top-0 right-0 p-12 opacity-0 group-hover:opacity-5 transition-opacity duration-500`}>
-                                    <service.icon size={150} className={`text-${service.color}-500`} />
-                                </div>
-
-                                <div className={`w-16 h-16 rounded-2xl bg-${service.color}-50 text-${service.color}-500 ring-1 ring-${service.color}-100 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-300 relative z-10`}>
-                                    <service.icon size={32} />
-                                </div>
-                                <h3 className="text-2xl font-bold text-gray-900 mb-4 font-display relative z-10">{service.title}</h3>
-                                <p className="text-gray-600 mb-8 flex-grow leading-relaxed relative z-10">{service.desc}</p>
-                                <Link
-                                    to={service.link}
-                                    className={`flex items-center font-bold text-${service.color}-600 group-hover:underline mt-auto cursor-pointer relative z-10`}
+                        services.map((service, idx) => {
+                            const palette = SERVICE_COLOR_CLASSES[service.color] || SERVICE_COLOR_CLASSES.blue;
+                            return (
+                                <motion.div
+                                    key={service.id}
+                                    initial={{ opacity: 0, y: 20 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ delay: idx * 0.1 }}
+                                    className="bg-white/90 backdrop-blur-sm rounded-[2rem] p-8 card-shadow border border-gray-100 hover:border-gold-200 transition-all duration-300 group h-full flex flex-col relative overflow-hidden"
                                 >
-                                    Explore Service <ArrowRight size={16} className="ml-2 group-hover:translate-x-1 transition-transform" />
-                                </Link>
-                            </motion.div>
-                        ))
+                                    <div className="absolute top-0 right-0 p-12 opacity-0 group-hover:opacity-5 transition-opacity duration-500">
+                                        <service.icon size={150} className={palette.bgIcon} />
+                                    </div>
+
+                                    <div className={`w-16 h-16 rounded-2xl ${palette.badge} flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-300 relative z-10`}>
+                                        <service.icon size={32} />
+                                    </div>
+                                    <h3 className="text-2xl font-bold text-gray-900 mb-4 font-display relative z-10">{service.title}</h3>
+                                    <p className="text-gray-600 mb-8 flex-grow leading-relaxed relative z-10">{service.desc}</p>
+                                    <Link
+                                        to={service.link}
+                                        className={`flex items-center font-bold ${palette.link} group-hover:underline mt-auto cursor-pointer relative z-10`}
+                                    >
+                                        Explore Service <ArrowRight size={16} className="ml-2 group-hover:translate-x-1 transition-transform" />
+                                    </Link>
+                                </motion.div>
+                            );
+                        })
                     )}
                 </div>
             </div>

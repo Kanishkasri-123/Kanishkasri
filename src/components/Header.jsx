@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, ChevronDown, User, ArrowRight, Settings, LogOut } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useUI } from '../context/UIContext';
+import { useUI } from '../context/useUI';
 import LoginModal from './LoginModal';
 import ServiceModal from './ServiceModal';
 
@@ -10,7 +10,7 @@ const Header = () => {
     const [isScrolled, setIsScrolled] = useState(false);
     const [hoveredService, setHoveredService] = useState(null);
     const location = useLocation();
-    const { openLogin, isMobileMenuOpen, toggleMobileMenu, closeMobileMenu, isLoggedIn, logoutUser, user } = useUI();
+    const { openLogin, isMobileMenuOpen, toggleMobileMenu, closeMobileMenu, isLoggedIn, logoutUser, user, matrimonyProfile, openProfile } = useUI();
     const [showUserMenu, setShowUserMenu] = useState(false);
 
     useEffect(() => {
@@ -21,7 +21,7 @@ const Header = () => {
 
     useEffect(() => {
         closeMobileMenu();
-    }, [location]);
+    }, [location, closeMobileMenu]);
 
     const services = [
         { title: "IT Training & Consultancy", path: "/services/it", desc: "Master robust tech skills" },
@@ -29,6 +29,7 @@ const Header = () => {
         { title: "Meditation & Spirituality", path: "/services/meditation", desc: "Discover inner peace" },
         { title: "Real Estate & Construction", path: "/services/real-estate", desc: "Build your dream future" },
         { title: "Abroad Consultancy", path: "/services/abroad-consultancy", desc: "Expert global guidance & Exam prep" },
+        { title: "Competitive Exams", path: "/services/exams", desc: "IELTS, GRE, GMAT & TOEFL prep" },
         { title: "Premium Groceries", path: "/services/groceries", desc: "Fresh organic staples" }
     ];
 
@@ -147,13 +148,25 @@ const Header = () => {
 
                                             {/* Menu items */}
                                             <div className="py-1">
-                                                <button
-                                                    onClick={() => setShowUserMenu(false)}
-                                                    className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
-                                                >
-                                                    <Settings size={15} className="text-gray-400" />
-                                                    Settings
-                                                </button>
+                                                {matrimonyProfile ? (
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => { openProfile(); setShowUserMenu(false); }}
+                                                        className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+                                                    >
+                                                        <User size={15} className="text-gray-400" />
+                                                        Matrimony Profile
+                                                    </button>
+                                                ) : (
+                                                    <Link
+                                                        to="/services"
+                                                        onClick={() => setShowUserMenu(false)}
+                                                        className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+                                                    >
+                                                        <Settings size={15} className="text-gray-400" />
+                                                        Explore Services
+                                                    </Link>
+                                                )}
                                                 <hr className="my-1 border-gray-100" />
                                                 <button
                                                     onClick={() => { logoutUser(); setShowUserMenu(false); }}
@@ -216,9 +229,23 @@ const Header = () => {
                                                 <div className="text-xs text-gray-500">{user?.email || ''}</div>
                                             </div>
                                         </div>
-                                        <button className="w-full flex items-center gap-3 py-3 px-4 bg-gray-50 text-gray-700 font-semibold rounded-xl border border-gray-200">
-                                            <Settings size={16} className="text-gray-400" /> Settings
-                                        </button>
+                                        {matrimonyProfile ? (
+                                            <button
+                                                type="button"
+                                                onClick={() => { openProfile(); closeMobileMenu(); }}
+                                                className="w-full flex items-center gap-3 py-3 px-4 bg-gray-50 text-gray-700 font-semibold rounded-xl border border-gray-200"
+                                            >
+                                                <User size={16} className="text-gray-400" /> Matrimony Profile
+                                            </button>
+                                        ) : (
+                                            <Link
+                                                to="/services"
+                                                onClick={closeMobileMenu}
+                                                className="w-full flex items-center gap-3 py-3 px-4 bg-gray-50 text-gray-700 font-semibold rounded-xl border border-gray-200"
+                                            >
+                                                <Settings size={16} className="text-gray-400" /> Explore Services
+                                            </Link>
+                                        )}
                                         <button
                                             onClick={() => { logoutUser(); closeMobileMenu(); }}
                                             className="w-full flex items-center gap-3 py-3 px-4 bg-red-50 text-red-600 font-bold rounded-xl border border-red-100"

@@ -26,6 +26,7 @@
   /* Gray 600 */
 
   --animate-float: float 6s ease-in-out infinite;
+  --animate-spin-slow: spin 20s linear infinite;
 }
 
 @keyframes float {
@@ -124,6 +125,10 @@
   /* Utilities */
   .container-custom {
     @apply max-w-[1280px] mx-auto px-6 sm:px-8;
+  }
+
+  .margin-x-custom {
+    @apply mx-4 md:mx-6;
   }
 
   .text-gradient-gold {

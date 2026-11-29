@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { X, Loader2, Eye, EyeOff } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useUI } from '../context/UIContext';
+import { useUI } from '../context/useUI';
 import api from '../api/client';
 
 const LoginModal = () => {
@@ -131,7 +131,15 @@ const LoginModal = () => {
                                 <div className="space-y-2">
                                     <div className="flex justify-between items-center">
                                         <label className="text-xs font-bold text-gray-500 uppercase tracking-wide">Password</label>
-                                        {!isSignup && <a href="#" className="text-xs text-gold-600 font-semibold hover:underline">Forgot?</a>}
+                                        {!isSignup && (
+                                            <button
+                                                type="button"
+                                                onClick={() => showToast('Please contact support or register a new account to reset your password.', 'info')}
+                                                className="text-xs text-gold-600 font-semibold hover:underline"
+                                            >
+                                                Forgot?
+                                            </button>
+                                        )}
                                     </div>
                                     <div className="relative">
                                         <input

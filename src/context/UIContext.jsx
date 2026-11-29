@@ -1,120 +1,136 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle, XCircle, X } from 'lucide-react';
 import api from '../api/client';
-
-
-const UIContext = createContext();
+import { UIContext } from './useUI';
 
 export const UIProvider = ({ children }) => {
-    // Modal states
     const [isLoginOpen, setIsLoginOpen] = useState(false);
     const [isProfileOpen, setIsProfileOpen] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-    const [serviceModal, setServiceModal] = useState({ isOpen: false, type: null, title: '', isLoginMode: false });
+    const [serviceModal, setServiceModal] = useState({
+        isOpen: false,
+        type: null,
+        title: '',
+        isLoginMode: false,
+        payload: null
+    });
 
-    // Toast state
     const [toast, setToast] = useState({ isOpen: false, message: '', type: 'success' });
+    const toastTimerRef = useRef(null);
 
-    // Auth state
-    const [isLoggedIn, setIsLoggedIn] = useState(false);
+    const [token, setToken] = useState(() => sessionStorage.getItem('token'));
+    const [isLoggedIn, setIsLoggedIn] = useState(() => Boolean(sessionStorage.getItem('token')));
     const [user, setUser] = useState(null);
-    const [token, setToken] = useState(null);
 
-    // Completely Separate Matrimony Auth State
+    const [matToken, setMatToken] = useState(() => sessionStorage.getItem('matToken'));
     const [matrimonyProfile, setMatrimonyProfile] = useState(null);
-    const [matToken, setMatToken] = useState(null);
 
-    // Initial auth check
     useEffect(() => {
         const storedToken = sessionStorage.getItem('token');
         const storedMatToken = sessionStorage.getItem('matToken');
-        
+
         if (storedToken) {
-            setToken(storedToken);
-            setIsLoggedIn(true);
             api.get('/auth/me', { headers: { Authorization: `Bearer ${storedToken}` } })
-                .then(res => { if (res.data.success) setUser(res.data.data.user); })
+                .then((res) => {
+                    if (res.data.success) setUser(res.data.data.user);
+                })
                 .catch(() => {});
         }
 
         if (storedMatToken) {
-            setMatToken(storedMatToken);
             api.get('/matrimony/me', { headers: { Authorization: `Bearer ${storedMatToken}` } })
-                .then(res => { if (res.data.success) setMatrimonyProfile(res.data.data.profile); })
+                .then((res) => {
+                    if (res.data.success) setMatrimonyProfile(res.data.data.profile);
+                })
                 .catch(() => {});
         }
+
+        return () => {
+            if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+        };
     }, []);
 
-    const loginUser = (newToken, userData) => {
+    const closeToast = useCallback(() => {
+        setToast((prev) => ({ ...prev, isOpen: false }));
+    }, []);
+
+    const showToast = useCallback((message, type = 'success') => {
+        if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+        setToast({ isOpen: true, message, type });
+        toastTimerRef.current = setTimeout(() => {
+            setToast({ isOpen: false, message: '', type: 'success' });
+        }, 4000);
+    }, []);
+
+    const loginUser = useCallback((newToken, userData) => {
         setToken(newToken);
         setUser(userData);
         setIsLoggedIn(true);
         sessionStorage.setItem('token', newToken);
-    };
+    }, []);
 
-    const logoutUser = () => {
+    const logoutUser = useCallback(() => {
         setIsLoggedIn(false);
         setUser(null);
         setToken(null);
         sessionStorage.removeItem('token');
         showToast('Successfully logged out from Global Account', 'success');
-    };
+    }, [showToast]);
 
-    // Matrimony Specific Auth Methods
-    const matrimonyLoginUser = (profileData, jwtToken) => {
+    const matrimonyLoginUser = useCallback((profileData, jwtToken) => {
         setMatrimonyProfile(profileData);
         setMatToken(jwtToken);
         sessionStorage.setItem('matToken', jwtToken);
-    };
+    }, []);
 
-    const matrimonyLogoutUser = () => {
+    const matrimonyLogoutUser = useCallback(() => {
         setMatrimonyProfile(null);
         setMatToken(null);
         sessionStorage.removeItem('matToken');
         showToast('Logged out of Matrimony Dashboard', 'success');
-    };
+    }, [showToast]);
 
-    // UI actions
-    const openLogin = () => setIsLoginOpen(true);
-    const closeLogin = () => setIsLoginOpen(false);
+    const openLogin = useCallback(() => setIsLoginOpen(true), []);
+    const closeLogin = useCallback(() => setIsLoginOpen(false), []);
 
-    const openProfile = () => setIsProfileOpen(true);
-    const closeProfile = () => setIsProfileOpen(false);
+    const openProfile = useCallback(() => setIsProfileOpen(true), []);
+    const closeProfile = useCallback(() => setIsProfileOpen(false), []);
 
-    const toggleMobileMenu = () => setIsMobileMenuOpen(prev => !prev);
-    const closeMobileMenu = () => setIsMobileMenuOpen(false);
+    const toggleMobileMenu = useCallback(() => setIsMobileMenuOpen((prev) => !prev), []);
+    const closeMobileMenu = useCallback(() => setIsMobileMenuOpen(false), []);
 
-    const openServiceModal = (type, title, isLoginMode = false) => setServiceModal({ isOpen: true, type, title, isLoginMode });
-    const closeServiceModal = () => setServiceModal({ isOpen: false, type: null, title: '', isLoginMode: false });
+    const openServiceModal = useCallback((type, title, isLoginMode = false, payload = null) => {
+        setServiceModal({ isOpen: true, type, title, isLoginMode, payload });
+    }, []);
 
-    const showToast = (message, type = 'success') => {
-        setToast({ isOpen: true, message, type });
-        setTimeout(() => setToast({ isOpen: false, message: '', type: 'success' }), 4000);
-    };
-    const closeToast = () => setToast(prev => ({ ...prev, isOpen: false }));
+    const closeServiceModal = useCallback(() => {
+        setServiceModal({ isOpen: false, type: null, title: '', isLoginMode: false, payload: null });
+    }, []);
+
+    const value = useMemo(() => ({
+        isLoginOpen, openLogin, closeLogin,
+        isProfileOpen, openProfile, closeProfile,
+        isMobileMenuOpen, toggleMobileMenu, closeMobileMenu,
+        serviceModal, openServiceModal, closeServiceModal,
+        user, token, isLoggedIn, loginUser, logoutUser,
+        matrimonyProfile, setMatrimonyProfile,
+        matToken, matrimonyLoginUser, matrimonyLogoutUser,
+        showToast
+    }), [
+        isLoginOpen, openLogin, closeLogin,
+        isProfileOpen, openProfile, closeProfile,
+        isMobileMenuOpen, toggleMobileMenu, closeMobileMenu,
+        serviceModal, openServiceModal, closeServiceModal,
+        user, token, isLoggedIn, loginUser, logoutUser,
+        matrimonyProfile, matToken, matrimonyLoginUser, matrimonyLogoutUser,
+        showToast
+    ]);
 
     return (
-        <UIContext.Provider value={{
-            // Modals
-            isLoginOpen, openLogin, closeLogin,
-            isProfileOpen, openProfile, closeProfile,
-            isMobileMenuOpen, toggleMobileMenu, closeMobileMenu,
-            serviceModal, openServiceModal, closeServiceModal,
-            
-            // Global user and tokens
-            user, token, isLoggedIn, loginUser, logoutUser,
-            
-            // Matrimony specifics
-            matrimonyProfile, setMatrimonyProfile,
-            matToken, matrimonyLoginUser, matrimonyLogoutUser,
-            
-            // Toast
-            showToast
-        }}>
+        <UIContext.Provider value={value}>
             {children}
 
-            {/* Global Toast Component */}
             <AnimatePresence>
                 {toast.isOpen && (
                     <motion.div
@@ -130,7 +146,7 @@ export const UIProvider = ({ children }) => {
                             <p className="text-sm font-bold text-gray-900">{toast.type === 'success' ? 'Success' : 'Error'}</p>
                             <p className="text-sm text-gray-500">{toast.message}</p>
                         </div>
-                        <button onClick={closeToast} className="ml-4 text-gray-400 hover:text-gray-600">
+                        <button type="button" onClick={closeToast} aria-label="Close notification" className="ml-4 text-gray-400 hover:text-gray-600">
                             <X size={16} />
                         </button>
                     </motion.div>
@@ -139,5 +155,3 @@ export const UIProvider = ({ children }) => {
         </UIContext.Provider>
     );
 };
-
-export const useUI = () => useContext(UIContext);

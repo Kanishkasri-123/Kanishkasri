@@ -1,5 +1,5 @@
 import React from 'react';
-import { Target, Eye, Globe, ChevronDown, Award, Briefcase, Heart, Sparkles } from 'lucide-react';
+import { Target, Eye, Award, Heart, Sparkles } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const About = () => {
@@ -109,12 +109,12 @@ const About = () => {
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                         {[
-                            { title: "Integrity", desc: "We uphold the highest feeling of honesty in all our services.", icon: Award, color: "gold" },
-                            { title: "Excellence", desc: "We strive for perfection in training, matchmaking, and guidance.", icon: Sparkles, color: "blue" },
-                            { title: "Compassion", desc: "We serve with a heart full of empathy and understanding.", icon: Heart, color: "rose" }
+                            { title: "Integrity", desc: "We uphold the highest feeling of honesty in all our services.", icon: Award, iconClass: "bg-gold-100 text-gold-600" },
+                            { title: "Excellence", desc: "We strive for perfection in training, matchmaking, and guidance.", icon: Sparkles, iconClass: "bg-blue-100 text-blue-600" },
+                            { title: "Compassion", desc: "We serve with a heart full of empathy and understanding.", icon: Heart, iconClass: "bg-rose-100 text-rose-600" }
                         ].map((item, idx) => (
                             <div key={idx} className="bg-white/40 border border-gray-100/50 rounded-3xl p-8 text-center hover:bg-white hover:shadow-xl transition-all duration-300 group">
-                                <div className={`w-14 h-14 mx-auto rounded-full bg-${item.color}-100 text-${item.color}-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
+                                <div className={`w-14 h-14 mx-auto rounded-full ${item.iconClass} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
                                     <item.icon size={24} />
                                 </div>
                                 <h3 className="text-xl font-bold text-gray-900 mb-3">{item.title}</h3>

@@ -5,7 +5,7 @@ import {
     Brain, MessageCircle, Zap, Activity, XCircle, Filter, RefreshCw, Star,
     ArrowRight, Flame, HandHelping, Sun, Phone
 } from 'lucide-react';
-import { useUI } from '../../context/UIContext';
+import { useUI } from '../../context/useUI';
 import { Link } from 'react-router-dom';
 
 const MaitriHavan = () => {

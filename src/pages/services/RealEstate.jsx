@@ -5,7 +5,62 @@ import {
     Home, Landmark, Users, Plus, Search, Filter, Camera, 
     X, Tag, Phone, IndianRupee, Clock, User, AlertTriangle
 } from 'lucide-react';
-import { useUI } from '../../context/UIContext';
+import { useUI } from '../../context/useUI';
+import api from '../../api/client';
+
+const INITIAL_LISTINGS = [
+    {
+        id: 1,
+        title: "Luxury Villas",
+        price: "1.5 Cr",
+        location: "Cyberabad, HYD",
+        beds: 4,
+        category: "property",
+        type: "Villa",
+        img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        description: "Spacious 4BHK villa with modern amenities and private pool.",
+        seller: "Kanishka Associates",
+        date: "2025-01-01"
+    },
+    {
+        id: 2,
+        title: "Premium Plots",
+        price: "45 L",
+        location: "Kollur, HYD",
+        beds: '-',
+        category: "property",
+        type: "Open Plot",
+        img: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        description: "Clear title residential plots in a fast-developing area.",
+        seller: "Balaji Developers",
+        date: "2025-01-01"
+    },
+    {
+        id: 3,
+        title: "Modern Apartments",
+        price: "85 L",
+        location: "Gachibowli, HYD",
+        beds: 3,
+        category: "property",
+        type: "Apartment",
+        img: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        description: "Gated community apartment with gym and park facilities.",
+        seller: "Skyline Ventures",
+        date: "2025-01-01"
+    },
+    {
+        id: 4,
+        title: "Structural Design Service",
+        price: "₹15,000",
+        location: "Hyderabad",
+        category: "construction",
+        type: "Service",
+        img: "https://images.unsplash.com/photo-1503387762-592dea58ef23?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        description: "Expert structural designs for residential and commercial buildings.",
+        seller: "Tech Builders",
+        date: "2025-01-01"
+    }
+];
 
 const RealEstate = () => {
     const { openServiceModal, openLogin, user } = useUI();
@@ -13,77 +68,22 @@ const RealEstate = () => {
     const [searchQuery, setSearchQuery] = useState('');
     const [isFormOpen, setIsFormOpen] = useState(false);
     const [deleteConfirmId, setDeleteConfirmId] = useState(null);
-    
-    // Initial static data
-    const initialListings = [
-        { 
-            id: 1, 
-            title: "Luxury Villas", 
-            price: "1.5 Cr", 
-            location: "Cyberabad, HYD", 
-            beds: 4, 
-            category: "property",
-            type: "Villa", 
-            img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-            description: "Spacious 4BHK villa with modern amenities and private pool.",
-            seller: "Kanishka Associates",
-            date: new Date().toLocaleDateString()
-        },
-        { 
-            id: 2, 
-            title: "Premium Plots", 
-            price: "45 L", 
-            location: "Kollur, HYD", 
-            beds: '-', 
-            category: "property",
-            type: "Open Plot", 
-            img: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-            description: "Clear title residential plots in a fast-developing area.",
-            seller: "Balaji Developers",
-            date: new Date().toLocaleDateString()
-        },
-        { 
-            id: 3, 
-            title: "Modern Apartments", 
-            price: "85 L", 
-            location: "Gachibowli, HYD", 
-            beds: 3, 
-            category: "property",
-            type: "Apartment", 
-            img: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-            description: "Gated community apartment with gym and park facilities.",
-            seller: "Skyline Ventures",
-            date: new Date().toLocaleDateString()
-        },
-        {
-            id: 4,
-            title: "Structural Design Service",
-            price: "₹15,000",
-            location: "Hyderabad",
-            category: "construction",
-            type: "Service",
-            img: "https://images.unsplash.com/photo-1503387762-592dea58ef23?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-            description: "Expert structural designs for residential and commercial buildings.",
-            seller: "Tech Builders",
-            date: new Date().toLocaleDateString()
-        }
-    ];
 
     const [listings, setListings] = useState([]);
 
     useEffect(() => {
         const fetchProperties = async () => {
             try {
-                const res = await fetch('http://localhost:5000/api/real-estate');
-                const data = await res.json();
+                const res = await api.get('/real-estate');
+                const data = res.data;
                 if (data.success && data.data) {
-                    setListings([...data.data, ...initialListings]);
+                    setListings([...data.data, ...INITIAL_LISTINGS]);
                 } else {
-                    setListings(initialListings);
+                    setListings(INITIAL_LISTINGS);
                 }
             } catch (error) {
                 console.error("Error fetching listings:", error);
-                setListings(initialListings);
+                setListings(INITIAL_LISTINGS);
             }
         };
         fetchProperties();
@@ -149,11 +149,7 @@ const RealEstate = () => {
             img: newAd.img || "https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
         };
         try {
-            await fetch('http://localhost:5000/api/real-estate', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(ad)
-            });
+            await api.post('/real-estate', ad);
             setListings([ad, ...listings]);
             setIsFormOpen(false);
             setNewAd({ title: '', price: '', location: '', category: 'property', type: 'Apartment', description: '', beds: '', seller: '', contact: '', img: '', size: '', document: '' });
@@ -171,7 +167,7 @@ const RealEstate = () => {
         if (!id) return;
         try {
             if (typeof id === 'string') {
-                await fetch(`http://localhost:5000/api/real-estate/${id}`, { method: 'DELETE' });
+                await api.delete(`/real-estate/${id}`);
             }
             setListings(listings.filter(l => l.id !== id));
         } catch (error) {

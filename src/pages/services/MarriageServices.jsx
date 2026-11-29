@@ -1,15 +1,16 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { Heart, Shield, Users, Search, Sparkles, ChevronDown, CheckCircle, Star, User, ArrowRight, ArrowDown } from 'lucide-react';
-import { useUI } from '../../context/UIContext';
+import { useUI } from '../../context/useUI';
 import { useNavigate } from 'react-router-dom';
+import { getAssetUrl } from '../../api/client';
 import ProfileModal from '../../components/ProfileModal';
 
 const MarriageServices = () => {
     const { openServiceModal, showToast, matrimonyProfile, openProfile } = useUI();
     const navigate = useNavigate();
 
-    const handleAction = (title = 'Matchmaking Service') => {
+    const handleAction = () => {
         if (!matrimonyProfile) {
             // Force registration if they don't have a profile yet
             showToast('Please create or login to your Matrimony Profile first.', 'error');
@@ -145,7 +146,7 @@ const MarriageServices = () => {
                                         >
                                             <div className="w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center overflow-hidden border border-rose-200">
                                                 {matrimonyProfile.profilePhoto ? (
-                                                    <img src={`http://localhost:5000${matrimonyProfile.profilePhoto}`} alt="Profile" className="w-full h-full object-cover" />
+                                                    <img src={getAssetUrl(matrimonyProfile.profilePhoto)} alt="Profile" className="w-full h-full object-cover" />
                                                 ) : (
                                                     <User size={14} className="text-rose-600" />
                                                 )}

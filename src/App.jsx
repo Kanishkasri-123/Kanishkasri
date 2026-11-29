@@ -16,8 +16,10 @@ import MaitriHavan from './pages/services/MaitriHavan';
 import MaitriSambodhDhyaan from './pages/services/MaitriSambodhDhyaan';
 import RealEstate from './pages/services/RealEstate';
 import AbroadConsultancy from './pages/services/AbroadConsultancy';
+import Exams from './pages/services/Exams';
 import Groceries from './pages/services/Groceries';
 import MatchDiscovery from './pages/services/MatchDiscovery';
+import NotFound from './pages/NotFound';
 
 // Scroll to top on route change
 const ScrollToTop = () => {
@@ -53,10 +55,12 @@ const AnimatedRoutes = () => {
         <Route path="/services/maitri-sambodh-dhyaan" element={<PageTransition><MaitriSambodhDhyaan /></PageTransition>} />
         <Route path="/services/real-estate" element={<PageTransition><RealEstate /></PageTransition>} />
         <Route path="/services/abroad-consultancy" element={<PageTransition><AbroadConsultancy /></PageTransition>} />
+        <Route path="/services/exams" element={<PageTransition><Exams /></PageTransition>} />
         <Route path="/services/groceries" element={<PageTransition><Groceries /></PageTransition>} />
         <Route path="/services/marriage/matches" element={<PageTransition><MatchDiscovery /></PageTransition>} />
         <Route path="/about" element={<PageTransition><About /></PageTransition>} />
         <Route path="/contact" element={<PageTransition><Contact /></PageTransition>} />
+        <Route path="*" element={<PageTransition><NotFound /></PageTransition>} />
       </Routes>
     </AnimatePresence>
   );

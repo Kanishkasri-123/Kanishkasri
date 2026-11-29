@@ -2,11 +2,12 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
     Heart, X, Search, Star, Sparkles, ArrowLeft,
-    User, Phone, MapPin, BookOpen, Briefcase, Shield,
+    User, Users, Phone, MapPin, BookOpen, Briefcase, Shield,
     ChevronDown, Check, Loader2, Crown, Activity, Calendar
 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useUI } from '../../context/UIContext';
+import { useUI } from '../../context/useUI';
+import api, { getAssetUrl } from '../../api/client';
 import ProfileModal from '../../components/ProfileModal';
 
 // ─── Utility Helpers ──────────────────────────────────────────────────────────
@@ -81,7 +82,7 @@ const MatchCard = ({ profile, myProfile, onViewProfile, index }) => {
             {/* Background Image / Gradient */}
             {profile.profilePhoto ? (
                 <img
-                    src={`http://localhost:5000${profile.profilePhoto}`}
+                    src={getAssetUrl(profile.profilePhoto)}
                     alt={profile.firstName}
                     className="absolute inset-0 w-full h-[80%] object-cover transition-transform duration-700 group-hover:scale-105"
                 />
@@ -197,7 +198,7 @@ const ProfileDetailModal = ({ profile, myProfile, onClose }) => {
                     <div className="relative h-64 shrink-0 bg-gray-100">
                         {profile.profilePhoto ? (
                             <img
-                                src={`http://localhost:5000${profile.profilePhoto}`}
+                                src={getAssetUrl(profile.profilePhoto)}
                                 alt={profile.firstName}
                                 className="w-full h-full object-cover object-top"
                             />
@@ -444,13 +445,13 @@ const MatchDiscovery = () => {
         const fetchProfiles = async () => {
             setLoading(true);
             try {
-                const res = await fetch('http://localhost:5000/api/matrimony/profiles');
-                const data = await res.json();
+                const res = await api.get('/matrimony/profiles');
+                const data = res.data;
                 if (data.success) {
                     const others = data.data.profiles.filter(p => p.id !== matrimonyProfile?.id);
                     setProfiles(others);
                 }
-            } catch (err) {
+            } catch {
                 showToast('Could not load profiles. Please try again.', 'error');
             } finally {
                 setLoading(false);
@@ -513,7 +514,7 @@ const MatchDiscovery = () => {
                         </div>
                         <div className="w-10 h-10 rounded-full bg-rose-100 flex items-center justify-center border border-rose-200 overflow-hidden">
                             {matrimonyProfile?.profilePhoto ? (
-                                <img src={`http://localhost:5000${matrimonyProfile.profilePhoto}`} alt="You" className="w-full h-full object-cover" />
+                                <img src={getAssetUrl(matrimonyProfile.profilePhoto)} alt="You" className="w-full h-full object-cover" />
                             ) : (
                                 <User size={16} className="text-rose-500" />
                             )}

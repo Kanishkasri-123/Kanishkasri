@@ -5,26 +5,11 @@ import {
     MessageCircle, ArrowRight, Play, Globe, Calendar, Clock, MapPin,
     RefreshCw, Coins, Phone
 } from 'lucide-react';
-import { useUI } from '../../context/UIContext';
+import { useUI } from '../../context/useUI';
 import { Link } from 'react-router-dom';
 
 const MaitriSambodhDhyaan = () => {
     const { openServiceModal } = useUI();
-
-    const fadeInUp = {
-        hidden: { opacity: 0, y: 30 },
-        visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
-    };
-
-    const staggerContainer = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.2
-            }
-        }
-    };
 
     return (
         <div className="min-h-screen overflow-hidden">

@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Flower, Sun, Moon, Wind, Calendar, Sparkles, Heart, Star, Clock, Leaf, Home, Users, Phone } from 'lucide-react';
-import { useUI } from '../../context/UIContext';
+import { useUI } from '../../context/useUI';
 import { Link } from 'react-router-dom';
 
 const MeditationServices = () => {

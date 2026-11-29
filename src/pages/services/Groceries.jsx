@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ShoppingCart, Leaf, Clock, MapPin, ArrowRight, CheckCircle, Package, Truck, Tag, Star, Eye, X } from 'lucide-react';
-import { useUI } from '../../context/UIContext';
+import { useUI } from '../../context/useUI';
 import api from '../../api/client';
 
 const Groceries = () => {
@@ -11,6 +11,11 @@ const Groceries = () => {
     const [loadingProducts, setLoadingProducts] = useState(true);
     const [activeCategory, setActiveCategory] = useState('all');
     const [selectedProduct, setSelectedProduct] = useState(null);
+
+    const scrollToCatalog = (tab) => {
+        setActiveTab(tab);
+        document.getElementById('groceries-catalog')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
 
     useEffect(() => {
         api.get('/groceries/products')
@@ -50,13 +55,13 @@ const Groceries = () => {
                         
                         <div className="flex flex-wrap gap-4">
                             <button
-                                onClick={() => setActiveTab('fresh')}
+                                onClick={() => scrollToCatalog('fresh')}
                                 className={`px-8 py-4 rounded-full font-bold transition-all shadow-lg hover:-translate-y-1 ${activeTab === 'fresh' ? 'bg-gradient-to-r from-orange-500 to-yellow-600 text-white shadow-orange-950/20' : 'bg-white/10 text-white hover:bg-white/20 border border-white/20'}`}
                             >
                                 Fresh Harvest
                             </button>
                             <button
-                                onClick={() => setActiveTab('organic')}
+                                onClick={() => scrollToCatalog('organic')}
                                 className={`px-8 py-4 rounded-full font-bold transition-all shadow-lg hover:-translate-y-1 ${activeTab === 'organic' ? 'bg-gradient-to-r from-orange-500 to-yellow-600 text-white shadow-orange-950/20' : 'bg-white/10 text-white hover:bg-white/20 border border-white/20'}`}
                             >
                                 Organic Staples
@@ -89,7 +94,7 @@ const Groceries = () => {
             </section>
 
             {/* Live Product Catalog */}
-            <div className="container-custom pb-10 mt-10">
+            <div id="groceries-catalog" className="container-custom pb-10 mt-10 scroll-mt-24">
                 <div className="text-center max-w-2xl mx-auto mb-10">
                     <span className="text-orange-600 font-bold tracking-widest uppercase text-xs mb-3 block">Live Catalog</span>
                     <h2 className="text-3xl md:text-4xl font-bold text-gray-900 font-display">Our Premium Products</h2>

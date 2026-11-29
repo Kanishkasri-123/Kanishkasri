@@ -1,18 +1,23 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Send, Loader2, Sparkles } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, Loader2, Sparkles, CheckCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { useUI } from '../context/useUI';
+
+const EMPTY_FORM = { name: '', email: '', phone: '', subject: '', message: '' };
 
 const Contact = () => {
+    const { showToast } = useUI();
     const [focused, setFocused] = useState({});
-    const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
+    const [formData, setFormData] = useState(EMPTY_FORM);
     const [loading, setLoading] = useState(false);
+    const [submitted, setSubmitted] = useState(false);
 
-    const handleFocus = (field) => setFocused(p => ({ ...p, [field]: true }));
-    const handleBlur = (field) => setFocused(p => ({ ...p, [field]: formData[field].length > 0 }));
+    const handleFocus = (field) => setFocused((p) => ({ ...p, [field]: true }));
+    const handleBlur = (field) => setFocused((p) => ({ ...p, [field]: (formData[field] || '').length > 0 }));
 
     const handleChange = (e) => {
         const { name, value } = e.target;
-        setFormData(p => ({ ...p, [name]: value }));
+        setFormData((p) => ({ ...p, [name]: value }));
     };
 
     const handleSubmit = (e) => {
@@ -20,9 +25,11 @@ const Contact = () => {
         setLoading(true);
         setTimeout(() => {
             setLoading(false);
-            console.log('Form submitted:', formData);
-            // Reset form or show success message here
-        }, 2000);
+            setSubmitted(true);
+            setFormData(EMPTY_FORM);
+            setFocused({});
+            showToast('Message received! We will get back to you within 24 hours.', 'success');
+        }, 800);
     };
 
     return (
@@ -74,9 +81,9 @@ const Contact = () => {
                         {/* Info Cards */}
                         <div className="grid gap-6">
                             {[
-                                { icon: MapPin, title: "Our Office", text: "Kanishka Sri Associates, #123, Tech Park", sub: "Bangalore, Karnataka 560001", color: "blue" },
-                                { icon: Phone, title: "Phone Support", text: "+91 9441809692", sub: "Name: Chanakya", color: "gold" },
-                                { icon: Mail, title: "Email Us", text: "hello@kanishkasri.com", sub: "We reply within 24 hours", color: "purple" }
+                                { icon: MapPin, title: "Our Office", text: "Kanishka Sri Associates, #123, Tech Park", sub: "Bangalore, Karnataka 560001", iconBoxClass: "bg-blue-50 text-blue-600 group-hover:bg-blue-100" },
+                                { icon: Phone, title: "Phone Support", text: "+91 9441809692", sub: "Name: Chanakya", iconBoxClass: "bg-gold-50 text-gold-600 group-hover:bg-gold-100" },
+                                { icon: Mail, title: "Email Us", text: "hello@kanishkasri.com", sub: "We reply within 24 hours", iconBoxClass: "bg-purple-50 text-purple-600 group-hover:bg-purple-100" }
                             ].map((item, idx) => (
                                 <motion.div
                                     key={idx}
@@ -85,7 +92,7 @@ const Contact = () => {
                                     transition={{ delay: 0.3 + (idx * 0.1) }}
                                     className="bg-white/90 backdrop-blur-sm p-6 rounded-2xl shadow-sm border border-gray-100 flex items-start gap-5 hover:shadow-md hover:border-blue-100 transition-all group"
                                 >
-                                    <div className={`p-4 rounded-xl bg-${item.color}-50 text-${item.color}-600 group-hover:bg-${item.color}-100 transition-colors`}>
+                                    <div className={`p-4 rounded-xl ${item.iconBoxClass} transition-colors`}>
                                         <item.icon size={24} />
                                     </div>
                                     <div>
@@ -125,11 +132,19 @@ const Contact = () => {
                             <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2 font-display">Send us a Message</h3>
                             <p className="text-gray-500 mb-10 text-lg">Your email address will not be published. Required fields are marked *</p>
 
+                            {submitted && (
+                                <div className="mb-8 flex items-center gap-3 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-semibold">
+                                    <CheckCircle size={20} className="text-emerald-600 shrink-0" />
+                                    <span>Thank you! Your message has been sent and our team will reach out shortly.</span>
+                                </div>
+                            )}
+
                             <form onSubmit={handleSubmit} className="space-y-6">
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     <InputField
                                         label="Full Name *"
                                         name="name"
+                                        required
                                         value={formData.name}
                                         onChange={handleChange}
                                         focused={focused['name']}
@@ -140,6 +155,7 @@ const Contact = () => {
                                         label="Email Address *"
                                         name="email"
                                         type="email"
+                                        required
                                         value={formData.email}
                                         onChange={handleChange}
                                         focused={focused['email']}
@@ -173,6 +189,7 @@ const Contact = () => {
                                     label="Your Message *"
                                     name="message"
                                     isTextArea
+                                    required
                                     value={formData.message}
                                     onChange={handleChange}
                                     focused={focused['message']}
@@ -204,12 +221,13 @@ const Contact = () => {
 };
 
 // InputField Component moved outside to prevent re-renders losing focus
-const InputField = ({ label, name, type = "text", isTextArea = false, value, onChange, onFocus, onBlur, focused }) => (
+const InputField = ({ label, name, type = "text", isTextArea = false, required = false, value, onChange, onFocus, onBlur, focused }) => (
     <div className="relative">
         {isTextArea ? (
             <textarea
                 name={name}
                 rows="5"
+                required={required}
                 value={value}
                 onChange={onChange}
                 className={`peer w-full px-5 py-4 rounded-xl border-2 outline-none transition-all bg-gray-50 pt-7 font-medium text-gray-800 resize-none ${focused || value?.length > 0 ? 'border-gold-400 ring-4 ring-gold-100/50 bg-white' : 'border-gray-100 focus:border-gold-400 focus:ring-4 focus:ring-gold-100/50'
@@ -221,6 +239,7 @@ const InputField = ({ label, name, type = "text", isTextArea = false, value, onC
             <input
                 type={type}
                 name={name}
+                required={required}
                 value={value}
                 onChange={onChange}
                 className={`peer w-full px-5 py-4 rounded-xl border-2 outline-none transition-all bg-gray-50 pt-7 font-medium text-gray-800 ${focused || value?.length > 0 ? 'border-gold-400 ring-4 ring-gold-100/50 bg-white' : 'border-gray-100 focus:border-gold-400 focus:ring-4 focus:ring-gold-100/50'

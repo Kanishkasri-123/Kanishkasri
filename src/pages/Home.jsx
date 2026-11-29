@@ -3,11 +3,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Code, Heart, Flower, Star, Quote, ChevronLeft, ChevronRight, Sparkles, Users, Briefcase, Sun, CheckCircle, Building, Globe, ShoppingCart } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { stats, testimonials } from '../data/mockData';
-import { useUI } from '../context/UIContext';
 
 const Home = () => {
     const [currentTestimonial, setCurrentTestimonial] = useState(0);
-    const { openServiceModal } = useUI();
 
     useEffect(() => {
         const interval = setInterval(() => {
@@ -308,7 +306,7 @@ const Home = () => {
                                 </div>
                             </div>
                             <div className="p-8">
-                                <h3 className="text-xl font-bold text-gray-900 mb-3 font-display group-hover:text-purple-600 transition-colors whitespace-nowrap">Inner Peace, Spiritual & Healings</h3>
+                                <h3 className="text-xl font-bold text-gray-900 mb-3 font-display group-hover:text-purple-600 transition-colors">Inner Peace, Spiritual & Healings</h3>
                                 <p className="text-gray-600 leading-relaxed mb-6">Reconnect with yourself through guided meditation, spiritual retreats, and mindfulness practices.</p>
                                 <div className="flex items-center text-purple-600 font-bold group-hover:gap-2 transition-all">
                                     Start Journey <ArrowRight size={18} className="ml-2" />
@@ -389,12 +387,12 @@ const Home = () => {
 
                             <div className="space-y-8">
                                 {[
-                                    { title: "Discover", desc: "Browse our diverse range of services to find what matches your current life goals.", icon: Sparkles, color: "gold" },
-                                    { title: "Connect", desc: "Reach out to our experts for a personalized consultation and guidance.", icon: Users, color: "blue" },
-                                    { title: "Transform", desc: "Begin your program and experience the positive change in your life.", icon: Star, color: "purple" }
+                                    { title: "Discover", desc: "Browse our diverse range of services to find what matches your current life goals.", icon: Sparkles, iconClass: "bg-gold-50 text-gold-600" },
+                                    { title: "Connect", desc: "Reach out to our experts for a personalized consultation and guidance.", icon: Users, iconClass: "bg-blue-50 text-blue-600" },
+                                    { title: "Transform", desc: "Begin your program and experience the positive change in your life.", icon: Star, iconClass: "bg-purple-50 text-purple-600" }
                                 ].map((step, idx) => (
                                     <div key={idx} className="flex gap-6 group">
-                                        <div className={`w-16 h-16 rounded-2xl bg-${step.color}-50 flex items-center justify-center text-${step.color}-600 shrink-0 shadow-sm group-hover:scale-110 transition-transform duration-300`}>
+                                        <div className={`w-16 h-16 rounded-2xl ${step.iconClass} flex items-center justify-center shrink-0 shadow-sm group-hover:scale-110 transition-transform duration-300`}>
                                             <step.icon size={28} />
                                         </div>
                                         <div>
@@ -410,8 +408,8 @@ const Home = () => {
                             <div className="absolute inset-0 bg-gradient-to-tr from-gold-100 to-blue-50 rounded-[3rem] transform rotate-3 scale-105 opacity-50"></div>
                             <div className="bg-gray-900 rounded-[3rem] shadow-2xl overflow-hidden relative border border-gray-100 h-[600px] group">
                                 <img
-                                    src="/images/timeline-home.jpg"
-                                    onError={(e) => e.target.src = 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=800'}
+                                    src="/images/hero-home.png"
+                                    onError={(e) => { e.currentTarget.src = 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=800'; }}
                                     alt="Collaboration"
                                     className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
                                 />
