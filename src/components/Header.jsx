@@ -23,6 +23,8 @@ const Header = () => {
         closeMobileMenu();
     }, [location, closeMobileMenu]);
 
+    const isSolidHeader = isScrolled || location.pathname === '/services/it';
+
     const services = [
         { title: "IT Training & Consultancy", path: "/services/it", desc: "Master robust tech skills" },
         { title: "Global Matrimony", path: "/services/marriage", desc: "Find your perfect partner" },
@@ -36,7 +38,7 @@ const Header = () => {
     return (
         <>
             <header
-                className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 border-b ${isScrolled ? 'bg-white/90 backdrop-blur-md shadow-md py-3 border-white/20' : 'bg-white/10 backdrop-blur-md py-4 border-white/10 shadow-sm'
+                className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 border-b ${isSolidHeader ? 'bg-white/90 backdrop-blur-md shadow-md py-3 border-slate-200/70' : 'bg-white/10 backdrop-blur-md py-4 border-white/10 shadow-sm'
                     }`}
             >
                 <div className="container-custom flex items-center justify-between">
@@ -47,7 +49,7 @@ const Header = () => {
 
                     {/* Desktop nav */}
                     <nav className="hidden md:flex items-center space-x-8">
-                        <Link to="/" className={`relative group py-2 font-bold text-sm tracking-wide transition-colors ${isScrolled ? (location.pathname === '/' ? 'text-gold-600' : 'text-gray-900 hover:text-gold-600') : 'text-white drop-shadow-md hover:text-gold-100'}`}>
+                        <Link to="/" className={`relative group py-2 font-bold text-sm tracking-wide transition-colors ${isSolidHeader ? (location.pathname === '/' ? 'text-gold-600' : 'text-gray-900 hover:text-gold-600') : 'text-white drop-shadow-md hover:text-gold-100'}`}>
                             HOME
                             <span className={`absolute bottom-0 left-0 h-0.5 bg-current transition-all duration-300 ease-out ${location.pathname === '/' ? 'w-full' : 'w-0 group-hover:w-full'}`}></span>
                         </Link>
@@ -57,7 +59,7 @@ const Header = () => {
                             onMouseEnter={() => setHoveredService(true)}
                             onMouseLeave={() => setHoveredService(false)}
                         >
-                            <button className={`flex items-center space-x-1 relative py-2 font-bold text-sm tracking-wide transition-colors ${isScrolled ? (location.pathname.includes('/services') ? 'text-gold-600' : 'text-gray-900 hover:text-gold-600') : 'text-white drop-shadow-md hover:text-gold-100'}`}>
+                            <button className={`flex items-center space-x-1 relative py-2 font-bold text-sm tracking-wide transition-colors ${isSolidHeader ? (location.pathname.includes('/services') ? 'text-gold-600' : 'text-gray-900 hover:text-gold-600') : 'text-white drop-shadow-md hover:text-gold-100'}`}>
                                 <span>SERVICES</span>
                                 <ChevronDown size={14} className="group-hover:rotate-180 transition-transform duration-300" />
                                 <span className={`absolute bottom-0 left-0 h-0.5 bg-current transition-all duration-300 ease-out ${location.pathname.includes('/services') ? 'w-full' : 'w-0 group-hover:w-full'}`}></span>
@@ -99,11 +101,11 @@ const Header = () => {
                         </div>
 
 
-                        <Link to="/about" className={`relative group py-2 font-bold text-sm tracking-wide transition-colors ${isScrolled ? (location.pathname === '/about' ? 'text-gold-600' : 'text-gray-900 hover:text-gold-600') : 'text-white drop-shadow-md hover:text-gold-100'}`}>
+                        <Link to="/about" className={`relative group py-2 font-bold text-sm tracking-wide transition-colors ${isSolidHeader ? (location.pathname === '/about' ? 'text-gold-600' : 'text-gray-900 hover:text-gold-600') : 'text-white drop-shadow-md hover:text-gold-100'}`}>
                             ABOUT
                             <span className={`absolute bottom-0 left-0 h-0.5 bg-current transition-all duration-300 ease-out ${location.pathname === '/about' ? 'w-full' : 'w-0 group-hover:w-full'}`}></span>
                         </Link>
-                        <Link to="/contact" className={`relative group py-2 font-bold text-sm tracking-wide transition-colors ${isScrolled ? (location.pathname === '/contact' ? 'text-gold-600' : 'text-gray-900 hover:text-gold-600') : 'text-white drop-shadow-md hover:text-gold-100'}`}>
+                        <Link to="/contact" className={`relative group py-2 font-bold text-sm tracking-wide transition-colors ${isSolidHeader ? (location.pathname === '/contact' ? 'text-gold-600' : 'text-gray-900 hover:text-gold-600') : 'text-white drop-shadow-md hover:text-gold-100'}`}>
                             CONTACT
                             <span className={`absolute bottom-0 left-0 h-0.5 bg-current transition-all duration-300 ease-out ${location.pathname === '/contact' ? 'w-full' : 'w-0 group-hover:w-full'}`}></span>
                         </Link>
@@ -115,7 +117,7 @@ const Header = () => {
                                 <button
                                     onClick={() => setShowUserMenu(prev => !prev)}
                                     onBlur={() => setTimeout(() => setShowUserMenu(false), 150)}
-                                    className={`flex items-center gap-2 px-4 py-2.5 rounded-full font-sans font-semibold transition-all duration-300 shadow-lg border border-gold-200 ${isScrolled ? 'bg-white text-gray-800 hover:bg-gray-50' : 'bg-white/20 text-white hover:bg-white/30 backdrop-blur-md'}`}
+                                    className={`flex items-center gap-2 px-4 py-2.5 rounded-full font-sans font-semibold transition-all duration-300 shadow-lg border border-gold-200 ${isSolidHeader ? 'bg-white text-gray-800 hover:bg-gray-50' : 'bg-white/20 text-white hover:bg-white/30 backdrop-blur-md'}`}
                                 >
                                     <div className="w-7 h-7 rounded-full bg-gold-500 text-white flex items-center justify-center text-xs font-bold">
                                         {user?.name?.charAt(0).toUpperCase() || 'U'}
@@ -183,7 +185,7 @@ const Header = () => {
                         ) : (
                             <button
                                 onClick={openLogin}
-                                className={`flex items-center space-x-2 px-6 py-2.5 rounded-full font-sans font-semibold transition-all duration-300 shadow-lg ${isScrolled ? 'bg-gradient-to-r from-gold-500 to-gold-600 text-white hover:shadow-gold-200' : 'bg-white text-gold-600 hover:bg-gold-50'}`}
+                                className={`flex items-center space-x-2 px-6 py-2.5 rounded-full font-sans font-semibold transition-all duration-300 shadow-lg ${isSolidHeader ? 'bg-gradient-to-r from-gold-500 to-gold-600 text-white hover:shadow-gold-200' : 'bg-white text-gold-600 hover:bg-gold-50'}`}
                             >
                                 <User size={16} />
                                 <span>Login</span>
