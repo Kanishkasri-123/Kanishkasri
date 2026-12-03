@@ -1,8 +1,59 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Flower, Sun, Moon, Wind, Calendar, Sparkles, Heart, Star, Clock, Leaf, Home, Users, Phone } from 'lucide-react';
+import { Flower, Sun, Moon, Calendar, Sparkles, Heart, Star, Clock, Leaf, Home, Users, Phone, Compass, BookOpen, Flame, Package, Video, ArrowRight, UserCheck } from 'lucide-react';
 import { useUI } from '../../context/useUI';
 import { Link } from 'react-router-dom';
+
+const MASTER_AVINASH_SERVICES = [
+    {
+        icon: Flower,
+        tag: "1:1 Guidance",
+        title: "1:1 Yoga, Meditation, Healing & Spirit-Guide Sessions",
+        desc: "Personalized one-on-one sessions tailored to your physical vitality, mental stillness, and spiritual growth. Combines restorative yoga postures, breath-centered meditation, deep energy healing, and intuitive spirit-guide alignment for lasting inner clarity.",
+    },
+    {
+        icon: Home,
+        tag: "In-Person",
+        title: "Client Visits at the Office or Home",
+        desc: "Convenient on-site spiritual consultations, space cleansing, and private healing sessions conducted directly at your residence or workplace. Ideal for families and business owners seeking peaceful, uplifting energy without needing to travel.",
+    },
+    {
+        icon: Sparkles,
+        tag: "Sacred Rituals",
+        title: "Special-Occasion Pooja",
+        desc: "Authentic Vedic rituals performed with devotion for milestones such as Griha Pravesh, naming ceremonies, anniversaries, birthdays, and new business openings. Every ceremony is customized to invoke blessings, prosperity, and protection for your family.",
+    },
+    {
+        icon: Compass,
+        tag: "Space Harmony",
+        title: "Vastu Correction for Homes",
+        desc: "Practical, non-destructive Vastu analysis and elemental balancing designed to clear energetic blockages in existing or new homes. Focuses on directional harmony and gentle remedies that nurture health, peace, and financial stability.",
+    },
+    {
+        icon: BookOpen,
+        tag: "Energy Alignment",
+        title: "Switch Words and Mantras",
+        desc: "Customized affirmations, sacred switch words, and Vedic mantra prescriptions aligned with your personal goals and emotional needs. Simple daily chanting practices help rewire subconscious patterns and invite focus, calm, and abundance.",
+    },
+    {
+        icon: Flame,
+        tag: "Live Streaming",
+        title: "Online Pooja and Havan",
+        desc: "Live-streamed sacred fire rituals (Havan) and sankalpa-based poojas performed in your name and gotra from anywhere in the world. Includes guided participation steps so your household receives complete spiritual benefits from home.",
+    },
+    {
+        icon: Package,
+        tag: "Global Supply",
+        title: "Pooja Items for Import and Export",
+        desc: "Ethically sourced, authentic ritual essentials—including brassware, pure incense, samagri, crystals, and sacred idols—prepared for domestic supply and international export. Carefully packaged to meet global shipping standards for temples, retailers, and homes.",
+    },
+    {
+        icon: Video,
+        tag: "Worldwide Access",
+        title: "Online Sessions via WhatsApp, Zoom or Google Meet",
+        desc: "Flexible remote consultations, guided meditation, healing, and spiritual mentoring accessible worldwide via WhatsApp Video, Zoom, or Google Meet. Seamlessly fit transformative guidance into your schedule across any time zone.",
+    },
+];
 
 const MeditationServices = () => {
     const { openServiceModal } = useUI();
@@ -84,8 +135,12 @@ const MeditationServices = () => {
                                 >
                                     <span className="flex items-center gap-2"><Calendar size={18} /> Begin Transformation</span>
                                 </button>
-                                <button className="px-8 py-4 rounded-full font-sans font-bold text-gray-900 bg-white/40 hover:bg-white border border-white/50 hover:border-gold-200 transition-all flex items-center gap-2 hover:shadow-lg">
-                                    Our Mission <span className="group-hover:translate-x-1 transition-transform">→</span>
+                                <button
+                                    type="button"
+                                    onClick={() => document.getElementById('master-avinash-services')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                                    className="px-8 py-4 rounded-full font-sans font-bold text-gray-900 bg-white/40 hover:bg-white border border-white/50 hover:border-gold-200 transition-all flex items-center gap-2 hover:shadow-lg cursor-pointer"
+                                >
+                                    Explore Services <span>→</span>
                                 </button>
                             </motion.div>
                         </div>
@@ -329,12 +384,84 @@ const MeditationServices = () => {
                                     {cls.desc}
                                 </p>
 
-                                <button className={`mt-8 w-full py-3 rounded-xl font-bold text-sm transition-colors ${cls.active ? 'bg-gold-500 text-white hover:bg-gold-400' : 'bg-gray-100 text-gray-900 hover:bg-gold-50 hover:text-gold-600'}`}>
+                                <button
+                                    type="button"
+                                    onClick={() => openServiceModal('meditation', `Join Session: ${cls.title}`)}
+                                    className={`mt-8 w-full py-3 rounded-xl font-bold text-sm transition-colors cursor-pointer ${cls.active ? 'bg-gold-500 text-white hover:bg-gold-400' : 'bg-gray-100 text-gray-900 hover:bg-gold-50 hover:text-gold-600'}`}
+                                >
                                     Join Session
                                 </button>
                             </motion.div>
                         ))}
                     </motion.div>
+                </div>
+            </section>
+
+            {/* Master Avinash - Specialized Spiritual & Holistic Services */}
+            <section id="master-avinash-services" className="py-24 bg-white/60 backdrop-blur-sm border-y border-gold-100/60 scroll-mt-20">
+                <div className="container-custom">
+                    <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+                        <div className="max-w-2xl">
+                            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-50 border border-gold-200 text-gold-700 text-xs font-bold uppercase tracking-widest mb-4">
+                                <UserCheck size={14} /> Guided by Master Avinash
+                            </div>
+                            <h2 className="text-3xl md:text-5xl font-bold text-gray-900 font-display leading-tight">
+                                Personalized Spiritual, Vastu &amp; Ritual Services
+                            </h2>
+                            <p className="text-gray-600 text-base md:text-lg mt-3 leading-relaxed">
+                                Authentic Vedic rituals, energy healing, Vastu harmony, and 1:1 guided sessions by <strong className="text-gray-900">Master Avinash</strong> — available in person and globally online.
+                            </p>
+                        </div>
+
+                        <button
+                            type="button"
+                            onClick={() => openServiceModal('meditation', 'Consult Master Avinash')}
+                            className="px-7 py-3.5 rounded-full bg-gradient-to-r from-gold-500 to-amber-600 text-white font-bold text-sm shadow-lg shadow-gold-200/60 hover:-translate-y-0.5 transition-all inline-flex items-center gap-2 self-start lg:self-auto cursor-pointer"
+                        >
+                            Book Consultation with Master Avinash <ArrowRight size={16} />
+                        </button>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        {MASTER_AVINASH_SERVICES.map((service) => {
+                            const ServiceIcon = service.icon;
+                            return (
+                                <motion.div
+                                    key={service.title}
+                                    initial={{ opacity: 0, y: 20 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true }}
+                                    className="bg-white rounded-3xl p-6 border border-gold-100 shadow-sm hover:shadow-xl hover:border-gold-300 transition-all duration-300 flex flex-col group"
+                                >
+                                    <div className="flex items-center justify-between gap-2 mb-4">
+                                        <div className="w-12 h-12 rounded-2xl bg-gold-50 border border-gold-100 text-gold-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                            <ServiceIcon size={22} />
+                                        </div>
+                                        <span className="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200/70 text-[10px] font-bold uppercase tracking-wider">
+                                            {service.tag}
+                                        </span>
+                                    </div>
+
+                                    <h3 className="text-lg font-bold text-gray-900 font-display mb-2.5 leading-snug group-hover:text-gold-700 transition-colors">
+                                        {service.title}
+                                    </h3>
+
+                                    <p className="text-sm text-gray-600 leading-relaxed flex-grow">
+                                        {service.desc}
+                                    </p>
+
+                                    <button
+                                        type="button"
+                                        onClick={() => openServiceModal('meditation', `Master Avinash: ${service.title}`)}
+                                        className="mt-5 pt-4 border-t border-gray-100 w-full flex items-center justify-between text-xs font-bold text-gold-700 hover:text-amber-700 transition-colors cursor-pointer"
+                                    >
+                                        <span>Book with Master Avinash</span>
+                                        <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                                    </button>
+                                </motion.div>
+                            );
+                        })}
+                    </div>
                 </div>
             </section>
 
