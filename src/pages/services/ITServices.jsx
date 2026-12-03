@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
     CheckCircle,
@@ -6,65 +6,73 @@ import {
     Star,
     Phone,
     X,
-    Layers,
     BookOpen,
     Clock,
-    Zap,
-    Laptop,
     ShieldCheck,
     TrendingUp,
     CreditCard,
     Briefcase,
     Users,
     Award,
+    Search,
+    LayoutGrid,
+    TableProperties,
+    Calendar,
+    GraduationCap,
+    Sparkles,
+    Laptop,
 } from 'lucide-react';
-import { courses as rawCourses, jobOffers, ENROLLMENT_FEE_INR } from '../../data/mockData';
+import {
+    courses as rawCourses,
+    COURSE_CATEGORIES,
+    jobOffers,
+    ENROLLMENT_FEE_INR,
+} from '../../data/mockData';
 import { useUI } from '../../context/useUI';
 import api from '../../api/client';
 
-const COURSE_EXTENSIONS = {
-    1: {
-        about: "Our Full Stack Development track focuses on building scalable, production-ready web applications. You will master frontend reactivity, backend APIs, database optimization, and cloud deployment.",
-        syllabus: ["Architecture of MERN", "React Hooks & Context", "Node.js Event Loop", "Database Indexing", "Deployment on AWS"],
-        outcomes: ["Certified Full Stack Architect", "10+ Real-world Projects", "MNC Interview Prep"],
-        salary: "8 - 15 LPA",
-        role: "Full Stack Engineer"
-    },
-    2: {
-        about: "Designed for engineers building resilient cloud infrastructure. Cover Infrastructure as Code, automated CI/CD delivery, container orchestration, and high-availability monitoring.",
-        syllabus: ["AWS Core Services", "Docker Containerization", "Kubernetes Orchestration", "CI/CD Pipelines", "IaC with Terraform"],
-        outcomes: ["DevOps Professional Cert", "Cloud Migration Projects", "Infrastructure Mastery"],
-        salary: "12 - 25 LPA",
-        role: "Cloud & DevOps Engineer"
-    },
-    3: {
-        about: "Move from Python fundamentals to production machine learning models, deep learning with TensorFlow, NLP workflows, and end-to-end data pipelines.",
-        syllabus: ["Statistics for AI", "Machine Learning Models", "Deep Learning with TensorFlow", "Natural Language Processing", "Big Data Analytics"],
-        outcomes: ["Applied AI Portfolio", "NLP & Vision Projects", "Model Deployment"],
-        salary: "15 - 30 LPA",
-        role: "Data Scientist / ML"
-    },
-    4: {
-        about: "Develop practical offensive and defensive security skills: network penetration testing, OWASP application hardening, incident response, and enterprise risk compliance.",
-        syllabus: ["Network Penetration", "Risk Assessment", "Web App Security", "Incident Response", "Compliance Standards"],
-        outcomes: ["Ethical Hacking Labs", "Security Audit Projects", "SOC Readiness"],
-        salary: "10 - 20 LPA",
-        role: "Security Analyst"
-    },
-};
+const formatInr = (value) => Number(value ?? ENROLLMENT_FEE_INR).toLocaleString('en-IN');
 
 const ITServices = () => {
     const [activeTab, setActiveTab] = useState('courses');
+    const [activeCategory, setActiveCategory] = useState('All');
+    const [searchQuery, setSearchQuery] = useState('');
+    const [viewMode, setViewMode] = useState('grid'); // 'grid' | 'table'
+    const [selectedCourseModal, setSelectedCourseModal] = useState(null);
     const [isFormOpen, setIsFormOpen] = useState(false);
-    const [expandedCourse, setExpandedCourse] = useState(null);
     const { openServiceModal } = useUI();
 
     const openEnrollment = () => setIsFormOpen(true);
     const closeEnrollment = () => setIsFormOpen(false);
 
-    const toggleDetails = (id) => {
-        setExpandedCourse(expandedCourse === id ? null : id);
-    };
+    const minLaunchFee = useMemo(
+        () => Math.min(...rawCourses.map((c) => Number(c.priceInr ?? ENROLLMENT_FEE_INR))),
+        []
+    );
+
+    const categoryCounts = useMemo(() => {
+        const counts = { All: rawCourses.length };
+        COURSE_CATEGORIES.slice(1).forEach((cat) => {
+            counts[cat] = rawCourses.filter((c) => c.category === cat).length;
+        });
+        return counts;
+    }, []);
+
+    const filteredCourses = useMemo(() => {
+        const q = searchQuery.trim().toLowerCase();
+        return rawCourses.filter((course) => {
+            const matchesCategory = activeCategory === 'All' || course.category === activeCategory;
+            if (!matchesCategory) return false;
+            if (!q) return true;
+            return (
+                course.title.toLowerCase().includes(q) ||
+                course.subtitle?.toLowerCase().includes(q) ||
+                course.targetRole?.toLowerCase().includes(q) ||
+                course.category?.toLowerCase().includes(q) ||
+                course.tech.some((t) => t.toLowerCase().includes(q))
+            );
+        });
+    }, [activeCategory, searchQuery]);
 
     const scrollToTracks = () => {
         setActiveTab('courses');
@@ -73,6 +81,7 @@ const ITServices = () => {
 
     const handleDirectCheckout = (course = rawCourses[0]) => {
         if (!course) return;
+        setSelectedCourseModal(null);
         openServiceModal(
             'it-checkout',
             `Enroll: ${course.title}`,
@@ -102,7 +111,7 @@ const ITServices = () => {
 
                 <div className="container-custom relative z-10">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                        {/* Left Column: Core Copy & Actions */}
+                        {/* Left Column */}
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
@@ -111,7 +120,7 @@ const ITServices = () => {
                         >
                             <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-400/25 text-blue-300 text-xs font-semibold uppercase tracking-widest mb-6">
                                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                                Enterprise IT Academy • Live Mentorship
+                                Enterprise IT Academy • Launch Batches Open
                             </div>
 
                             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white font-display leading-[1.08] tracking-tight mb-6">
@@ -122,7 +131,7 @@ const ITServices = () => {
                             </h1>
 
                             <p className="text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed mb-8">
-                                Industry-validated curriculum, live architectural projects, and structured placement support mentored by senior engineers from leading MNCs.
+                                Job-ready programs across Data Engineering, Multi-Cloud, AI, BI Analytics, Full Stack, and Cybersecurity — taught live by practicing MNC architects.
                             </p>
 
                             <div className="flex flex-wrap items-center gap-4">
@@ -131,14 +140,14 @@ const ITServices = () => {
                                     onClick={scrollToTracks}
                                     className="px-7 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm sm:text-base shadow-lg shadow-blue-950/60 transition-all flex items-center gap-2.5 cursor-pointer"
                                 >
-                                    Explore Courses <ArrowRight size={18} />
+                                    Explore {rawCourses.length} Courses <ArrowRight size={18} />
                                 </button>
                                 <button
                                     type="button"
                                     onClick={() => handleDirectCheckout(rawCourses[0])}
                                     className="px-6 py-3.5 rounded-xl bg-white text-slate-900 hover:bg-slate-100 font-semibold text-sm sm:text-base transition-all flex items-center gap-2 cursor-pointer"
                                 >
-                                    <CreditCard size={17} className="text-blue-600" /> Enroll Seat (₹{ENROLLMENT_FEE_INR})
+                                    <CreditCard size={17} className="text-blue-600" /> Enroll via Razorpay
                                 </button>
                                 <button
                                     type="button"
@@ -149,24 +158,24 @@ const ITServices = () => {
                                 </button>
                             </div>
 
-                            {/* Executive Trust Metrics */}
+                            {/* Trust Metrics */}
                             <div className="grid grid-cols-3 gap-6 max-w-lg mt-10 pt-8 border-t border-white/10">
                                 <div>
                                     <div className="text-2xl sm:text-3xl font-bold text-white font-display">{rawCourses.length} Tracks</div>
-                                    <div className="text-xs text-slate-400 font-medium mt-0.5">Role-Aligned Programs</div>
+                                    <div className="text-xs text-slate-400 font-medium mt-0.5">Cloud, Data &amp; Dev</div>
                                 </div>
                                 <div>
-                                    <div className="text-2xl sm:text-3xl font-bold text-emerald-400 font-display">₹{ENROLLMENT_FEE_INR}</div>
-                                    <div className="text-xs text-slate-400 font-medium mt-0.5">Razorpay Seat Lock</div>
+                                    <div className="text-2xl sm:text-3xl font-bold text-emerald-400 font-display">From ₹{formatInr(minLaunchFee)}</div>
+                                    <div className="text-xs text-slate-400 font-medium mt-0.5">Special Launch Fees</div>
                                 </div>
                                 <div>
-                                    <div className="text-2xl sm:text-3xl font-bold text-sky-400 font-display">8–25 LPA</div>
-                                    <div className="text-xs text-slate-400 font-medium mt-0.5">Target Outcome Range</div>
+                                    <div className="text-2xl sm:text-3xl font-bold text-sky-400 font-display">3.5 Wks–3.5 Mos</div>
+                                    <div className="text-xs text-slate-400 font-medium mt-0.5">Structured Cohorts</div>
                                 </div>
                             </div>
                         </motion.div>
 
-                        {/* Right Column: Clean Framed Showcase Card */}
+                        {/* Right Column */}
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
@@ -186,7 +195,7 @@ const ITServices = () => {
                                             Live Mentor Cohorts
                                         </span>
                                         <span className="px-3 py-1 rounded-lg bg-emerald-500/90 text-xs font-bold text-slate-950">
-                                            Admissions Open
+                                            Launch Offer Active
                                         </span>
                                     </div>
                                 </div>
@@ -214,21 +223,22 @@ const ITServices = () => {
                 </div>
             </section>
 
-            {/* Courses / Placements Section */}
+            {/* Courses / Placements Catalog Section */}
             <div id="it-tracks" className="container-custom py-16 md:py-20 scroll-mt-20">
-                <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6 border-b border-slate-200 pb-8">
+                <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 gap-6">
                     <div>
                         <span className="text-xs font-bold uppercase tracking-widest text-blue-600 mb-2 block">
-                            Career Programs
+                            Career Programs &amp; Launch Pricing
                         </span>
                         <h2 className="text-3xl md:text-4xl font-bold text-slate-900 font-display">
                             Specialized Tracks
                         </h2>
-                        <p className="text-slate-600 mt-2 text-base">
-                            Select a course to reserve your batch seat instantly or review full curriculum.
+                        <p className="text-slate-600 mt-2 text-base max-w-2xl">
+                            Compare durations, full module curricula, and launch fees across all {rawCourses.length} tracks — inspect full syllabus or enroll directly via Razorpay.
                         </p>
                     </div>
-                    <div className="bg-white p-1.5 rounded-2xl shadow-sm border border-slate-200 flex gap-1.5">
+
+                    <div className="bg-white p-1.5 rounded-2xl shadow-sm border border-slate-200 flex gap-1.5 flex-shrink-0">
                         <button
                             type="button"
                             onClick={() => setActiveTab('courses')}
@@ -253,165 +263,325 @@ const ITServices = () => {
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
-                            className="space-y-8"
                         >
-                            {rawCourses.map((course, idx) => {
-                                const ext = COURSE_EXTENSIONS[course.id] || {
-                                    about: `This ${course.title} program covers foundational principles through production-grade system patterns with guided live projects.`,
-                                    outcomes: ["Professional Cert", "Capstone Project", "MNC Prep"],
-                                    salary: "6 - 12 LPA",
-                                    role: "Software Professional",
-                                    syllabus: ["Core Fundamentals", "Applied Modules", "Live Capstone"]
-                                };
-                                return (
-                                    <motion.div
-                                        key={course.id}
-                                        initial={{ opacity: 0, y: 16 }}
-                                        whileInView={{ opacity: 1, y: 0 }}
-                                        viewport={{ once: true }}
-                                        className={`bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-200/90 flex flex-col ${idx % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'} items-stretch transition-all duration-300 hover:shadow-xl hover:border-blue-200`}
-                                    >
-                                        {/* Image Side */}
-                                        <div className="md:w-5/12 relative min-h-[220px] md:min-h-full overflow-hidden group bg-slate-100">
-                                            <img
-                                                src={course.image}
-                                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                                                alt={course.title}
-                                            />
-                                            <div className="absolute top-4 left-4">
-                                                <span className="bg-white/95 backdrop-blur-md px-3 py-1 rounded-lg text-xs font-bold text-slate-800 shadow-sm border border-slate-200/70">
-                                                    {course.level}
+                            {/* Interactive Filter, Search & View Toggle Toolbar */}
+                            <div className="bg-white rounded-3xl border border-slate-200 p-4 sm:p-5 mb-8 shadow-sm space-y-4">
+                                <div className="flex flex-col lg:flex-row gap-4 lg:items-center justify-between">
+                                    {/* Search */}
+                                    <div className="relative flex-1 max-w-xl">
+                                        <Search size={17} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                                        <input
+                                            type="text"
+                                            value={searchQuery}
+                                            onChange={(e) => setSearchQuery(e.target.value)}
+                                            placeholder="Search course, skill, or role (e.g. Fabric, Azure, React, Power BI...)"
+                                            className="w-full pl-10 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all"
+                                        />
+                                        {searchQuery && (
+                                            <button
+                                                type="button"
+                                                onClick={() => setSearchQuery('')}
+                                                aria-label="Clear search"
+                                                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                                            >
+                                                <X size={15} />
+                                            </button>
+                                        )}
+                                    </div>
+
+                                    {/* View Switcher */}
+                                    <div className="flex items-center justify-between sm:justify-end gap-3">
+                                        <span className="text-xs font-semibold text-slate-500">
+                                            Showing <strong className="text-slate-900">{filteredCourses.length}</strong> of {rawCourses.length}
+                                        </span>
+                                        <div className="bg-slate-100 p-1 rounded-xl flex items-center gap-1 border border-slate-200/80">
+                                            <button
+                                                type="button"
+                                                onClick={() => setViewMode('grid')}
+                                                className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${viewMode === 'grid' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}
+                                            >
+                                                <LayoutGrid size={14} /> Detailed Cards
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={() => setViewMode('table')}
+                                                className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${viewMode === 'table' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}
+                                            >
+                                                <TableProperties size={14} /> Fee Schedule
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {/* Category Filter Pills */}
+                                <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
+                                    {COURSE_CATEGORIES.map((category) => {
+                                        const isActive = activeCategory === category;
+                                        return (
+                                            <button
+                                                key={category}
+                                                type="button"
+                                                onClick={() => setActiveCategory(category)}
+                                                className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer border ${isActive ? 'bg-blue-600 text-white border-blue-600 shadow-sm' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}`}
+                                            >
+                                                <span>{category}</span>
+                                                <span className={`px-1.5 py-0.5 rounded-md text-[10px] font-bold ${isActive ? 'bg-white/20 text-white' : 'bg-white text-slate-500 border border-slate-200'}`}>
+                                                    {categoryCounts[category] ?? 0}
                                                 </span>
-                                            </div>
-                                        </div>
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+                            </div>
 
-                                        {/* Content Side */}
-                                        <div className="md:w-7/12 p-6 md:p-8 flex flex-col justify-center">
-                                            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                                                <div className="flex items-center gap-1.5 text-amber-500 font-bold text-sm">
-                                                    <Star size={14} fill="currentColor" /> {course.rating}
-                                                    <span className="text-slate-400 font-medium text-xs">({course.reviews} Learners)</span>
-                                                </div>
-                                                <div className="flex items-center gap-2 text-xs">
-                                                    <span className="flex items-center gap-1 text-slate-500 font-semibold">
-                                                        <Clock size={13} /> {course.duration}
-                                                    </span>
-                                                    <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold">
-                                                        ₹{course.priceInr ?? ENROLLMENT_FEE_INR} Registration
-                                                    </span>
-                                                </div>
-                                            </div>
-
-                                            <h3 className="text-2xl font-bold text-slate-900 mb-3 font-display leading-snug">
-                                                {course.title}
-                                            </h3>
-
-                                            <div className="flex flex-wrap gap-1.5 mb-4">
-                                                {course.tech.map((t, i) => (
-                                                    <span key={i} className="px-3 py-1 bg-slate-100 text-slate-700 text-[11px] font-semibold rounded-full">
-                                                        {t}
-                                                    </span>
+                            {filteredCourses.length === 0 ? (
+                                <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center shadow-sm">
+                                    <p className="text-slate-700 font-semibold text-lg mb-2">No courses matched "{searchQuery}"</p>
+                                    <p className="text-slate-500 text-sm mb-6">Try searching another keyword or reset category filters.</p>
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setActiveCategory('All');
+                                            setSearchQuery('');
+                                        }}
+                                        className="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-blue-600 transition-colors cursor-pointer"
+                                    >
+                                        Reset Filters
+                                    </button>
+                                </div>
+                            ) : viewMode === 'table' ? (
+                                /* ── FEE & DURATION SCHEDULE TABLE VIEW ─────────────── */
+                                <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                                    <div className="overflow-x-auto">
+                                        <table className="w-full text-left border-collapse">
+                                            <thead>
+                                                <tr className="bg-slate-900 text-white text-xs uppercase tracking-wider">
+                                                    <th className="py-4 px-5 font-semibold">Course Program</th>
+                                                    <th className="py-4 px-5 font-semibold">Duration &amp; Batch</th>
+                                                    <th className="py-4 px-5 font-semibold">Target Role &amp; Level</th>
+                                                    <th className="py-4 px-5 font-semibold">Launch Fee</th>
+                                                    <th className="py-4 px-5 font-semibold text-right">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody className="divide-y divide-slate-100 text-sm">
+                                                {filteredCourses.map((course) => (
+                                                    <tr key={course.id} className="hover:bg-blue-50/40 transition-colors">
+                                                        <td className="py-4 px-5">
+                                                            <div className="font-bold text-slate-900">{course.title}</div>
+                                                            <div className="text-xs text-slate-500 mt-0.5">{course.subtitle}</div>
+                                                            <div className="flex flex-wrap gap-1 mt-2">
+                                                                {course.tech.slice(0, 4).map((t) => (
+                                                                    <span key={t} className="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-semibold">
+                                                                        {t}
+                                                                    </span>
+                                                                ))}
+                                                            </div>
+                                                        </td>
+                                                        <td className="py-4 px-5 whitespace-nowrap">
+                                                            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 font-semibold text-xs border border-blue-100">
+                                                                <Clock size={12} /> {course.duration}
+                                                            </div>
+                                                            <div className="text-[11px] text-slate-500 mt-1.5">{course.projectsCount}</div>
+                                                        </td>
+                                                        <td className="py-4 px-5">
+                                                            <div className="font-semibold text-slate-800">{course.targetRole}</div>
+                                                            <div className="text-xs text-slate-500 mt-0.5">{course.level} • {course.salaryRange}</div>
+                                                        </td>
+                                                        <td className="py-4 px-5 whitespace-nowrap">
+                                                            <div className="text-lg font-extrabold text-emerald-700 font-display">
+                                                                ₹{formatInr(course.priceInr)}
+                                                            </div>
+                                                            <div className="text-[10px] uppercase tracking-wider text-slate-400 font-bold">
+                                                                Launch Fee
+                                                            </div>
+                                                        </td>
+                                                        <td className="py-4 px-5 text-right whitespace-nowrap">
+                                                            <div className="inline-flex items-center gap-2">
+                                                                <button
+                                                                    type="button"
+                                                                    onClick={() => setSelectedCourseModal(course)}
+                                                                    className="px-3.5 py-2 rounded-xl border border-slate-200 text-slate-700 hover:border-blue-400 hover:text-blue-600 text-xs font-semibold transition-colors cursor-pointer"
+                                                                >
+                                                                    Syllabus
+                                                                </button>
+                                                                <button
+                                                                    type="button"
+                                                                    onClick={() => handleDirectCheckout(course)}
+                                                                    className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+                                                                >
+                                                                    <CreditCard size={13} /> Enroll
+                                                                </button>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
                                                 ))}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            ) : (
+                                /* ── RICH DETAILED CARDS GRID ───────────────────────── */
+                                <div className="grid grid-cols-1 lg:grid-cols-2 gap-7">
+                                    {filteredCourses.map((course) => (
+                                        <motion.div
+                                            key={course.id}
+                                            layout
+                                            initial={{ opacity: 0, y: 16 }}
+                                            whileInView={{ opacity: 1, y: 0 }}
+                                            viewport={{ once: true }}
+                                            className="bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-200/90 flex flex-col transition-all duration-300 hover:shadow-xl hover:border-blue-300 group"
+                                        >
+                                            {/* Card Visual Top */}
+                                            <div className="relative h-48 sm:h-52 overflow-hidden bg-slate-900">
+                                                <img
+                                                    src={course.image}
+                                                    onError={(e) => {
+                                                        e.currentTarget.src = '/images/it/cloud-devops.png';
+                                                    }}
+                                                    alt={course.title}
+                                                    className="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-700"
+                                                />
+                                                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-black/25" />
+
+                                                {/* Top Badges */}
+                                                <div className="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
+                                                    <div className="flex flex-wrap items-center gap-1.5">
+                                                        <span className="px-2.5 py-1 rounded-lg bg-white/95 backdrop-blur-md text-[11px] font-bold text-slate-900 shadow-sm">
+                                                            {course.category}
+                                                        </span>
+                                                        <span className="px-2.5 py-1 rounded-lg bg-slate-950/75 backdrop-blur-md text-[11px] font-semibold text-slate-100 border border-white/15">
+                                                            {course.level}
+                                                        </span>
+                                                    </div>
+                                                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-blue-600/95 backdrop-blur-md text-[11px] font-bold text-white shadow-sm">
+                                                        <Clock size={12} /> {course.duration}
+                                                    </span>
+                                                </div>
+
+                                                {/* Bottom Image Strip */}
+                                                <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between gap-3">
+                                                    <div className="flex items-center gap-1.5 text-amber-400 font-bold text-xs">
+                                                        <Star size={13} fill="currentColor" />
+                                                        <span className="text-white">{course.rating}</span>
+                                                        <span className="text-slate-300 font-normal">({course.reviews} learners)</span>
+                                                    </div>
+                                                    <span className="text-[11px] font-semibold text-sky-300 bg-slate-950/70 px-2.5 py-1 rounded-md border border-white/10 truncate max-w-[55%]">
+                                                        Role: {course.targetRole}
+                                                    </span>
+                                                </div>
                                             </div>
 
-                                            <p className="text-slate-600 leading-relaxed text-sm mb-5 line-clamp-3">
-                                                {ext.about}
-                                            </p>
+                                            {/* Card Body */}
+                                            <div className="p-6 flex-1 flex flex-col">
+                                                <div className="mb-4">
+                                                    <h3 className="text-xl sm:text-2xl font-bold text-slate-900 font-display leading-snug group-hover:text-blue-700 transition-colors">
+                                                        {course.title}
+                                                    </h3>
+                                                    <p className="text-xs font-semibold text-blue-600 mt-1">
+                                                        {course.subtitle}
+                                                    </p>
+                                                    <p className="text-slate-600 text-sm leading-relaxed mt-3">
+                                                        {course.overview}
+                                                    </p>
+                                                </div>
 
-                                            {/* Key Info Grid */}
-                                            <div className="grid grid-cols-2 gap-3 mb-6 bg-slate-50 rounded-2xl p-3.5 border border-slate-100">
-                                                <div className="flex items-center gap-2.5">
-                                                    <div className="w-9 h-9 rounded-xl bg-white text-blue-600 border border-slate-200/70 flex items-center justify-center flex-shrink-0">
-                                                        <TrendingUp size={16} />
+                                                {/* Structured 4-Cell Spec Grid */}
+                                                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5 mb-4">
+                                                    <div>
+                                                        <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Duration</div>
+                                                        <div className="font-bold text-slate-900 text-xs sm:text-sm mt-0.5">{course.duration}</div>
                                                     </div>
                                                     <div>
-                                                        <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Est. Salary</div>
-                                                        <div className="font-bold text-slate-900 text-sm">{ext.salary}</div>
-                                                    </div>
-                                                </div>
-                                                <div className="flex items-center gap-2.5">
-                                                    <div className="w-9 h-9 rounded-xl bg-white text-indigo-600 border border-slate-200/70 flex items-center justify-center flex-shrink-0">
-                                                        <Laptop size={16} />
+                                                        <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Est. CTC</div>
+                                                        <div className="font-bold text-slate-900 text-xs sm:text-sm mt-0.5">{course.salaryRange}</div>
                                                     </div>
                                                     <div>
-                                                        <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Target Role</div>
-                                                        <div className="font-bold text-slate-900 text-sm">{ext.role}</div>
+                                                        <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Hands-On</div>
+                                                        <div className="font-bold text-slate-900 text-xs sm:text-sm mt-0.5">{course.projectsCount}</div>
+                                                    </div>
+                                                    <div>
+                                                        <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Curriculum</div>
+                                                        <div className="font-bold text-blue-700 text-xs sm:text-sm mt-0.5">{course.modules.length} Modules</div>
                                                     </div>
                                                 </div>
-                                            </div>
 
-                                            <div className="flex flex-wrap items-center gap-2.5">
-                                                <button
-                                                    type="button"
-                                                    onClick={() => handleDirectCheckout(course)}
-                                                    className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold text-sm transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer"
-                                                >
-                                                    <CreditCard size={15} /> Enroll & Pay ₹{course.priceInr ?? ENROLLMENT_FEE_INR}
-                                                </button>
-                                                <button
-                                                    type="button"
-                                                    onClick={() => toggleDetails(course.id)}
-                                                    className={`px-4 py-2.5 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-1.5 border cursor-pointer ${expandedCourse === course.id ? 'bg-slate-900 border-slate-900 text-white' : 'bg-white border-slate-300 text-slate-700 hover:border-blue-500 hover:text-blue-600'}`}
-                                                >
-                                                    {expandedCourse === course.id ? 'Hide Syllabus' : 'View Syllabus'} <BookOpen size={14} />
-                                                </button>
-                                                <button
-                                                    type="button"
-                                                    onClick={openEnrollment}
-                                                    className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer"
-                                                >
-                                                    Enquire <ArrowRight size={14} />
-                                                </button>
-                                            </div>
+                                                {/* Tech Stack Pills */}
+                                                <div className="flex flex-wrap gap-1.5 mb-4">
+                                                    {course.tech.map((t) => (
+                                                        <span key={t} className="px-2.5 py-1 bg-slate-100 text-slate-700 border border-slate-200/70 text-[11px] font-semibold rounded-lg">
+                                                            {t}
+                                                        </span>
+                                                    ))}
+                                                </div>
 
-                                            {/* Expandable Details Area */}
-                                            <AnimatePresence>
-                                                {expandedCourse === course.id && (
-                                                    <motion.div
-                                                        initial={{ height: 0, opacity: 0 }}
-                                                        animate={{ height: 'auto', opacity: 1 }}
-                                                        exit={{ height: 0, opacity: 0 }}
-                                                        className="overflow-hidden"
-                                                    >
-                                                        <div className="mt-5 pt-5 border-t border-slate-200 grid grid-cols-1 gap-4">
-                                                            <div>
-                                                                <div className="text-xs font-bold text-blue-700 uppercase tracking-widest mb-3 flex items-center gap-1.5">
-                                                                    <Layers size={13} /> Technical Curriculum
-                                                                </div>
-                                                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                                                    {ext.syllabus.map((item, i) => (
-                                                                        <div key={i} className="p-3 bg-slate-50 rounded-xl border border-slate-200/80 flex items-center gap-2 text-xs text-slate-700 font-semibold">
-                                                                            <ShieldCheck size={14} className="text-blue-600 flex-shrink-0" /> {item}
-                                                                        </div>
-                                                                    ))}
-                                                                </div>
+                                                {/* Curriculum Modules Snapshot + Key Highlights */}
+                                                <div className="bg-blue-50/45 border border-blue-100 rounded-2xl p-4 mb-5 space-y-3">
+                                                    <div className="flex items-center justify-between text-[11px] font-bold text-blue-800 uppercase tracking-wider">
+                                                        <span className="flex items-center gap-1.5">
+                                                            <GraduationCap size={14} className="text-blue-600" /> Included Modules &amp; Deliverables
+                                                        </span>
+                                                        <span className="text-slate-500 font-semibold normal-case">{course.schedule}</span>
+                                                    </div>
+
+                                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                                                        {course.modules.map((mod, mIdx) => (
+                                                            <div key={mod.title} className="bg-white/90 px-2.5 py-1.5 rounded-lg border border-blue-100/80 text-xs text-slate-700 flex items-center gap-2">
+                                                                <span className="w-5 h-5 rounded-md bg-blue-100 text-blue-700 font-bold text-[10px] flex items-center justify-center flex-shrink-0">
+                                                                    {mIdx + 1}
+                                                                </span>
+                                                                <span className="font-semibold truncate">{mod.title}</span>
                                                             </div>
-                                                            <div className="bg-slate-900 p-5 rounded-2xl text-white">
-                                                                <div className="flex items-center gap-2 mb-3">
-                                                                    <Zap size={15} className="text-amber-400" />
-                                                                    <div className="font-semibold text-sm">Program Highlights</div>
-                                                                </div>
-                                                                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                                                    {[
-                                                                        "200+ hours of live architecture training",
-                                                                        "One-to-one mentorship with MNC Leads",
-                                                                        "Weekly mock interviews & resume review",
-                                                                        "Dedicated recruitment portal access"
-                                                                    ].map((benefit, i) => (
-                                                                        <li key={i} className="text-xs text-slate-300 flex items-start gap-2">
-                                                                            <CheckCircle size={13} className="text-emerald-400 mt-0.5 flex-shrink-0" /> {benefit}
-                                                                        </li>
-                                                                    ))}
-                                                                </ul>
-                                                            </div>
+                                                        ))}
+                                                    </div>
+
+                                                    <ul className="space-y-1.5 pt-1">
+                                                        {course.highlights.slice(0, 3).map((item) => (
+                                                            <li key={item} className="flex items-start gap-2 text-xs text-slate-700">
+                                                                <CheckCircle size={13} className="text-emerald-600 mt-0.5 flex-shrink-0" />
+                                                                <span>{item}</span>
+                                                            </li>
+                                                        ))}
+                                                    </ul>
+                                                </div>
+
+                                                {/* Card Pricing & CTA Footer */}
+                                                <div className="mt-auto pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
+                                                    <div>
+                                                        <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">
+                                                            Launch Offer Fee
+                                                        </span>
+                                                        <div className="flex items-baseline gap-2 mt-1">
+                                                            <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display">
+                                                                ₹{formatInr(course.priceInr)}
+                                                            </span>
+                                                            <span className="text-xs text-slate-500 font-medium">
+                                                                / {course.duration}
+                                                            </span>
                                                         </div>
-                                                    </motion.div>
-                                                )}
-                                            </AnimatePresence>
-                                        </div>
-                                    </motion.div>
-                                );
-                            })}
+                                                    </div>
+
+                                                    <div className="flex flex-wrap items-center gap-2">
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => setSelectedCourseModal(course)}
+                                                            className="px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm border border-slate-300 text-slate-700 hover:border-blue-500 hover:text-blue-600 transition-all flex items-center gap-1.5 cursor-pointer"
+                                                        >
+                                                            <BookOpen size={14} /> Full Syllabus
+                                                        </button>
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => handleDirectCheckout(course)}
+                                                            className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold text-xs sm:text-sm transition-all shadow-sm flex items-center gap-1.5 cursor-pointer"
+                                                        >
+                                                            <CreditCard size={14} /> Enroll • ₹{formatInr(course.priceInr)}
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </motion.div>
+                                    ))}
+                                </div>
+                            )}
                         </motion.div>
                     ) : (
                         <motion.div
@@ -514,6 +684,191 @@ const ITServices = () => {
                 </div>
             </section>
 
+            {/* Rich Course Details & Syllabus Modal */}
+            <AnimatePresence>
+                {selectedCourseModal && (
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        className="fixed inset-0 z-[90] flex items-center justify-center p-4 backdrop-blur-md bg-slate-950/70"
+                        onClick={() => setSelectedCourseModal(null)}
+                    >
+                        <motion.div
+                            initial={{ scale: 0.95, opacity: 0, y: 18 }}
+                            animate={{ scale: 1, opacity: 1, y: 0 }}
+                            exit={{ scale: 0.95, opacity: 0, y: 18 }}
+                            onClick={(e) => e.stopPropagation()}
+                            className="bg-white w-full max-w-3xl rounded-3xl shadow-2xl overflow-hidden border border-slate-200 max-h-[90vh] flex flex-col"
+                        >
+                            {/* Modal Header Banner */}
+                            <div className="relative bg-slate-950 text-white p-6 sm:p-8 flex-shrink-0">
+                                <button
+                                    type="button"
+                                    onClick={() => setSelectedCourseModal(null)}
+                                    aria-label="Close syllabus modal"
+                                    className="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+                                >
+                                    <X size={18} />
+                                </button>
+
+                                <div className="flex flex-wrap items-center gap-2 mb-3 pr-10">
+                                    <span className="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold">
+                                        {selectedCourseModal.category}
+                                    </span>
+                                    <span className="px-2.5 py-1 rounded-lg bg-white/10 text-slate-200 text-xs font-semibold">
+                                        {selectedCourseModal.duration}
+                                    </span>
+                                    <span className="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/25 text-xs font-bold">
+                                        Launch Fee: ₹{formatInr(selectedCourseModal.priceInr)}
+                                    </span>
+                                </div>
+
+                                <h3 className="text-2xl sm:text-3xl font-bold font-display text-white">
+                                    {selectedCourseModal.title}
+                                </h3>
+                                <p className="text-sky-300 text-sm font-medium mt-1">
+                                    {selectedCourseModal.subtitle}
+                                </p>
+                            </div>
+
+                            {/* Modal Scrollable Body */}
+                            <div className="p-6 sm:p-8 overflow-y-auto space-y-6">
+                                <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+                                    {selectedCourseModal.overview}
+                                </p>
+
+                                {/* Key Facts Grid */}
+                                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                                    <div className="flex items-start gap-2.5">
+                                        <Clock size={16} className="text-blue-600 mt-0.5 flex-shrink-0" />
+                                        <div>
+                                            <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Duration</div>
+                                            <div className="text-xs sm:text-sm font-bold text-slate-900">{selectedCourseModal.duration}</div>
+                                        </div>
+                                    </div>
+                                    <div className="flex items-start gap-2.5">
+                                        <TrendingUp size={16} className="text-emerald-600 mt-0.5 flex-shrink-0" />
+                                        <div>
+                                            <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Salary Range</div>
+                                            <div className="text-xs sm:text-sm font-bold text-slate-900">{selectedCourseModal.salaryRange}</div>
+                                        </div>
+                                    </div>
+                                    <div className="flex items-start gap-2.5">
+                                        <Laptop size={16} className="text-indigo-600 mt-0.5 flex-shrink-0" />
+                                        <div>
+                                            <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Target Role</div>
+                                            <div className="text-xs sm:text-sm font-bold text-slate-900">{selectedCourseModal.targetRole}</div>
+                                        </div>
+                                    </div>
+                                    <div className="flex items-start gap-2.5">
+                                        <Calendar size={16} className="text-amber-600 mt-0.5 flex-shrink-0" />
+                                        <div>
+                                            <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Hands-On</div>
+                                            <div className="text-xs sm:text-sm font-bold text-slate-900">{selectedCourseModal.projectsCount}</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {/* Structured Weekly Curriculum Modules */}
+                                <div>
+                                    <h4 className="text-sm font-bold uppercase tracking-wider text-slate-900 mb-3 flex items-center gap-2">
+                                        <BookOpen size={16} className="text-blue-600" /> Complete Module-by-Module Syllabus
+                                    </h4>
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                        {selectedCourseModal.modules.map((mod, idx) => (
+                                            <div key={mod.title} className="p-4 rounded-2xl border border-slate-200 bg-slate-50/60">
+                                                <div className="flex items-center justify-between gap-2 mb-2">
+                                                    <span className="text-xs font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-md">
+                                                        Module {idx + 1}
+                                                    </span>
+                                                    <span className="text-[11px] font-semibold text-slate-500">
+                                                        {mod.duration}
+                                                    </span>
+                                                </div>
+                                                <h5 className="font-bold text-slate-900 text-sm mb-2">{mod.title}</h5>
+                                                <ul className="space-y-1.5">
+                                                    {mod.topics.map((topic) => (
+                                                        <li key={topic} className="text-xs text-slate-600 flex items-start gap-2">
+                                                            <ShieldCheck size={13} className="text-blue-500 mt-0.5 flex-shrink-0" />
+                                                            <span>{topic}</span>
+                                                        </li>
+                                                    ))}
+                                                </ul>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                {/* Prerequisites, Schedule & Outcomes */}
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div className="p-4 rounded-2xl bg-slate-900 text-white space-y-2.5">
+                                        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sky-400">
+                                            <Sparkles size={14} /> Program Highlights
+                                        </div>
+                                        <ul className="space-y-2">
+                                            {selectedCourseModal.highlights.map((h) => (
+                                                <li key={h} className="flex items-start gap-2 text-xs text-slate-200">
+                                                    <CheckCircle size={13} className="text-emerald-400 mt-0.5 flex-shrink-0" />
+                                                    <span>{h}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+
+                                    <div className="p-4 rounded-2xl border border-slate-200 bg-white space-y-3 text-xs">
+                                        <div>
+                                            <div className="font-bold text-slate-400 uppercase tracking-wider text-[10px]">Training Mode &amp; Schedule</div>
+                                            <div className="font-semibold text-slate-800 mt-0.5">
+                                                {selectedCourseModal.mode} • {selectedCourseModal.schedule}
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <div className="font-bold text-slate-400 uppercase tracking-wider text-[10px]">Who Can Join</div>
+                                            <div className="text-slate-600 mt-0.5">{selectedCourseModal.prerequisites}</div>
+                                        </div>
+                                        <div>
+                                            <div className="font-bold text-slate-400 uppercase tracking-wider text-[10px]">Certification</div>
+                                            <div className="font-semibold text-blue-700 mt-0.5">{selectedCourseModal.certification}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Modal Footer Actions */}
+                            <div className="p-5 sm:px-8 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-4 flex-shrink-0">
+                                <div>
+                                    <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Launch Fee</div>
+                                    <div className="text-2xl font-extrabold text-slate-900 font-display">
+                                        ₹{formatInr(selectedCourseModal.priceInr)}
+                                        <span className="text-xs font-medium text-slate-500 ml-2">({selectedCourseModal.duration})</span>
+                                    </div>
+                                </div>
+                                <div className="flex flex-wrap items-center gap-3">
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setSelectedCourseModal(null);
+                                            openEnrollment();
+                                        }}
+                                        className="px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 font-semibold text-sm transition-colors cursor-pointer"
+                                    >
+                                        Free Counselling
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => handleDirectCheckout(selectedCourseModal)}
+                                        className="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md flex items-center gap-2 transition-colors cursor-pointer"
+                                    >
+                                        <CreditCard size={16} /> Enroll &amp; Pay ₹{formatInr(selectedCourseModal.priceInr)}
+                                    </button>
+                                </div>
+                            </div>
+                        </motion.div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+
             {/* Enrollment Form Modal */}
             <AnimatePresence>
                 {isFormOpen && (
@@ -553,9 +908,8 @@ const ITServices = () => {
 
 // ── Enrollment Form Component ─────────────────────────────────────────────────
 const COURSE_OPTIONS = [
-    'Full Stack Development', 'Data Science & AI', 'Cloud & DevOps',
-    'Python Programming', 'Cybersecurity', 'Web Design (UI/UX)',
-    'Java & Spring Boot', 'React & Node.js', 'Digital Marketing', 'Other',
+    ...rawCourses.map((c) => c.title),
+    'Other',
 ];
 
 const EnrollmentForm = ({ onClose }) => {

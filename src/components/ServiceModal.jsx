@@ -468,7 +468,7 @@ const ServiceModalContent = () => {
                             </h2>
                             {isItCheckout && status !== 'done' && (
                                 <p className="text-xs text-blue-600 font-semibold mt-1">
-                                    Secure Razorpay course seat reservation
+                                    Secure Razorpay course launch checkout
                                 </p>
                             )}
                             {isMatrimony && !isMatLoginMode && status !== 'done' && (
@@ -544,7 +544,7 @@ const ServiceModalContent = () => {
                                     </div>
                                     <div className="flex justify-between gap-4">
                                         <span className="text-gray-500 font-semibold">Amount Paid</span>
-                                        <span className="text-emerald-700 font-bold">₹{paymentReceipt.amountInr}</span>
+                                        <span className="text-emerald-700 font-bold">₹{Number(paymentReceipt.amountInr || 0).toLocaleString('en-IN')}</span>
                                     </div>
                                     <div className="flex justify-between gap-4">
                                         <span className="text-gray-500 font-semibold">Payment ID</span>
@@ -597,7 +597,7 @@ const ServiceModalContent = () => {
                                 <select name="courseId" value={checkoutForm.courseId} onChange={handleCheckoutChange} className={inputCls}>
                                     {courses.map((course) => (
                                         <option key={course.id} value={course.id}>
-                                            {course.title} — ₹{course.priceInr ?? ENROLLMENT_FEE_INR}
+                                            {course.title} ({course.duration}) — ₹{Number(course.priceInr ?? ENROLLMENT_FEE_INR).toLocaleString('en-IN')}
                                         </option>
                                     ))}
                                 </select>
@@ -606,13 +606,15 @@ const ServiceModalContent = () => {
                             <div className="bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-100 rounded-2xl p-4 my-2">
                                 <div className="flex items-center justify-between gap-4">
                                     <div>
-                                        <p className="text-[10px] font-bold text-blue-600 uppercase tracking-widest">Enrollment Registration Fee</p>
+                                        <p className="text-[10px] font-bold text-blue-600 uppercase tracking-widest">Launch Course Fee</p>
                                         <p className="text-sm font-bold text-gray-900 mt-0.5">{selectedCourse?.title}</p>
-                                        <p className="text-xs text-gray-500 mt-0.5">Includes seat reservation & mentor onboarding</p>
+                                        <p className="text-xs text-gray-500 mt-0.5">
+                                            Duration: {selectedCourse?.duration} • Full mentorship &amp; projects
+                                        </p>
                                     </div>
                                     <div className="text-right flex-shrink-0">
-                                        <span className="text-2xl font-black text-blue-700">₹{amountInr}</span>
-                                        <span className="block text-[10px] text-gray-400">One-time fee</span>
+                                        <span className="text-2xl font-black text-blue-700">₹{Number(amountInr).toLocaleString('en-IN')}</span>
+                                        <span className="block text-[10px] text-gray-400">Launch Offer Fee</span>
                                     </div>
                                 </div>
                             </div>
@@ -632,7 +634,7 @@ const ServiceModalContent = () => {
                                     </>
                                 ) : (
                                     <>
-                                        <CreditCard size={16} /> Pay ₹{amountInr} via Razorpay <ArrowRight size={16} />
+                                        <CreditCard size={16} /> Pay ₹{Number(amountInr).toLocaleString('en-IN')} via Razorpay <ArrowRight size={16} />
                                     </>
                                 )}
                             </button>
