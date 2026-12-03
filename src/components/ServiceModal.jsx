@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Send, Loader2, CheckCircle, ShieldCheck, ArrowRight, User, CreditCard, FileText } from 'lucide-react';
+import { X, Send, Loader2, CheckCircle, ShieldCheck, ArrowRight, User, CreditCard, FileText, Lock, Mail, Phone, Clock, BookOpen } from 'lucide-react';
 import { useUI } from '../context/useUI';
 import api from '../api/client';
 import { courses, ENROLLMENT_FEE_INR } from '../data/mockData';
@@ -431,9 +431,13 @@ const ServiceModalContent = () => {
         { num: 3, label: 'Bio Data', icon: FileText },
     ];
 
-    const focusCls = isItCheckout ? 'focus:ring-blue-500' : 'focus:ring-rose-400';
-    const inputCls = `w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 ${focusCls} outline-none text-sm font-medium transition-all`;
-    const labelCls = 'text-[10px] font-bold text-gray-400 uppercase tracking-widest';
+    const focusCls = isItCheckout ? 'focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10' : 'focus:ring-2 focus:ring-rose-400';
+    const inputCls = isItCheckout
+        ? `w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl ${focusCls} outline-none text-sm font-medium text-slate-900 placeholder:text-slate-400 transition-all`
+        : `w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl ${focusCls} outline-none text-sm font-medium transition-all`;
+    const labelCls = isItCheckout
+        ? 'block text-[11px] font-semibold text-slate-600 mb-1'
+        : 'text-[10px] font-bold text-gray-400 uppercase tracking-widest';
 
     return (
         <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
@@ -442,54 +446,77 @@ const ServiceModalContent = () => {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 onClick={closeServiceModal}
-                className="absolute inset-0 bg-white/60 backdrop-blur-md"
+                className="absolute inset-0 bg-slate-950/65 backdrop-blur-sm"
             />
 
             <motion.div
-                initial={{ opacity: 0, scale: 0.92, y: 20 }}
+                initial={{ opacity: 0, scale: 0.94, y: 16 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.92, y: 20 }}
-                className="relative w-full max-w-lg bg-white rounded-[2rem] shadow-2xl z-10 border border-gray-100 max-h-[92vh] overflow-y-auto"
+                exit={{ opacity: 0, scale: 0.94, y: 16 }}
+                className={`relative w-full ${isItCheckout ? 'max-w-xl' : 'max-w-lg'} bg-white rounded-3xl shadow-2xl z-10 border border-slate-200/80 max-h-[92vh] overflow-hidden flex flex-col`}
             >
-                <div className="p-6 md:p-8">
-                    {/* Header */}
-                    <div className="flex justify-between items-start mb-5">
+                {isItCheckout ? (
+                    <div className="bg-slate-950 text-white px-6 py-5 flex items-start justify-between gap-4 flex-shrink-0">
                         <div>
-                            <h2 className="text-xl font-bold text-gray-900 font-display">
-                                {!isMatrimony
-                                    ? serviceModal.title
-                                    : isMatLoginMode
-                                        ? 'Login to Matrimony'
-                                        : matStep === 1
-                                            ? 'Create Your Profile'
-                                            : matStep === 2
-                                                ? 'Activate Your Profile'
-                                                : 'Complete Your Bio Data'}
+                            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-500/15 border border-blue-400/25 text-blue-300 text-[10px] font-bold uppercase tracking-wider mb-2">
+                                <Lock size={10} /> Sri Kanishka • Razorpay Checkout
+                            </div>
+                            <h2 className="text-lg sm:text-xl font-bold text-white font-display leading-snug">
+                                {status === 'done' ? 'Enrollment Payment Confirmed' : 'Complete Course Enrollment'}
                             </h2>
-                            {isItCheckout && status !== 'done' && (
-                                <p className="text-xs text-blue-600 font-semibold mt-1">
-                                    Secure Razorpay course launch checkout
-                                </p>
-                            )}
-                            {isMatrimony && !isMatLoginMode && status !== 'done' && (
-                                <p className="text-xs text-gray-400 mt-1">
-                                    {matStep === 1
-                                        ? 'Enter your basic details to get started'
-                                        : matStep === 2
-                                            ? 'One-time lifetime registration fee'
-                                            : 'Fill your detailed profile for better matches'}
-                                </p>
-                            )}
+                            <p className="text-xs text-slate-400 mt-0.5">
+                                {status === 'done'
+                                    ? 'Your payment has been verified securely'
+                                    : 'Instant batch confirmation & onboarding receipt'}
+                            </p>
                         </div>
                         <button
                             type="button"
                             onClick={closeServiceModal}
                             aria-label="Close modal"
-                            className="p-2 hover:bg-gray-100 rounded-full text-gray-400 transition-colors flex-shrink-0"
+                            className="p-2 bg-white/10 hover:bg-white/20 rounded-full text-slate-300 hover:text-white transition-colors flex-shrink-0 cursor-pointer"
                         >
-                            <X size={18} />
+                            <X size={17} />
                         </button>
                     </div>
+                ) : null}
+
+                <div className={`${isItCheckout ? 'p-6 sm:p-7' : 'p-6 md:p-8'} overflow-y-auto`}>
+                    {/* Non-checkout Header */}
+                    {!isItCheckout && (
+                        <div className="flex justify-between items-start mb-5">
+                            <div>
+                                <h2 className="text-xl font-bold text-gray-900 font-display">
+                                    {!isMatrimony
+                                        ? serviceModal.title
+                                        : isMatLoginMode
+                                            ? 'Login to Matrimony'
+                                            : matStep === 1
+                                                ? 'Create Your Profile'
+                                                : matStep === 2
+                                                    ? 'Activate Your Profile'
+                                                    : 'Complete Your Bio Data'}
+                                </h2>
+                                {isMatrimony && !isMatLoginMode && status !== 'done' && (
+                                    <p className="text-xs text-gray-400 mt-1">
+                                        {matStep === 1
+                                            ? 'Enter your basic details to get started'
+                                            : matStep === 2
+                                                ? 'One-time lifetime registration fee'
+                                                : 'Fill your detailed profile for better matches'}
+                                    </p>
+                                )}
+                            </div>
+                            <button
+                                type="button"
+                                onClick={closeServiceModal}
+                                aria-label="Close modal"
+                                className="p-2 hover:bg-gray-100 rounded-full text-gray-400 transition-colors flex-shrink-0"
+                            >
+                                <X size={18} />
+                            </button>
+                        </div>
+                    )}
 
                     {/* Step Indicator (matrimony only, not login) */}
                     {isMatrimony && !isMatLoginMode && status !== 'done' && (
@@ -568,53 +595,125 @@ const ServiceModalContent = () => {
 
                     ) : isItCheckout ? (
                         /* ── IT COURSE RAZORPAY CHECKOUT ───────────────── */
-                        <form onSubmit={handleRazorpayCheckout} className="space-y-3">
-                            {error && <div className="bg-red-50 text-red-600 p-3 rounded-xl text-xs border border-red-100">{error}</div>}
-
-                            <div className="grid grid-cols-2 gap-3">
-                                <div className="space-y-1">
-                                    <label className={labelCls}>First Name</label>
-                                    <input required name="firstName" value={checkoutForm.firstName} onChange={handleCheckoutChange} type="text" className={inputCls} placeholder="John" />
+                        <form onSubmit={handleRazorpayCheckout} className="space-y-4">
+                            {error && (
+                                <div className="bg-red-50 text-red-700 px-4 py-3 rounded-xl text-xs font-medium border border-red-200">
+                                    {error}
                                 </div>
-                                <div className="space-y-1">
-                                    <label className={labelCls}>Last Name</label>
-                                    <input required name="lastName" value={checkoutForm.lastName} onChange={handleCheckoutChange} type="text" className={inputCls} placeholder="Doe" />
+                            )}
+
+                            {/* Order Summary Card */}
+                            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+                                <div className="flex items-center justify-between gap-2">
+                                    <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                                        <BookOpen size={13} className="text-blue-600" /> Program Selection
+                                    </label>
+                                    <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider ${selectedCourse?.isTest ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}`}>
+                                        {selectedCourse?.isTest ? 'Test Mode' : 'Launch Offer'}
+                                    </span>
                                 </div>
-                            </div>
 
-                            <div className="space-y-1">
-                                <label className={labelCls}>Email Address</label>
-                                <input required name="email" value={checkoutForm.email} onChange={handleCheckoutChange} type="email" className={inputCls} placeholder="john@example.com" />
-                            </div>
-
-                            <div className="space-y-1">
-                                <label className={labelCls}>Phone <span className="normal-case tracking-normal text-blue-500 font-normal">(10 digits)</span></label>
-                                <input required name="phone" value={checkoutForm.phone} onChange={handleCheckoutChange} type="tel" inputMode="numeric" minLength={10} maxLength={10} className={inputCls} placeholder="9876543210" />
-                            </div>
-
-                            <div className="space-y-1">
-                                <label className={labelCls}>Selected Course</label>
-                                <select name="courseId" value={checkoutForm.courseId} onChange={handleCheckoutChange} className={inputCls}>
+                                <select
+                                    name="courseId"
+                                    value={checkoutForm.courseId}
+                                    onChange={handleCheckoutChange}
+                                    className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-semibold text-slate-900 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all cursor-pointer"
+                                >
                                     {courses.map((course) => (
                                         <option key={course.id} value={course.id}>
-                                            {course.title} ({course.duration}) — ₹{Number(course.priceInr ?? ENROLLMENT_FEE_INR).toLocaleString('en-IN')}
+                                            {course.title} — ₹{Number(course.priceInr ?? ENROLLMENT_FEE_INR).toLocaleString('en-IN')}
                                         </option>
                                     ))}
                                 </select>
+
+                                <div className="flex items-center justify-between pt-2 border-t border-slate-200/80">
+                                    <div className="flex items-center gap-2 text-xs text-slate-600">
+                                        <Clock size={14} className="text-blue-600 flex-shrink-0" />
+                                        <span>
+                                            Duration: <strong className="text-slate-800">{selectedCourse?.duration}</strong>
+                                        </span>
+                                    </div>
+                                    <div className="text-right">
+                                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Total Payable</span>
+                                        <span className="text-2xl font-extrabold text-slate-900 font-display">
+                                            ₹{Number(amountInr).toLocaleString('en-IN')}
+                                        </span>
+                                    </div>
+                                </div>
                             </div>
 
-                            <div className="bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-100 rounded-2xl p-4 my-2">
-                                <div className="flex items-center justify-between gap-4">
+                            {/* Learner Details */}
+                            <div className="space-y-3">
+                                <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                                    Learner Details (For Receipt &amp; Batch Access)
+                                </div>
+
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                     <div>
-                                        <p className="text-[10px] font-bold text-blue-600 uppercase tracking-widest">Launch Course Fee</p>
-                                        <p className="text-sm font-bold text-gray-900 mt-0.5">{selectedCourse?.title}</p>
-                                        <p className="text-xs text-gray-500 mt-0.5">
-                                            Duration: {selectedCourse?.duration} • Full mentorship &amp; projects
-                                        </p>
+                                        <label className={labelCls}>First Name *</label>
+                                        <div className="relative">
+                                            <User size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                                            <input
+                                                required
+                                                name="firstName"
+                                                value={checkoutForm.firstName}
+                                                onChange={handleCheckoutChange}
+                                                type="text"
+                                                className={`${inputCls} pl-9`}
+                                                placeholder="Enter first name"
+                                            />
+                                        </div>
                                     </div>
-                                    <div className="text-right flex-shrink-0">
-                                        <span className="text-2xl font-black text-blue-700">₹{Number(amountInr).toLocaleString('en-IN')}</span>
-                                        <span className="block text-[10px] text-gray-400">Launch Offer Fee</span>
+                                    <div>
+                                        <label className={labelCls}>Last Name *</label>
+                                        <input
+                                            required
+                                            name="lastName"
+                                            value={checkoutForm.lastName}
+                                            onChange={handleCheckoutChange}
+                                            type="text"
+                                            className={inputCls}
+                                            placeholder="Enter last name"
+                                        />
+                                    </div>
+                                </div>
+
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label className={labelCls}>Email Address *</label>
+                                        <div className="relative">
+                                            <Mail size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                                            <input
+                                                required
+                                                name="email"
+                                                value={checkoutForm.email}
+                                                onChange={handleCheckoutChange}
+                                                type="email"
+                                                className={`${inputCls} pl-9`}
+                                                placeholder="you@example.com"
+                                            />
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label className={labelCls}>Mobile Number *</label>
+                                        <div className="flex rounded-xl border border-slate-200 bg-white overflow-hidden focus-within:border-blue-500 focus-within:ring-4 focus-within:ring-blue-500/10 transition-all">
+                                            <span className="inline-flex items-center gap-1 px-3 bg-slate-50 border-r border-slate-200 text-xs font-bold text-slate-600 select-none">
+                                                <Phone size={12} className="text-slate-400" /> +91
+                                            </span>
+                                            <input
+                                                required
+                                                name="phone"
+                                                value={checkoutForm.phone}
+                                                onChange={handleCheckoutChange}
+                                                type="tel"
+                                                inputMode="numeric"
+                                                minLength={10}
+                                                maxLength={10}
+                                                className="w-full px-3 py-2.5 text-sm font-medium text-slate-900 placeholder:text-slate-400 outline-none bg-white"
+                                                placeholder="9876543210"
+                                            />
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -622,11 +721,11 @@ const ServiceModalContent = () => {
                             <button
                                 type="submit"
                                 disabled={status === 'payment_loading' || status === 'loading'}
-                                className="w-full py-3.5 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold rounded-xl flex items-center justify-center gap-2 text-sm shadow-lg shadow-blue-200 hover:shadow-xl transition-all disabled:opacity-70"
+                                className="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl flex items-center justify-center gap-2 text-sm shadow-lg shadow-blue-600/20 transition-all disabled:opacity-70 cursor-pointer"
                             >
                                 {status === 'payment_loading' ? (
                                     <>
-                                        <Loader2 className="animate-spin" size={18} /> Creating Order...
+                                        <Loader2 className="animate-spin" size={18} /> Initiating Secure Order...
                                     </>
                                 ) : status === 'loading' ? (
                                     <>
@@ -634,14 +733,18 @@ const ServiceModalContent = () => {
                                     </>
                                 ) : (
                                     <>
-                                        <CreditCard size={16} /> Pay ₹{Number(amountInr).toLocaleString('en-IN')} via Razorpay <ArrowRight size={16} />
+                                        <Lock size={15} /> Pay ₹{Number(amountInr).toLocaleString('en-IN')} Securely <ArrowRight size={16} />
                                     </>
                                 )}
                             </button>
 
-                            <p className="text-[10px] text-gray-400 text-center flex items-center justify-center gap-1 pt-1">
-                                <ShieldCheck size={12} className="text-emerald-500" /> Secured by Razorpay (UPI, Cards, NetBanking)
-                            </p>
+                            <div className="flex items-center justify-center gap-4 text-[11px] text-slate-500 pt-1">
+                                <span className="inline-flex items-center gap-1">
+                                    <ShieldCheck size={13} className="text-emerald-600" /> 256-bit Encrypted
+                                </span>
+                                <span>•</span>
+                                <span>UPI, Cards, NetBanking &amp; Wallets</span>
+                            </div>
                         </form>
 
                     ) : !isMatrimony ? (
