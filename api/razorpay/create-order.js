@@ -1,8 +1,8 @@
-import { courses, ENROLLMENT_FEE_INR } from '../../src/data/mockData.js';
+import { courses, ENROLLMENT_FEE_INR, SPIRITUAL_CONSULTATION } from '../../src/data/mockData.js';
 import { getRazorpayCredentials, readJsonBody, sendJson } from '../_utils.js';
 
 /**
- * Serverless endpoint to create a Razorpay order using server-trusted course pricing.
+ * Serverless endpoint to create a Razorpay order using server-trusted pricing.
  */
 export default async function handler(req, res) {
     if (req.method === 'OPTIONS') {
@@ -24,13 +24,26 @@ export default async function handler(req, res) {
         return;
     }
 
-    const { courseId, customer = {} } = body;
-    const course = courses.find((item) => Number(item.id) === Number(courseId));
+    const { courseId, serviceType, serviceTitle, customer = {} } = body;
+    const isConsultation = serviceType === 'spiritual-consultation';
+    const course = isConsultation ? null : courses.find((item) => Number(item.id) === Number(courseId));
 
-    if (!course) {
+    if (!isConsultation && !course) {
         sendJson(res, 404, { error: 'Selected course was not found.' });
         return;
     }
+
+    const cleanServiceTitle = String(serviceTitle || '').trim();
+    const itemTitle = isConsultation
+        ? (cleanServiceTitle ? `Master Avinash — ${cleanServiceTitle}` : 'Master Avinash Spiritual Consultation')
+        : course.title;
+    const amountInr = isConsultation
+        ? Number(SPIRITUAL_CONSULTATION.feeInr)
+        : Number(course.priceInr ?? ENROLLMENT_FEE_INR);
+    const amountInPaise = Math.round(amountInr * 100);
+    const receipt = isConsultation
+        ? `ksa_consult_${Date.now()}`.slice(0, 40)
+        : `ksa_course_${course.id}_${Date.now()}`.slice(0, 40);
 
     const firstName = String(customer.firstName || customer.name || '').trim();
     const lastName = String(customer.lastName || '').trim();
@@ -50,9 +63,6 @@ export default async function handler(req, res) {
         return;
     }
 
-    const amountInr = Number(course.priceInr ?? ENROLLMENT_FEE_INR);
-    const amountInPaise = Math.round(amountInr * 100);
-    const receipt = `ksa_course_${course.id}_${Date.now()}`.slice(0, 40);
     const authToken = Buffer.from(`${credentials.keyId}:${credentials.keySecret}`).toString('base64');
 
     try {
@@ -67,8 +77,9 @@ export default async function handler(req, res) {
                 currency: 'INR',
                 receipt,
                 notes: {
-                    courseId: String(course.id),
-                    courseTitle: course.title,
+                    serviceType: isConsultation ? 'spiritual-consultation' : 'it-course',
+                    courseId: isConsultation ? 'consultation' : String(course.id),
+                    courseTitle: itemTitle,
                     customerName: `${firstName} ${lastName}`.trim(),
                     customerEmail: email,
                     customerPhone: phone,
@@ -91,7 +102,7 @@ export default async function handler(req, res) {
             amountInr,
             currency: data.currency,
             keyId: credentials.keyId,
-            courseTitle: course.title,
+            courseTitle: itemTitle,
         });
     } catch {
         sendJson(res, 502, { error: 'Unable to reach Razorpay order service. Please try again.' });

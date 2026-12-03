@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, Send, Loader2, CheckCircle, ShieldCheck, ArrowRight, User, CreditCard, FileText, Lock, Mail, Phone, Clock, BookOpen } from 'lucide-react';
 import { useUI } from '../context/useUI';
 import api from '../api/client';
-import { courses, ENROLLMENT_FEE_INR } from '../data/mockData';
+import { courses, ENROLLMENT_FEE_INR, SPIRITUAL_CONSULTATION } from '../data/mockData';
 import { loadRazorpayScript } from '../utils/razorpay';
 
 const getDobBounds = () => {
@@ -90,7 +90,11 @@ const ServiceModalContent = () => {
         preferredTime: '',
     });
 
-    // IT Course Razorpay Checkout form
+    const isSpiritualCheckout = serviceModal.type === 'meditation-checkout';
+    const isItCheckout = serviceModal.type === 'it-checkout';
+    const isRazorpayCheckout = isItCheckout || isSpiritualCheckout;
+
+    // Razorpay Checkout form (IT Courses & Master Avinash Spiritual Consultation)
     const [checkoutForm, setCheckoutForm] = useState({
         firstName: nameParts.firstName,
         lastName: nameParts.lastName,
@@ -98,16 +102,21 @@ const ServiceModalContent = () => {
         phone: '',
         city: '',
         qualification: '',
-        experience: 'Student / Fresher',
-        batchMode: 'Weekday Morning (IST)',
+        experience: isSpiritualCheckout ? 'First-Time Consultation' : 'Student / Fresher',
+        batchMode: isSpiritualCheckout ? 'Online (WhatsApp / Zoom / Google Meet)' : 'Weekday Morning (IST)',
         notes: '',
         courseId: serviceModal.payload?.courseId ?? courses[0]?.id ?? 1,
+        serviceTitle: serviceModal.payload?.serviceTitle || SPIRITUAL_CONSULTATION.services[0],
     });
 
     const isMatrimony = serviceModal.type === 'marriage';
-    const isItCheckout = serviceModal.type === 'it-checkout';
     const selectedCourse = courses.find((c) => String(c.id) === String(checkoutForm.courseId)) || courses[0];
-    const amountInr = selectedCourse?.priceInr ?? serviceModal.payload?.amountInr ?? ENROLLMENT_FEE_INR;
+    const amountInr = isSpiritualCheckout
+        ? SPIRITUAL_CONSULTATION.feeInr
+        : (selectedCourse?.priceInr ?? serviceModal.payload?.amountInr ?? ENROLLMENT_FEE_INR);
+    const activeItemTitle = isSpiritualCheckout
+        ? `Master Avinash — ${checkoutForm.serviceTitle}`
+        : selectedCourse?.title;
 
     const handleBasicChange = (e) => {
         const { name, value } = e.target;
@@ -283,7 +292,9 @@ const ServiceModalContent = () => {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                    courseId: selectedCourse.id,
+                    ...(isSpiritualCheckout
+                        ? { serviceType: 'spiritual-consultation', serviceTitle: checkoutForm.serviceTitle }
+                        : { courseId: selectedCourse.id }),
                     customer: {
                         firstName: checkoutForm.firstName.trim(),
                         lastName: checkoutForm.lastName.trim(),
@@ -317,7 +328,9 @@ const ServiceModalContent = () => {
                 amount: orderData.amount,
                 currency: orderData.currency || 'INR',
                 name: 'Sri Kanishka Associates',
-                description: `Course Enrollment: ${orderData.courseTitle || selectedCourse.title}`,
+                description: isSpiritualCheckout
+                    ? `Consultation: ${orderData.courseTitle || activeItemTitle}`
+                    : `Course Enrollment: ${orderData.courseTitle || selectedCourse.title}`,
                 order_id: orderData.orderId,
                 prefill: {
                     name: fullName,
@@ -325,10 +338,11 @@ const ServiceModalContent = () => {
                     contact: checkoutForm.phone,
                 },
                 notes: {
-                    courseId: String(selectedCourse.id),
-                    courseTitle: selectedCourse.title,
+                    serviceType: isSpiritualCheckout ? 'spiritual-consultation' : 'it-course',
+                    courseId: isSpiritualCheckout ? 'consultation' : String(selectedCourse.id),
+                    courseTitle: activeItemTitle,
                 },
-                theme: { color: '#2563eb' },
+                theme: { color: isSpiritualCheckout ? '#d97706' : '#2563eb' },
                 modal: {
                     ondismiss: () => {
                         setStatus('idle');
@@ -345,7 +359,9 @@ const ServiceModalContent = () => {
                                 razorpay_order_id: response.razorpay_order_id,
                                 razorpay_payment_id: response.razorpay_payment_id,
                                 razorpay_signature: response.razorpay_signature,
-                                courseId: selectedCourse.id,
+                                ...(isSpiritualCheckout
+                                    ? { serviceType: 'spiritual-consultation', serviceTitle: checkoutForm.serviceTitle }
+                                    : { courseId: selectedCourse.id }),
                                 customer: {
                                     firstName: checkoutForm.firstName.trim(),
                                     lastName: checkoutForm.lastName.trim(),
@@ -367,34 +383,41 @@ const ServiceModalContent = () => {
                             return;
                         }
 
-                        // Best-effort sync to Express backend if configured
-                        try {
-                            await api.post('/it-training/enquiry', {
-                                name: fullName,
-                                firstName: checkoutForm.firstName.trim(),
-                                lastName: checkoutForm.lastName.trim(),
-                                email: checkoutForm.email.trim(),
-                                phone: checkoutForm.phone,
-                                course: selectedCourse.title,
-                                preferredCourse: `${selectedCourse.title} [Paid ₹${verifyData.amountInr ?? amountInr} | ${response.razorpay_payment_id}]`,
-                                experience: checkoutForm.experience,
-                                message: `City: ${checkoutForm.city.trim() || 'N/A'} | Role: ${checkoutForm.qualification.trim() || 'N/A'} | Batch: ${checkoutForm.batchMode} | Notes: ${checkoutForm.notes.trim() || 'None'}`,
-                                serviceType: 'it',
-                            });
-                        } catch {
-                            // Payment is verified independently via Razorpay API
+                        // Best-effort sync to Express backend for IT course enquiries
+                        if (isItCheckout) {
+                            try {
+                                await api.post('/it-training/enquiry', {
+                                    name: fullName,
+                                    firstName: checkoutForm.firstName.trim(),
+                                    lastName: checkoutForm.lastName.trim(),
+                                    email: checkoutForm.email.trim(),
+                                    phone: checkoutForm.phone,
+                                    course: selectedCourse.title,
+                                    preferredCourse: `${selectedCourse.title} [Paid ₹${verifyData.amountInr ?? amountInr} | ${response.razorpay_payment_id}]`,
+                                    experience: checkoutForm.experience,
+                                    message: `City: ${checkoutForm.city.trim() || 'N/A'} | Role: ${checkoutForm.qualification.trim() || 'N/A'} | Batch: ${checkoutForm.batchMode} | Notes: ${checkoutForm.notes.trim() || 'None'}`,
+                                    serviceType: 'it',
+                                });
+                            } catch {
+                                // Payment is verified independently via Razorpay API
+                            }
                         }
 
                         setPaymentReceipt({
                             paymentId: verifyData.paymentId || response.razorpay_payment_id,
                             orderId: verifyData.orderId || response.razorpay_order_id,
                             amountInr: verifyData.amountInr ?? amountInr,
-                            courseTitle: verifyData.courseTitle || selectedCourse.title,
+                            courseTitle: verifyData.courseTitle || activeItemTitle,
                             customerName: fullName,
                             batchMode: checkoutForm.batchMode,
                             emailSent: Boolean(verifyData.emailSent),
                         });
-                        showToast('Enrollment payment verified successfully!', 'success');
+                        showToast(
+                            isSpiritualCheckout
+                                ? 'Consultation payment verified! Confirmation sent.'
+                                : 'Enrollment payment verified successfully!',
+                            'success'
+                        );
                         setStatus('done');
                     } catch {
                         setError('Could not verify payment with server. Please keep your Payment ID safe and contact support.');
@@ -452,11 +475,13 @@ const ServiceModalContent = () => {
         { num: 3, label: 'Bio Data', icon: FileText },
     ];
 
-    const focusCls = isItCheckout ? 'focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10' : 'focus:ring-2 focus:ring-rose-400';
-    const inputCls = isItCheckout
+    const focusCls = isRazorpayCheckout
+        ? (isSpiritualCheckout ? 'focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10' : 'focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10')
+        : 'focus:ring-2 focus:ring-rose-400';
+    const inputCls = isRazorpayCheckout
         ? `w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl ${focusCls} outline-none text-sm font-medium text-slate-900 placeholder:text-slate-400 transition-all`
         : `w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl ${focusCls} outline-none text-sm font-medium transition-all`;
-    const labelCls = isItCheckout
+    const labelCls = isRazorpayCheckout
         ? 'block text-[11px] font-semibold text-slate-600 mb-1'
         : 'text-[10px] font-bold text-gray-400 uppercase tracking-widest';
 
@@ -474,21 +499,27 @@ const ServiceModalContent = () => {
                 initial={{ opacity: 0, scale: 0.94, y: 16 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.94, y: 16 }}
-                className={`relative w-full ${isItCheckout ? 'max-w-xl' : 'max-w-lg'} bg-white rounded-3xl shadow-2xl z-10 border border-slate-200/80 max-h-[92vh] overflow-hidden flex flex-col`}
+                className={`relative w-full ${isRazorpayCheckout ? 'max-w-xl' : 'max-w-lg'} bg-white rounded-3xl shadow-2xl z-10 border border-slate-200/80 max-h-[92vh] overflow-hidden flex flex-col`}
             >
-                {isItCheckout ? (
-                    <div className="bg-slate-950 text-white px-6 py-5 flex items-start justify-between gap-4 flex-shrink-0">
+                {isRazorpayCheckout ? (
+                    <div className={`${isSpiritualCheckout ? 'bg-[#1F1209]' : 'bg-slate-950'} text-white px-6 py-5 flex items-start justify-between gap-4 flex-shrink-0`}>
                         <div>
-                            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-500/15 border border-blue-400/25 text-blue-300 text-[10px] font-bold uppercase tracking-wider mb-2">
-                                <Lock size={10} /> Sri Kanishka • Razorpay Checkout
+                            <div className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider mb-2 border ${isSpiritualCheckout ? 'bg-amber-500/15 border-amber-400/25 text-amber-300' : 'bg-blue-500/15 border-blue-400/25 text-blue-300'}`}>
+                                <Lock size={10} /> {isSpiritualCheckout ? 'Master Avinash • Razorpay Checkout' : 'Sri Kanishka • Razorpay Checkout'}
                             </div>
                             <h2 className="text-lg sm:text-xl font-bold text-white font-display leading-snug">
-                                {status === 'done' ? 'Enrollment Payment Confirmed' : 'Complete Course Enrollment'}
+                                {status === 'done'
+                                    ? 'Payment Confirmed'
+                                    : isSpiritualCheckout
+                                        ? 'Book Spiritual Consultation'
+                                        : 'Complete Course Enrollment'}
                             </h2>
-                            <p className="text-xs text-slate-400 mt-0.5">
+                            <p className="text-xs text-slate-300/80 mt-0.5">
                                 {status === 'done'
                                     ? 'Your payment has been verified securely'
-                                    : 'Instant batch confirmation & onboarding receipt'}
+                                    : isSpiritualCheckout
+                                        ? '1:1 Guidance (Yoga, Vastu, Healing, Pooja & Online Sessions)'
+                                        : 'Instant batch confirmation & onboarding receipt'}
                             </p>
                         </div>
                         <button
@@ -502,9 +533,9 @@ const ServiceModalContent = () => {
                     </div>
                 ) : null}
 
-                <div className={`${isItCheckout ? 'p-6 sm:p-7' : 'p-6 md:p-8'} overflow-y-auto`}>
+                <div className={`${isRazorpayCheckout ? 'p-6 sm:p-7' : 'p-6 md:p-8'} overflow-y-auto`}>
                     {/* Non-checkout Header */}
-                    {!isItCheckout && (
+                    {!isRazorpayCheckout && (
                         <div className="flex justify-between items-start mb-5">
                             <div>
                                 <h2 className="text-xl font-bold text-gray-900 font-display">
@@ -625,8 +656,8 @@ const ServiceModalContent = () => {
                             </button>
                         </motion.div>
 
-                    ) : isItCheckout ? (
-                        /* ── IT COURSE RAZORPAY CHECKOUT ───────────────── */
+                    ) : isRazorpayCheckout ? (
+                        /* ── RAZORPAY CHECKOUT (IT COURSE & SPIRITUAL CONSULTATION) ── */
                         <form onSubmit={handleRazorpayCheckout} className="space-y-4">
                             {error && (
                                 <div className="bg-red-50 text-red-700 px-4 py-3 rounded-xl text-xs font-medium border border-red-200">
@@ -638,46 +669,76 @@ const ServiceModalContent = () => {
                             <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
                                 <div className="flex items-center justify-between gap-2">
                                     <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-                                        <BookOpen size={13} className="text-blue-600" /> Program Selection
+                                        <BookOpen size={13} className={isSpiritualCheckout ? 'text-amber-600' : 'text-blue-600'} />
+                                        {isSpiritualCheckout ? 'Consultation Service' : 'Program Selection'}
                                     </label>
-                                    <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider ${selectedCourse?.isTest ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}`}>
-                                        {selectedCourse?.isTest ? 'Test Mode' : 'Launch Offer'}
+                                    <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider ${isSpiritualCheckout ? 'bg-amber-100 text-amber-800' : selectedCourse?.isTest ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}`}>
+                                        {isSpiritualCheckout ? 'Consultation Offer' : selectedCourse?.isTest ? 'Test Mode' : 'Launch Offer'}
                                     </span>
                                 </div>
 
-                                <select
-                                    name="courseId"
-                                    value={checkoutForm.courseId}
-                                    onChange={handleCheckoutChange}
-                                    className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-semibold text-slate-900 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all cursor-pointer"
-                                >
-                                    {courses.map((course) => (
-                                        <option key={course.id} value={course.id}>
-                                            {course.title} — ₹{Number(course.priceInr ?? ENROLLMENT_FEE_INR).toLocaleString('en-IN')}
-                                        </option>
-                                    ))}
-                                </select>
+                                {isSpiritualCheckout ? (
+                                    <select
+                                        name="serviceTitle"
+                                        value={checkoutForm.serviceTitle}
+                                        onChange={handleCheckoutChange}
+                                        className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-semibold text-slate-900 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 outline-none transition-all cursor-pointer"
+                                    >
+                                        {SPIRITUAL_CONSULTATION.services.map((svc) => (
+                                            <option key={svc} value={svc}>
+                                                {svc}
+                                            </option>
+                                        ))}
+                                    </select>
+                                ) : (
+                                    <select
+                                        name="courseId"
+                                        value={checkoutForm.courseId}
+                                        onChange={handleCheckoutChange}
+                                        className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-semibold text-slate-900 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all cursor-pointer"
+                                    >
+                                        {courses.map((course) => (
+                                            <option key={course.id} value={course.id}>
+                                                {course.title} — ₹{Number(course.priceInr ?? ENROLLMENT_FEE_INR).toLocaleString('en-IN')}
+                                            </option>
+                                        ))}
+                                    </select>
+                                )}
 
                                 <div className="flex items-center justify-between pt-2 border-t border-slate-200/80">
                                     <div className="flex items-center gap-2 text-xs text-slate-600">
-                                        <Clock size={14} className="text-blue-600 flex-shrink-0" />
+                                        <Clock size={14} className={isSpiritualCheckout ? 'text-amber-600 flex-shrink-0' : 'text-blue-600 flex-shrink-0'} />
                                         <span>
-                                            Duration: <strong className="text-slate-800">{selectedCourse?.duration}</strong>
+                                            Duration:{' '}
+                                            <strong className="text-slate-800">
+                                                {isSpiritualCheckout ? SPIRITUAL_CONSULTATION.duration : selectedCourse?.duration}
+                                            </strong>
                                         </span>
                                     </div>
                                     <div className="text-right">
-                                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Total Payable</span>
-                                        <span className="text-2xl font-extrabold text-slate-900 font-display">
-                                            ₹{Number(amountInr).toLocaleString('en-IN')}
+                                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                                            {isSpiritualCheckout ? 'Consultation Fee' : 'Total Payable'}
                                         </span>
+                                        <div className="flex items-baseline justify-end gap-2">
+                                            {isSpiritualCheckout && (
+                                                <span className="text-sm text-slate-400 line-through font-semibold">
+                                                    ₹{SPIRITUAL_CONSULTATION.regularFeeInr}
+                                                </span>
+                                            )}
+                                            <span className="text-2xl font-extrabold text-slate-900 font-display">
+                                                ₹{Number(amountInr).toLocaleString('en-IN')}
+                                            </span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
 
-                            {/* Learner Details */}
+                            {/* Learner / Client Details */}
                             <div className="space-y-3">
                                 <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                                    Learner Details (For Receipt &amp; Batch Access)
+                                    {isSpiritualCheckout
+                                        ? 'Your Details (For Appointment & Confirmation Email)'
+                                        : 'Learner Details (For Receipt & Batch Access)'}
                                 </div>
 
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -763,7 +824,9 @@ const ServiceModalContent = () => {
                                         />
                                     </div>
                                     <div>
-                                        <label className={labelCls}>Qualification / Current Role *</label>
+                                        <label className={labelCls}>
+                                            {isSpiritualCheckout ? 'Concern / Purpose *' : 'Qualification / Current Role *'}
+                                        </label>
                                         <input
                                             required
                                             name="qualification"
@@ -771,51 +834,81 @@ const ServiceModalContent = () => {
                                             onChange={handleCheckoutChange}
                                             type="text"
                                             className={inputCls}
-                                            placeholder="e.g. B.Tech / Software Engineer"
+                                            placeholder={isSpiritualCheckout ? 'e.g. Home Vastu / Healing / Pooja' : 'e.g. B.Tech / Software Engineer'}
                                         />
                                     </div>
                                 </div>
 
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                     <div>
-                                        <label className={labelCls}>Experience Level</label>
+                                        <label className={labelCls}>
+                                            {isSpiritualCheckout ? 'Consultation Type' : 'Experience Level'}
+                                        </label>
                                         <select
                                             name="experience"
                                             value={checkoutForm.experience}
                                             onChange={handleCheckoutChange}
                                             className={inputCls}
                                         >
-                                            <option value="Student / Fresher">Student / Fresher</option>
-                                            <option value="Working Professional (1-3 Yrs)">Working Professional (1–3 Yrs)</option>
-                                            <option value="Senior / Career Switcher (3+ Yrs)">Senior / Career Switcher (3+ Yrs)</option>
-                                            <option value="Non-IT Background">Non-IT Background</option>
+                                            {isSpiritualCheckout ? (
+                                                <>
+                                                    <option value="First-Time Consultation">First-Time Consultation</option>
+                                                    <option value="Follow-Up Session">Follow-Up Session</option>
+                                                    <option value="Family / Home Consultation">Family / Home Consultation</option>
+                                                    <option value="Business / Office Consultation">Business / Office Consultation</option>
+                                                </>
+                                            ) : (
+                                                <>
+                                                    <option value="Student / Fresher">Student / Fresher</option>
+                                                    <option value="Working Professional (1-3 Yrs)">Working Professional (1–3 Yrs)</option>
+                                                    <option value="Senior / Career Switcher (3+ Yrs)">Senior / Career Switcher (3+ Yrs)</option>
+                                                    <option value="Non-IT Background">Non-IT Background</option>
+                                                </>
+                                            )}
                                         </select>
                                     </div>
                                     <div>
-                                        <label className={labelCls}>Preferred Batch Timing</label>
+                                        <label className={labelCls}>
+                                            {isSpiritualCheckout ? 'Preferred Session Mode' : 'Preferred Batch Timing'}
+                                        </label>
                                         <select
                                             name="batchMode"
                                             value={checkoutForm.batchMode}
                                             onChange={handleCheckoutChange}
                                             className={inputCls}
                                         >
-                                            <option value="Weekday Morning (IST)">Weekday Morning (IST)</option>
-                                            <option value="Weekday Evening (IST)">Weekday Evening (IST)</option>
-                                            <option value="Weekend Fast-Track">Weekend Fast-Track</option>
-                                            <option value="Flexible Live + Recorded">Flexible Live + Recorded</option>
+                                            {isSpiritualCheckout ? (
+                                                <>
+                                                    <option value="Online (WhatsApp / Zoom / Google Meet)">Online (WhatsApp / Zoom / Google Meet)</option>
+                                                    <option value="In-Person (Home Visit)">In-Person (Home Visit)</option>
+                                                    <option value="In-Person (Office Visit)">In-Person (Office Visit)</option>
+                                                </>
+                                            ) : (
+                                                <>
+                                                    <option value="Weekday Morning (IST)">Weekday Morning (IST)</option>
+                                                    <option value="Weekday Evening (IST)">Weekday Evening (IST)</option>
+                                                    <option value="Weekend Fast-Track">Weekend Fast-Track</option>
+                                                    <option value="Flexible Live + Recorded">Flexible Live + Recorded</option>
+                                                </>
+                                            )}
                                         </select>
                                     </div>
                                 </div>
 
                                 <div>
-                                    <label className={labelCls}>Learning Goals / Notes <span className="font-normal text-slate-400">(Optional)</span></label>
+                                    <label className={labelCls}>
+                                        {isSpiritualCheckout ? 'Preferred Date / Notes' : 'Learning Goals / Notes'}{' '}
+                                        <span className="font-normal text-slate-400">(Optional)</span>
+                                    </label>
                                     <textarea
                                         name="notes"
                                         rows={2}
                                         value={checkoutForm.notes}
                                         onChange={handleCheckoutChange}
                                         className={`${inputCls} resize-none`}
-                                        placeholder="Share your preferred start date, career goals, or questions..."
+                                        placeholder={isSpiritualCheckout
+                                            ? 'Preferred date/time slot or any specific spiritual/Vastu questions...'
+                                            : 'Share your preferred start date, career goals, or questions...'}
                                     />
                                 </div>
                             </div>
@@ -823,7 +916,7 @@ const ServiceModalContent = () => {
                             <button
                                 type="submit"
                                 disabled={status === 'payment_loading' || status === 'loading'}
-                                className="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl flex items-center justify-center gap-2 text-sm shadow-lg shadow-blue-600/20 transition-all disabled:opacity-70 cursor-pointer"
+                                className={`w-full py-3.5 text-white font-semibold rounded-xl flex items-center justify-center gap-2 text-sm shadow-lg transition-all disabled:opacity-70 cursor-pointer ${isSpiritualCheckout ? 'bg-gradient-to-r from-amber-600 to-gold-600 hover:from-amber-700 hover:to-gold-700 shadow-amber-600/20' : 'bg-blue-600 hover:bg-blue-700 shadow-blue-600/20'}`}
                             >
                                 {status === 'payment_loading' ? (
                                     <>

@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import { courses, ENROLLMENT_FEE_INR } from '../../src/data/mockData.js';
+import { courses, ENROLLMENT_FEE_INR, SPIRITUAL_CONSULTATION } from '../../src/data/mockData.js';
 import { getRazorpayCredentials, readJsonBody, sendJson } from '../_utils.js';
 import { sendEnrollmentEmails } from '../_mailer.js';
 
@@ -26,7 +26,7 @@ export default async function handler(req, res) {
         return;
     }
 
-    const { razorpay_order_id, razorpay_payment_id, razorpay_signature, courseId, customer = {} } = body;
+    const { razorpay_order_id, razorpay_payment_id, razorpay_signature, courseId, serviceType, serviceTitle, customer = {} } = body;
 
     if (
         typeof razorpay_order_id !== 'string' || !razorpay_order_id ||
@@ -61,15 +61,25 @@ export default async function handler(req, res) {
         return;
     }
 
-    const course = courses.find((item) => Number(item.id) === Number(courseId));
-    const amountInr = Number(course?.priceInr ?? ENROLLMENT_FEE_INR);
+    const isConsultation = serviceType === 'spiritual-consultation';
+    const course = isConsultation ? null : courses.find((item) => Number(item.id) === Number(courseId));
+    const cleanServiceTitle = String(serviceTitle || '').trim();
+    const resolvedItem = isConsultation
+        ? {
+            title: cleanServiceTitle ? `Master Avinash — ${cleanServiceTitle}` : 'Master Avinash Spiritual Consultation',
+            duration: SPIRITUAL_CONSULTATION.duration,
+        }
+        : course;
+    const amountInr = isConsultation
+        ? Number(SPIRITUAL_CONSULTATION.feeInr)
+        : Number(course?.priceInr ?? ENROLLMENT_FEE_INR);
 
     let mailResult = { sent: false, reason: null };
     try {
         mailResult = await sendEnrollmentEmails({
             orderId: razorpay_order_id,
             paymentId: razorpay_payment_id,
-            course,
+            course: resolvedItem,
             amountInr,
             customer,
         });
@@ -83,7 +93,7 @@ export default async function handler(req, res) {
         orderId: razorpay_order_id,
         paymentId: razorpay_payment_id,
         amountInr,
-        courseTitle: course?.title || 'IT Course Enrollment',
+        courseTitle: resolvedItem?.title || 'IT Course Enrollment',
         emailSent: mailResult.sent,
         emailNotice: mailResult.reason,
     });

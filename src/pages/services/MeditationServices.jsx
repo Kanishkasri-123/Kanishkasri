@@ -1,8 +1,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Flower, Sun, Moon, Calendar, Sparkles, Heart, Star, Clock, Leaf, Home, Users, Phone, Compass, BookOpen, Flame, Package, Video, ArrowRight, UserCheck } from 'lucide-react';
+import { Flower, Sun, Moon, Calendar, Sparkles, Heart, Star, Clock, Leaf, Home, Users, Phone, Compass, BookOpen, Flame, Package, Video, ArrowRight, UserCheck, CreditCard, CheckCircle, ShieldCheck } from 'lucide-react';
 import { useUI } from '../../context/useUI';
 import { Link } from 'react-router-dom';
+import { SPIRITUAL_CONSULTATION } from '../../data/mockData';
 
 const MASTER_AVINASH_SERVICES = [
     {
@@ -415,10 +416,18 @@ const MeditationServices = () => {
 
                         <button
                             type="button"
-                            onClick={() => openServiceModal('meditation', 'Consult Master Avinash')}
+                            onClick={() => openServiceModal(
+                                'meditation-checkout',
+                                'Master Avinash — Consultation',
+                                false,
+                                {
+                                    serviceTitle: SPIRITUAL_CONSULTATION.services[0],
+                                    amountInr: SPIRITUAL_CONSULTATION.feeInr,
+                                }
+                            )}
                             className="px-7 py-3.5 rounded-full bg-gradient-to-r from-gold-500 to-amber-600 text-white font-bold text-sm shadow-lg shadow-gold-200/60 hover:-translate-y-0.5 transition-all inline-flex items-center gap-2 self-start lg:self-auto cursor-pointer"
                         >
-                            Book Consultation with Master Avinash <ArrowRight size={16} />
+                            <CreditCard size={16} /> Book Consultation (₹{SPIRITUAL_CONSULTATION.feeInr}) <ArrowRight size={16} />
                         </button>
                     </div>
 
@@ -452,16 +461,100 @@ const MeditationServices = () => {
 
                                     <button
                                         type="button"
-                                        onClick={() => openServiceModal('meditation', `Master Avinash: ${service.title}`)}
+                                        onClick={() => openServiceModal(
+                                            'meditation-checkout',
+                                            `Master Avinash — ${service.title}`,
+                                            false,
+                                            {
+                                                serviceTitle: service.title,
+                                                amountInr: SPIRITUAL_CONSULTATION.feeInr,
+                                            }
+                                        )}
                                         className="mt-5 pt-4 border-t border-gray-100 w-full flex items-center justify-between text-xs font-bold text-gold-700 hover:text-amber-700 transition-colors cursor-pointer"
                                     >
-                                        <span>Book with Master Avinash</span>
+                                        <span>Book Consultation • ₹{SPIRITUAL_CONSULTATION.feeInr}</span>
                                         <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                                     </button>
                                 </motion.div>
                             );
                         })}
                     </div>
+
+                    {/* Consultation Charges & Live Razorpay Payment Section */}
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        className="mt-14 rounded-[2.25rem] bg-gradient-to-br from-[#1F1209] via-gray-900 to-[#2b1a0e] text-white p-8 md:p-10 shadow-2xl border border-gold-500/25 relative overflow-hidden"
+                    >
+                        <div className="absolute -top-20 -right-20 w-72 h-72 bg-gold-500/10 rounded-full blur-3xl pointer-events-none" />
+
+                        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                            <div className="lg:col-span-7 space-y-4">
+                                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-bold uppercase tracking-widest">
+                                    <Sparkles size={13} /> Live Consultation Booking • Master Avinash
+                                </div>
+                                <h3 className="text-2xl md:text-4xl font-bold font-display text-white leading-snug">
+                                    Consultation Charges &amp; Instant Slot Booking
+                                </h3>
+                                <p className="text-gold-100/75 text-sm md:text-base leading-relaxed max-w-2xl">
+                                    Book a dedicated 1:1 session with <strong className="text-white">Master Avinash</strong> for yoga, meditation, spiritual healing, home Vastu correction, switch words, or pooja &amp; havan guidance.
+                                </p>
+
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+                                    {[
+                                        '45–60 Min Personal 1:1 Session',
+                                        'WhatsApp, Zoom, Google Meet or Home/Office Visit',
+                                        'Tailored Vastu, Mantra & Ritual Action Plan',
+                                        'Instant Razorpay Receipt & Email Confirmation',
+                                    ].map((point) => (
+                                        <div key={point} className="flex items-start gap-2 text-xs text-gold-100/85">
+                                            <CheckCircle size={14} className="text-emerald-400 mt-0.5 flex-shrink-0" />
+                                            <span>{point}</span>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+
+                            <div className="lg:col-span-5">
+                                <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-6 text-center space-y-4">
+                                    <div className="text-xs font-bold uppercase tracking-widest text-amber-300">
+                                        1:1 Consultation Fee
+                                    </div>
+                                    <div className="flex items-baseline justify-center gap-3">
+                                        <span className="text-lg text-gold-100/50 line-through font-semibold">
+                                            ₹{SPIRITUAL_CONSULTATION.regularFeeInr}
+                                        </span>
+                                        <span className="text-4xl md:text-5xl font-black text-white font-display">
+                                            ₹{SPIRITUAL_CONSULTATION.feeInr}
+                                        </span>
+                                    </div>
+                                    <p className="text-xs text-gold-100/70">
+                                        Regular charge ₹{SPIRITUAL_CONSULTATION.regularFeeInr} • Special Consultation Offer ₹{SPIRITUAL_CONSULTATION.feeInr}
+                                    </p>
+                                    <button
+                                        type="button"
+                                        onClick={() => openServiceModal(
+                                            'meditation-checkout',
+                                            'Master Avinash — Consultation',
+                                            false,
+                                            {
+                                                serviceTitle: SPIRITUAL_CONSULTATION.services[0],
+                                                amountInr: SPIRITUAL_CONSULTATION.feeInr,
+                                            }
+                                        )}
+                                        className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-amber-500 to-gold-600 hover:from-amber-400 hover:to-gold-500 text-white font-bold text-sm shadow-lg shadow-amber-950/40 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                                    >
+                                        <CreditCard size={16} /> Pay ₹{SPIRITUAL_CONSULTATION.feeInr} &amp; Book Live <ArrowRight size={16} />
+                                    </button>
+                                    <div className="flex items-center justify-center gap-1.5 text-[11px] text-gold-100/60">
+                                        <ShieldCheck size={13} className="text-emerald-400" />
+                                        <span>Secured by Razorpay (UPI, Cards, NetBanking)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </motion.div>
                 </div>
             </section>
 

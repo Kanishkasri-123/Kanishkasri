@@ -1,5 +1,23 @@
 export const ENROLLMENT_FEE_INR = 499;
 
+export const SPIRITUAL_CONSULTATION = {
+    consultant: 'Master Avinash',
+    regularFeeInr: 500,
+    feeInr: 499,
+    duration: '1:1 Session (45–60 Mins)',
+    services: [
+        '1:1 Yoga, Meditation, Healing & Spirit-Guide Sessions',
+        'Client Visits at the Office or Home',
+        'Special-Occasion Pooja',
+        'Vastu Correction for Homes',
+        'Switch Words and Mantras',
+        'Online Pooja and Havan',
+        'Pooja Items for Import and Export',
+        'Online Sessions via WhatsApp, Zoom or Google Meet',
+        'General Spiritual & Vastu Consultation',
+    ],
+};
+
 export const COURSE_CATEGORIES = [
     'All',
     'Data Engineering',
