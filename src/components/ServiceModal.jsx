@@ -96,6 +96,11 @@ const ServiceModalContent = () => {
         lastName: nameParts.lastName,
         email: user?.email || '',
         phone: '',
+        city: '',
+        qualification: '',
+        experience: 'Student / Fresher',
+        batchMode: 'Weekday Morning (IST)',
+        notes: '',
         courseId: serviceModal.payload?.courseId ?? courses[0]?.id ?? 1,
     });
 
@@ -285,6 +290,10 @@ const ServiceModalContent = () => {
                         name: fullName,
                         email: checkoutForm.email.trim(),
                         phone: checkoutForm.phone,
+                        city: checkoutForm.city.trim(),
+                        qualification: checkoutForm.qualification.trim(),
+                        experience: checkoutForm.experience,
+                        batchMode: checkoutForm.batchMode,
                     },
                 }),
             });
@@ -338,9 +347,16 @@ const ServiceModalContent = () => {
                                 razorpay_signature: response.razorpay_signature,
                                 courseId: selectedCourse.id,
                                 customer: {
+                                    firstName: checkoutForm.firstName.trim(),
+                                    lastName: checkoutForm.lastName.trim(),
                                     name: fullName,
                                     email: checkoutForm.email.trim(),
                                     phone: checkoutForm.phone,
+                                    city: checkoutForm.city.trim(),
+                                    qualification: checkoutForm.qualification.trim(),
+                                    experience: checkoutForm.experience,
+                                    batchMode: checkoutForm.batchMode,
+                                    notes: checkoutForm.notes.trim(),
                                 },
                             }),
                         });
@@ -359,7 +375,10 @@ const ServiceModalContent = () => {
                                 lastName: checkoutForm.lastName.trim(),
                                 email: checkoutForm.email.trim(),
                                 phone: checkoutForm.phone,
+                                course: selectedCourse.title,
                                 preferredCourse: `${selectedCourse.title} [Paid ₹${verifyData.amountInr ?? amountInr} | ${response.razorpay_payment_id}]`,
+                                experience: checkoutForm.experience,
+                                message: `City: ${checkoutForm.city.trim() || 'N/A'} | Role: ${checkoutForm.qualification.trim() || 'N/A'} | Batch: ${checkoutForm.batchMode} | Notes: ${checkoutForm.notes.trim() || 'None'}`,
                                 serviceType: 'it',
                             });
                         } catch {
@@ -372,6 +391,8 @@ const ServiceModalContent = () => {
                             amountInr: verifyData.amountInr ?? amountInr,
                             courseTitle: verifyData.courseTitle || selectedCourse.title,
                             customerName: fullName,
+                            batchMode: checkoutForm.batchMode,
+                            emailSent: Boolean(verifyData.emailSent),
                         });
                         showToast('Enrollment payment verified successfully!', 'success');
                         setStatus('done');
@@ -581,6 +602,17 @@ const ServiceModalContent = () => {
                                         <span className="text-gray-500 font-semibold">Order ID</span>
                                         <span className="text-gray-700 font-mono break-all text-right">{paymentReceipt.orderId}</span>
                                     </div>
+                                    {paymentReceipt.batchMode && (
+                                        <div className="flex justify-between gap-4">
+                                            <span className="text-gray-500 font-semibold">Preferred Batch</span>
+                                            <span className="text-gray-800 font-semibold text-right">{paymentReceipt.batchMode}</span>
+                                        </div>
+                                    )}
+                                    <div className="pt-2 border-t border-blue-100 text-[11px] font-medium text-blue-700">
+                                        {paymentReceipt.emailSent
+                                            ? 'Confirmation email & receipt have been sent via Nodemailer.'
+                                            : 'Payment verified! Save your Payment ID for instant onboarding.'}
+                                    </div>
                                 </div>
                             )}
 
@@ -715,6 +747,76 @@ const ServiceModalContent = () => {
                                             />
                                         </div>
                                     </div>
+                                </div>
+
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label className={labelCls}>City / Location *</label>
+                                        <input
+                                            required
+                                            name="city"
+                                            value={checkoutForm.city}
+                                            onChange={handleCheckoutChange}
+                                            type="text"
+                                            className={inputCls}
+                                            placeholder="e.g. Hyderabad, Telangana"
+                                        />
+                                    </div>
+                                    <div>
+                                        <label className={labelCls}>Qualification / Current Role *</label>
+                                        <input
+                                            required
+                                            name="qualification"
+                                            value={checkoutForm.qualification}
+                                            onChange={handleCheckoutChange}
+                                            type="text"
+                                            className={inputCls}
+                                            placeholder="e.g. B.Tech / Software Engineer"
+                                        />
+                                    </div>
+                                </div>
+
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label className={labelCls}>Experience Level</label>
+                                        <select
+                                            name="experience"
+                                            value={checkoutForm.experience}
+                                            onChange={handleCheckoutChange}
+                                            className={inputCls}
+                                        >
+                                            <option value="Student / Fresher">Student / Fresher</option>
+                                            <option value="Working Professional (1-3 Yrs)">Working Professional (1–3 Yrs)</option>
+                                            <option value="Senior / Career Switcher (3+ Yrs)">Senior / Career Switcher (3+ Yrs)</option>
+                                            <option value="Non-IT Background">Non-IT Background</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label className={labelCls}>Preferred Batch Timing</label>
+                                        <select
+                                            name="batchMode"
+                                            value={checkoutForm.batchMode}
+                                            onChange={handleCheckoutChange}
+                                            className={inputCls}
+                                        >
+                                            <option value="Weekday Morning (IST)">Weekday Morning (IST)</option>
+                                            <option value="Weekday Evening (IST)">Weekday Evening (IST)</option>
+                                            <option value="Weekend Fast-Track">Weekend Fast-Track</option>
+                                            <option value="Flexible Live + Recorded">Flexible Live + Recorded</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label className={labelCls}>Learning Goals / Notes <span className="font-normal text-slate-400">(Optional)</span></label>
+                                    <textarea
+                                        name="notes"
+                                        rows={2}
+                                        value={checkoutForm.notes}
+                                        onChange={handleCheckoutChange}
+                                        className={`${inputCls} resize-none`}
+                                        placeholder="Share your preferred start date, career goals, or questions..."
+                                    />
                                 </div>
                             </div>
 

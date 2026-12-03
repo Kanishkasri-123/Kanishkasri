@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import { courses, ENROLLMENT_FEE_INR } from '../../src/data/mockData.js';
 import { getRazorpayCredentials, readJsonBody, sendJson } from '../_utils.js';
+import { sendEnrollmentEmails } from '../_mailer.js';
 
 /**
  * Serverless endpoint to verify Razorpay payment signature using HMAC-SHA256.
@@ -25,7 +26,7 @@ export default async function handler(req, res) {
         return;
     }
 
-    const { razorpay_order_id, razorpay_payment_id, razorpay_signature, courseId } = body;
+    const { razorpay_order_id, razorpay_payment_id, razorpay_signature, courseId, customer = {} } = body;
 
     if (
         typeof razorpay_order_id !== 'string' || !razorpay_order_id ||
@@ -61,13 +62,29 @@ export default async function handler(req, res) {
     }
 
     const course = courses.find((item) => Number(item.id) === Number(courseId));
+    const amountInr = Number(course?.priceInr ?? ENROLLMENT_FEE_INR);
+
+    let mailResult = { sent: false, reason: null };
+    try {
+        mailResult = await sendEnrollmentEmails({
+            orderId: razorpay_order_id,
+            paymentId: razorpay_payment_id,
+            course,
+            amountInr,
+            customer,
+        });
+    } catch (err) {
+        mailResult = { sent: false, reason: err?.message || 'Email delivery failed' };
+    }
 
     sendJson(res, 200, {
         success: true,
         verified: true,
         orderId: razorpay_order_id,
         paymentId: razorpay_payment_id,
-        amountInr: Number(course?.priceInr ?? ENROLLMENT_FEE_INR),
+        amountInr,
         courseTitle: course?.title || 'IT Course Enrollment',
+        emailSent: mailResult.sent,
+        emailNotice: mailResult.reason,
     });
 }
