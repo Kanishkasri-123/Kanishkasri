@@ -100,102 +100,109 @@ const ITServices = () => {
     };
 
     return (
-        <div className="min-h-screen bg-slate-50 text-slate-900">
+        <div className="-mt-24 pt-24 min-h-screen bg-slate-50 text-slate-900">
             {/* Light Executive Hero Section */}
-            <section className="relative overflow-hidden bg-gradient-to-br from-white via-slate-50 to-blue-50/90 border-b border-slate-200/80 pt-32 pb-16 md:pt-36 md:pb-24">
+            <section className="relative overflow-hidden bg-gradient-to-br from-sky-50/90 via-white to-indigo-50/80 border-b border-slate-200/80 pt-10 pb-14 md:pt-14 md:pb-16">
                 <div className="absolute inset-0 pointer-events-none">
                     <div
-                        className="absolute inset-0 opacity-45"
+                        className="absolute inset-0 opacity-40"
                         style={{
-                            backgroundImage: 'radial-gradient(#cbd5e1 1px, transparent 1px)',
-                            backgroundSize: '28px 28px',
+                            backgroundImage: 'linear-gradient(to right, #e2e8f0 1px, transparent 1px), linear-gradient(to bottom, #e2e8f0 1px, transparent 1px)',
+                            backgroundSize: '42px 42px',
                         }}
                     />
-                    <div className="absolute -top-32 -right-24 w-[480px] h-[480px] rounded-full bg-blue-100/70 blur-3xl" />
-                    <div className="absolute -bottom-32 -left-20 w-[400px] h-[400px] rounded-full bg-indigo-100/50 blur-3xl" />
+                    <div className="absolute -top-24 -right-24 w-[460px] h-[460px] rounded-full bg-blue-200/40 blur-3xl" />
+                    <div className="absolute -bottom-24 -left-20 w-[380px] h-[380px] rounded-full bg-sky-200/40 blur-3xl" />
                 </div>
 
                 <div className="container-custom relative z-10">
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                         {/* Left Column */}
                         <motion.div
-                            initial={{ opacity: 0, y: 18 }}
+                            initial={{ opacity: 0, y: 16 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5 }}
-                            className="lg:col-span-7"
+                            transition={{ duration: 0.45 }}
+                            className="lg:col-span-6"
                         >
-                            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold uppercase tracking-widest mb-6 shadow-xs">
+                            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-blue-200 text-blue-700 text-xs font-bold uppercase tracking-wider mb-5 shadow-xs">
                                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                                 Enterprise IT Academy • Launch Batches Open
                             </div>
 
-                            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 font-display leading-[1.08] tracking-tight mb-5">
+                            <h1 className="text-4xl sm:text-5xl xl:text-[3.35rem] font-extrabold text-slate-900 font-sans leading-[1.08] tracking-tight mb-4">
                                 Build Your{' '}
-                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">
+                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-600">
                                     Tech Future
                                 </span>
                             </h1>
 
-                            <p className="text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed mb-8">
+                            <p className="text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed mb-7">
                                 Job-ready programs across Data Engineering, Multi-Cloud, AI, BI Analytics, Full Stack, and Cybersecurity — taught live by practicing MNC architects.
                             </p>
 
-                            <div className="flex flex-wrap items-center gap-3.5">
+                            <div className="flex flex-wrap items-center gap-3">
                                 <button
                                     type="button"
                                     onClick={scrollToTracks}
-                                    className="px-7 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm sm:text-base shadow-lg shadow-blue-600/20 transition-all flex items-center gap-2.5 cursor-pointer"
+                                    className="px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm sm:text-base shadow-lg shadow-blue-600/20 transition-all flex items-center gap-2 cursor-pointer"
                                 >
-                                    Explore {careerCourses.length} Courses <ArrowRight size={18} />
+                                    Explore {careerCourses.length} Courses <ArrowRight size={17} />
                                 </button>
                                 <button
                                     type="button"
                                     onClick={() => handleDirectCheckout(rawCourses[0])}
-                                    className="px-6 py-3.5 rounded-xl bg-white text-slate-900 border border-slate-300 hover:border-blue-400 hover:bg-blue-50/40 font-semibold text-sm sm:text-base shadow-sm transition-all flex items-center gap-2 cursor-pointer"
+                                    className="px-5 py-3.5 rounded-xl bg-white text-slate-900 border border-slate-300 hover:border-blue-400 hover:bg-blue-50/40 font-semibold text-sm sm:text-base shadow-sm transition-all flex items-center gap-2 cursor-pointer"
                                 >
-                                    <CreditCard size={17} className="text-blue-600" /> Enroll via Razorpay
+                                    <CreditCard size={16} className="text-blue-600" /> Enroll via Razorpay
                                 </button>
                                 <button
                                     type="button"
                                     onClick={openEnrollment}
-                                    className="px-5 py-3.5 rounded-xl text-blue-700 hover:bg-blue-50 font-semibold text-sm transition-all cursor-pointer"
+                                    className="px-5 py-3.5 rounded-xl bg-blue-50/90 hover:bg-blue-100 text-blue-700 border border-blue-200/80 font-semibold text-sm transition-all cursor-pointer"
                                 >
                                     Free Counselling
                                 </button>
                             </div>
 
                             {/* Clean Single-Line Trust Metrics Cards */}
-                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 max-w-xl mt-9">
-                                <div className="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-sm">
-                                    <div className="text-xl font-extrabold text-slate-900 font-sans whitespace-nowrap">{careerCourses.length} Tracks</div>
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-xl mt-7">
+                                <div className="bg-white/95 backdrop-blur-sm border border-slate-200 rounded-2xl p-3.5 shadow-sm">
+                                    <div className="text-lg sm:text-xl font-extrabold text-slate-900 font-sans whitespace-nowrap">{careerCourses.length} Tracks</div>
                                     <div className="text-xs text-slate-500 font-medium mt-0.5">Cloud, Data &amp; Dev</div>
                                 </div>
-                                <div className="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-sm">
-                                    <div className="text-xl font-extrabold text-emerald-700 font-sans whitespace-nowrap">From ₹{formatInr(minLaunchFee)}</div>
+                                <div className="bg-white/95 backdrop-blur-sm border border-slate-200 rounded-2xl p-3.5 shadow-sm">
+                                    <div className="text-lg sm:text-xl font-extrabold text-emerald-700 font-sans whitespace-nowrap">From ₹{formatInr(minLaunchFee)}</div>
                                     <div className="text-xs text-slate-500 font-medium mt-0.5">Special Launch Fees</div>
                                 </div>
-                                <div className="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-sm">
-                                    <div className="text-lg font-extrabold text-blue-700 font-sans whitespace-nowrap">3.5 Wks – 3.5 Mos</div>
+                                <div className="bg-white/95 backdrop-blur-sm border border-slate-200 rounded-2xl p-3.5 shadow-sm">
+                                    <div className="text-base sm:text-lg font-extrabold text-blue-700 font-sans whitespace-nowrap">3.5 Wks – 3.5 Mos</div>
                                     <div className="text-xs text-slate-500 font-medium mt-0.5">Structured Cohorts</div>
                                 </div>
                             </div>
                         </motion.div>
 
-                        {/* Right Column: Clean Elevated Light Showcase Card */}
+                        {/* Right Column: Interactive Bento Showcase */}
                         <motion.div
-                            initial={{ opacity: 0, y: 18 }}
+                            initial={{ opacity: 0, y: 16 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.55, delay: 0.08 }}
-                            className="lg:col-span-5"
+                            transition={{ duration: 0.5, delay: 0.08 }}
+                            className="lg:col-span-6 space-y-3"
                         >
-                            <div className="rounded-3xl bg-white border border-slate-200 p-4 sm:p-5 shadow-xl shadow-slate-200/70">
-                                <div className="relative rounded-2xl overflow-hidden aspect-[16/10] bg-slate-100">
+                            <div className="rounded-3xl bg-white border border-slate-200 p-3.5 shadow-xl shadow-blue-900/5">
+                                <div className="relative rounded-2xl overflow-hidden aspect-[16/9] bg-slate-100">
                                     <img
                                         src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop"
                                         alt="Collaborative software engineering cohort"
                                         className="w-full h-full object-cover"
                                     />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/65 via-transparent to-transparent" />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-transparent to-black/15" />
+
+                                    <div className="absolute top-3 left-3">
+                                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-xs font-bold text-slate-900 shadow-sm">
+                                            <Star size={12} className="text-amber-500" fill="currentColor" /> 4.9 Rated • 2,300+ Learners
+                                        </span>
+                                    </div>
+
                                     <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
                                         <span className="px-3 py-1 rounded-lg bg-white/95 backdrop-blur-md text-xs font-bold text-slate-900 shadow-sm">
                                             Live Mentor Cohorts
@@ -206,21 +213,50 @@ const ITServices = () => {
                                     </div>
                                 </div>
 
-                                <div className="grid grid-cols-3 gap-2.5 mt-4 text-left">
-                                    <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
-                                        <Users size={16} className="text-blue-600 mb-1.5" />
-                                        <div className="text-xs font-bold text-slate-900">1:1 Guidance</div>
-                                        <div className="text-[11px] text-slate-500">Mock Interviews</div>
+                                {/* Quick-Jump Popular Tracks */}
+                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-3">
+                                    {rawCourses
+                                        .filter((c) => [1, 12, 15].includes(c.id))
+                                        .map((track) => (
+                                            <button
+                                                key={track.id}
+                                                type="button"
+                                                onClick={() => setSelectedCourseModal(track)}
+                                                className="text-left p-3 rounded-xl bg-slate-50 hover:bg-blue-50/70 border border-slate-200/80 hover:border-blue-300 transition-all cursor-pointer group"
+                                            >
+                                                <div className="text-xs font-bold text-slate-900 group-hover:text-blue-700 truncate">
+                                                    {track.title}
+                                                </div>
+                                                <div className="flex items-center justify-between gap-1 mt-1">
+                                                    <span className="text-[11px] font-bold text-emerald-700">₹{formatInr(track.priceInr)}</span>
+                                                    <span className="text-[10px] font-semibold text-slate-500">{track.duration}</span>
+                                                </div>
+                                            </button>
+                                        ))}
+                                </div>
+                            </div>
+
+                            {/* Compact Mentor Value Strip */}
+                            <div className="grid grid-cols-3 gap-2.5">
+                                <div className="bg-white border border-slate-200/90 rounded-2xl p-3 flex items-center gap-2.5 shadow-xs">
+                                    <Users size={16} className="text-blue-600 flex-shrink-0" />
+                                    <div>
+                                        <div className="text-xs font-bold text-slate-900">1:1 Mentors</div>
+                                        <div className="text-[10px] text-slate-500">Mock Interviews</div>
                                     </div>
-                                    <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
-                                        <Briefcase size={16} className="text-indigo-600 mb-1.5" />
-                                        <div className="text-xs font-bold text-slate-900">Live Capstone</div>
-                                        <div className="text-[11px] text-slate-500">Production Apps</div>
+                                </div>
+                                <div className="bg-white border border-slate-200/90 rounded-2xl p-3 flex items-center gap-2.5 shadow-xs">
+                                    <Briefcase size={16} className="text-indigo-600 flex-shrink-0" />
+                                    <div>
+                                        <div className="text-xs font-bold text-slate-900">Live Projects</div>
+                                        <div className="text-[10px] text-slate-500">Production Apps</div>
                                     </div>
-                                    <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
-                                        <Award size={16} className="text-emerald-600 mb-1.5" />
+                                </div>
+                                <div className="bg-white border border-slate-200/90 rounded-2xl p-3 flex items-center gap-2.5 shadow-xs">
+                                    <Award size={16} className="text-emerald-600 flex-shrink-0" />
+                                    <div>
                                         <div className="text-xs font-bold text-slate-900">Verified Cert</div>
-                                        <div className="text-[11px] text-slate-500">Placement Desk</div>
+                                        <div className="text-[10px] text-slate-500">Placement Desk</div>
                                     </div>
                                 </div>
                             </div>
