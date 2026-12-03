@@ -45,9 +45,14 @@ const ITServices = () => {
     const openEnrollment = () => setIsFormOpen(true);
     const closeEnrollment = () => setIsFormOpen(false);
 
-    const minLaunchFee = useMemo(
-        () => Math.min(...rawCourses.map((c) => Number(c.priceInr ?? ENROLLMENT_FEE_INR))),
+    const careerCourses = useMemo(
+        () => rawCourses.filter((c) => !c.isTest),
         []
+    );
+
+    const minLaunchFee = useMemo(
+        () => Math.min(...careerCourses.map((c) => Number(c.priceInr ?? ENROLLMENT_FEE_INR))),
+        [careerCourses]
     );
 
     const categoryCounts = useMemo(() => {
@@ -140,7 +145,7 @@ const ITServices = () => {
                                     onClick={scrollToTracks}
                                     className="px-7 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm sm:text-base shadow-lg shadow-blue-950/60 transition-all flex items-center gap-2.5 cursor-pointer"
                                 >
-                                    Explore {rawCourses.length} Courses <ArrowRight size={18} />
+                                    Explore {careerCourses.length} Courses <ArrowRight size={18} />
                                 </button>
                                 <button
                                     type="button"
@@ -161,7 +166,7 @@ const ITServices = () => {
                             {/* Trust Metrics */}
                             <div className="grid grid-cols-3 gap-6 max-w-lg mt-10 pt-8 border-t border-white/10">
                                 <div>
-                                    <div className="text-2xl sm:text-3xl font-bold text-white font-display">{rawCourses.length} Tracks</div>
+                                    <div className="text-2xl sm:text-3xl font-bold text-white font-display">{careerCourses.length} Tracks</div>
                                     <div className="text-xs text-slate-400 font-medium mt-0.5">Cloud, Data &amp; Dev</div>
                                 </div>
                                 <div>
@@ -388,11 +393,11 @@ const ITServices = () => {
                                                             <div className="text-xs text-slate-500 mt-0.5">{course.level} • {course.salaryRange}</div>
                                                         </td>
                                                         <td className="py-4 px-5 whitespace-nowrap">
-                                                            <div className="text-lg font-extrabold text-emerald-700 font-display">
+                                                            <div className={`text-lg font-extrabold font-display ${course.isTest ? 'text-amber-600' : 'text-emerald-700'}`}>
                                                                 ₹{formatInr(course.priceInr)}
                                                             </div>
                                                             <div className="text-[10px] uppercase tracking-wider text-slate-400 font-bold">
-                                                                Launch Fee
+                                                                {course.isTest ? 'Test Fee' : 'Launch Fee'}
                                                             </div>
                                                         </td>
                                                         <td className="py-4 px-5 text-right whitespace-nowrap">
@@ -402,7 +407,7 @@ const ITServices = () => {
                                                                     onClick={() => setSelectedCourseModal(course)}
                                                                     className="px-3.5 py-2 rounded-xl border border-slate-200 text-slate-700 hover:border-blue-400 hover:text-blue-600 text-xs font-semibold transition-colors cursor-pointer"
                                                                 >
-                                                                    Syllabus
+                                                                    Roadmap
                                                                 </button>
                                                                 <button
                                                                     type="button"
@@ -518,7 +523,7 @@ const ITServices = () => {
                                                 <div className="bg-blue-50/45 border border-blue-100 rounded-2xl p-4 mb-5 space-y-3">
                                                     <div className="flex items-center justify-between text-[11px] font-bold text-blue-800 uppercase tracking-wider">
                                                         <span className="flex items-center gap-1.5">
-                                                            <GraduationCap size={14} className="text-blue-600" /> Included Modules &amp; Deliverables
+                                                            <GraduationCap size={14} className="text-blue-600" /> Roadmap Phases &amp; Deliverables
                                                         </span>
                                                         <span className="text-slate-500 font-semibold normal-case">{course.schedule}</span>
                                                     </div>
@@ -547,8 +552,8 @@ const ITServices = () => {
                                                 {/* Card Pricing & CTA Footer */}
                                                 <div className="mt-auto pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
                                                     <div>
-                                                        <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">
-                                                            Launch Offer Fee
+                                                        <span className={`inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border ${course.isTest ? 'text-amber-700 bg-amber-50 border-amber-200' : 'text-emerald-700 bg-emerald-50 border-emerald-200'}`}>
+                                                            {course.isTest ? 'Payment Test Mode' : 'Launch Offer Fee'}
                                                         </span>
                                                         <div className="flex items-baseline gap-2 mt-1">
                                                             <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display">
@@ -566,7 +571,7 @@ const ITServices = () => {
                                                             onClick={() => setSelectedCourseModal(course)}
                                                             className="px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm border border-slate-300 text-slate-700 hover:border-blue-500 hover:text-blue-600 transition-all flex items-center gap-1.5 cursor-pointer"
                                                         >
-                                                            <BookOpen size={14} /> Full Syllabus
+                                                            <BookOpen size={14} /> Full Roadmap
                                                         </button>
                                                         <button
                                                             type="button"
@@ -699,7 +704,7 @@ const ITServices = () => {
                             animate={{ scale: 1, opacity: 1, y: 0 }}
                             exit={{ scale: 0.95, opacity: 0, y: 18 }}
                             onClick={(e) => e.stopPropagation()}
-                            className="bg-white w-full max-w-3xl rounded-3xl shadow-2xl overflow-hidden border border-slate-200 max-h-[90vh] flex flex-col"
+                            className="bg-white w-full max-w-4xl rounded-3xl shadow-2xl overflow-hidden border border-slate-200 max-h-[90vh] flex flex-col"
                         >
                             {/* Modal Header Banner */}
                             <div className="relative bg-slate-950 text-white p-6 sm:p-8 flex-shrink-0">
@@ -770,31 +775,72 @@ const ITServices = () => {
                                     </div>
                                 </div>
 
-                                {/* Structured Weekly Curriculum Modules */}
+                                {/* Step-by-Step Visual Learning Roadmap */}
                                 <div>
-                                    <h4 className="text-sm font-bold uppercase tracking-wider text-slate-900 mb-3 flex items-center gap-2">
-                                        <BookOpen size={16} className="text-blue-600" /> Complete Module-by-Module Syllabus
-                                    </h4>
-                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                    <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+                                        <h4 className="text-sm font-bold uppercase tracking-wider text-slate-900 flex items-center gap-2">
+                                            <BookOpen size={16} className="text-blue-600" /> Complete Learning Roadmap &amp; Syllabus
+                                        </h4>
+                                        <span className="text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-100 px-3 py-1 rounded-full">
+                                            {selectedCourseModal.modules.length} Structured Phases
+                                        </span>
+                                    </div>
+
+                                    <div className="relative border-l-2 border-blue-200 ml-3.5 pl-6 space-y-6">
                                         {selectedCourseModal.modules.map((mod, idx) => (
-                                            <div key={mod.title} className="p-4 rounded-2xl border border-slate-200 bg-slate-50/60">
-                                                <div className="flex items-center justify-between gap-2 mb-2">
-                                                    <span className="text-xs font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-md">
-                                                        Module {idx + 1}
-                                                    </span>
-                                                    <span className="text-[11px] font-semibold text-slate-500">
-                                                        {mod.duration}
-                                                    </span>
+                                            <div key={mod.title} className="relative">
+                                                <span className="absolute -left-[35px] top-1 w-6 h-6 rounded-full bg-blue-600 text-white text-[11px] font-bold flex items-center justify-center shadow-sm ring-4 ring-white">
+                                                    {idx + 1}
+                                                </span>
+
+                                                <div className="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-blue-200 transition-colors space-y-3">
+                                                    <div className="flex flex-wrap items-center justify-between gap-2">
+                                                        <div className="flex items-center gap-2">
+                                                            <span className="text-[11px] font-bold uppercase tracking-wider text-blue-700 bg-blue-100 px-2.5 py-0.5 rounded-md">
+                                                                {mod.phase || `Phase 0${idx + 1}`}
+                                                            </span>
+                                                            <h5 className="font-bold text-slate-900 text-sm sm:text-base">{mod.title}</h5>
+                                                        </div>
+                                                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 bg-white px-2.5 py-1 rounded-lg border border-slate-200">
+                                                            <Clock size={12} className="text-blue-600" /> {mod.duration}
+                                                        </span>
+                                                    </div>
+
+                                                    {mod.goal && (
+                                                        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                                            <strong className="text-slate-800">Milestone Goal:</strong> {mod.goal}
+                                                        </p>
+                                                    )}
+
+                                                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                                                        {mod.topics.map((topic) => (
+                                                            <li key={topic} className="text-xs text-slate-700 flex items-start gap-2 bg-white px-3 py-2 rounded-xl border border-slate-100">
+                                                                <ShieldCheck size={13} className="text-blue-600 mt-0.5 flex-shrink-0" />
+                                                                <span>{topic}</span>
+                                                            </li>
+                                                        ))}
+                                                    </ul>
+
+                                                    {(mod.handsOn || (mod.tools && mod.tools.length > 0)) && (
+                                                        <div className="pt-2 border-t border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                                                            {mod.handsOn && (
+                                                                <div className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl">
+                                                                    <Laptop size={13} className="text-emerald-600 flex-shrink-0" />
+                                                                    <span>{mod.handsOn}</span>
+                                                                </div>
+                                                            )}
+                                                            {mod.tools && mod.tools.length > 0 && (
+                                                                <div className="flex flex-wrap gap-1">
+                                                                    {mod.tools.map((tool) => (
+                                                                        <span key={tool} className="px-2 py-0.5 rounded-md bg-slate-200/70 text-slate-700 text-[10px] font-bold">
+                                                                            {tool}
+                                                                        </span>
+                                                                    ))}
+                                                                </div>
+                                                            )}
+                                                        </div>
+                                                    )}
                                                 </div>
-                                                <h5 className="font-bold text-slate-900 text-sm mb-2">{mod.title}</h5>
-                                                <ul className="space-y-1.5">
-                                                    {mod.topics.map((topic) => (
-                                                        <li key={topic} className="text-xs text-slate-600 flex items-start gap-2">
-                                                            <ShieldCheck size={13} className="text-blue-500 mt-0.5 flex-shrink-0" />
-                                                            <span>{topic}</span>
-                                                        </li>
-                                                    ))}
-                                                </ul>
                                             </div>
                                         ))}
                                     </div>

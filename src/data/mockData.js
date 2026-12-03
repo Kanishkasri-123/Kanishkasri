@@ -36,10 +36,80 @@ export const courses = [
             "1:1 code reviews, resume building & MNC mock interviews"
         ],
         modules: [
-            { title: "Frontend Architecture & Modern JS", duration: "Weeks 1–4", topics: ["HTML5, Tailwind CSS & Responsive Layouts", "ES6+ JavaScript & Async Patterns", "React 19 Hooks, Context & State Management"] },
-            { title: "Backend Engineering with Node & Express", duration: "Weeks 5–8", topics: ["REST API Design & Middleware", "JWT Auth, Validation & Security", "File Uploads, Webhooks & Error Handling"] },
-            { title: "Databases & Data Modeling", duration: "Weeks 9–11", topics: ["MongoDB Aggregation & Indexing", "PostgreSQL Schema Design & Joins", "Caching & Query Optimization"] },
-            { title: "Deployment, Testing & Capstone", duration: "Weeks 12–14", topics: ["Docker Basics & AWS / Vercel Hosting", "End-to-End Production Capstone", "DSA & Technical Mock Interviews"] }
+            {
+                phase: "Phase 01",
+                title: "Web Foundations & Modern JavaScript",
+                duration: "Weeks 1–3",
+                goal: "Build responsive, accessible UIs and master asynchronous JavaScript internals.",
+                tools: ["HTML5", "CSS3", "Tailwind CSS", "ES6+ JS", "Git"],
+                handsOn: "Mini-Project: Interactive SaaS Landing Page & Expense Tracker App",
+                topics: [
+                    "Semantic HTML5, Flexbox, CSS Grid & Tailwind utility architecture",
+                    "JavaScript execution context, closures, prototypes & array methods",
+                    "DOM manipulation, event delegation & browser storage APIs",
+                    "Promises, async/await, Fetch API & error-handling patterns",
+                    "Git branching, pull requests & collaborative GitHub workflows"
+                ]
+            },
+            {
+                phase: "Phase 02",
+                title: "React Architecture & State Management",
+                duration: "Weeks 4–6",
+                goal: "Architect scalable single-page applications with clean component patterns.",
+                tools: ["React 19", "React Router", "Context API", "Axios"],
+                handsOn: "Project: Multi-Role E-Commerce Storefront with Cart & Filters",
+                topics: [
+                    "JSX, component composition, props & controlled forms",
+                    "Hooks deep-dive: useState, useEffect, useMemo, useCallback & custom hooks",
+                    "Client-side routing, protected routes & lazy code splitting",
+                    "Global state management with Context API & API client interceptors",
+                    "Performance profiling, optimistic UI updates & error boundaries"
+                ]
+            },
+            {
+                phase: "Phase 03",
+                title: "Backend Engineering with Node.js & Express",
+                duration: "Weeks 7–9",
+                goal: "Design secure, production-ready REST APIs with authentication and webhooks.",
+                tools: ["Node.js", "Express", "JWT", "Bcrypt", "Razorpay"],
+                handsOn: "Project: Secure Booking & Payment Backend Service",
+                topics: [
+                    "Node.js event loop, streams, modules & Express middleware pipeline",
+                    "RESTful API design, pagination, filtering & request validation",
+                    "JWT access/refresh tokens, password hashing & role-based access control",
+                    "File uploads, multipart form handling & server-side email/webhook flows",
+                    "Rate limiting, CORS hardening & structured error logging"
+                ]
+            },
+            {
+                phase: "Phase 04",
+                title: "Databases: MongoDB & PostgreSQL",
+                duration: "Weeks 10–11",
+                goal: "Model relational and document schemas and optimize real-world queries.",
+                tools: ["MongoDB", "Mongoose", "PostgreSQL", "SQL"],
+                handsOn: "Lab: Multi-Tenant Order & Analytics Database Schema",
+                topics: [
+                    "MongoDB document design, Mongoose schemas & aggregation pipelines",
+                    "PostgreSQL tables, foreign keys, joins & ACID transactions",
+                    "Indexing strategies, query execution plans & N+1 prevention",
+                    "Schema migrations, seeding & connection pooling"
+                ]
+            },
+            {
+                phase: "Phase 05",
+                title: "Cloud Deployment, System Design & Placement Prep",
+                duration: "Weeks 12–14",
+                goal: "Ship your capstone to the cloud and prepare for technical interviews.",
+                tools: ["Docker", "AWS EC2/S3", "Vercel", "Render"],
+                handsOn: "Capstone: Full-Stack Production Platform + Live Demo Defense",
+                topics: [
+                    "Environment configuration, Docker containerization & reverse proxies",
+                    "Deploying frontend on Vercel and APIs + DBs on cloud infrastructure",
+                    "Core DSA problem solving (Arrays, HashMaps, Trees, Recursion)",
+                    "System design fundamentals: caching, queues & horizontal scaling",
+                    "Resume optimization, GitHub portfolio polish & 1:1 mock interviews"
+                ]
+            }
         ]
     },
     {
@@ -69,10 +139,76 @@ export const courses = [
             "Infrastructure as Code (IaC) templates ready for production portfolios"
         ],
         modules: [
-            { title: "Linux Administration & Networking", duration: "Weeks 1–2", topics: ["Bash Scripting, Permissions & Systemd", "DNS, TCP/IP, Subnets & Firewalls", "Git Branching & Release Workflows"] },
-            { title: "AWS Cloud Architecture", duration: "Weeks 3–5", topics: ["IAM Policies, VPC, EC2 & Auto Scaling", "S3, CloudFront, RDS & Route 53", "CloudWatch Monitoring & Cost Control"] },
-            { title: "Containers & Kubernetes", duration: "Weeks 6–8", topics: ["Multi-Stage Dockerfiles & Registries", "Kubernetes Pods, Services & Ingress", "Helm Charts & Rolling Updates"] },
-            { title: "Terraform IaC & CI/CD Pipelines", duration: "Weeks 9–10", topics: ["Terraform State, Modules & Workspaces", "GitHub Actions / Jenkins Pipelines", "Production Deployment Capstone"] }
+            {
+                phase: "Phase 01",
+                title: "Linux Administration & Networking Essentials",
+                duration: "Weeks 1–2",
+                goal: "Navigate production Linux servers, shell scripting, and network routing confidently.",
+                tools: ["Ubuntu/Linux", "Bash", "SSH", "Git"],
+                handsOn: "Lab: Automated Log-Rotation & Server Health Bash Script",
+                topics: [
+                    "Linux filesystem, permissions, systemd services & process management",
+                    "Shell scripting, cron automation, grep/awk/sed & log troubleshooting",
+                    "TCP/IP, CIDR subnetting, DNS records, HTTP/TLS & firewall rules",
+                    "Git workflows, SSH key management & artifact versioning"
+                ]
+            },
+            {
+                phase: "Phase 02",
+                title: "AWS Core Cloud Architecture",
+                duration: "Weeks 3–4",
+                goal: "Design fault-tolerant, least-privilege AWS cloud environments.",
+                tools: ["AWS IAM", "VPC", "EC2", "S3", "RDS"],
+                handsOn: "Project: Highly Available 3-Tier Web Architecture on AWS VPC",
+                topics: [
+                    "IAM users, roles, policies & AWS Organizations security best practices",
+                    "Custom VPCs, public/private subnets, NAT gateways & security groups",
+                    "EC2 Auto Scaling Groups, Application Load Balancers & Route 53",
+                    "S3 lifecycle policies, CloudFront CDN & managed RDS PostgreSQL/MySQL"
+                ]
+            },
+            {
+                phase: "Phase 03",
+                title: "Docker Containers & Microservices Packaging",
+                duration: "Weeks 5–6",
+                goal: "Containerize polyglot apps with minimal, secure production images.",
+                tools: ["Docker", "Docker Compose", "AWS ECR"],
+                handsOn: "Lab: Multi-Container React + Node + Redis Stack via Compose",
+                topics: [
+                    "Container internals, namespaces, cgroups & image layers",
+                    "Writing optimized multi-stage Dockerfiles & non-root containers",
+                    "Docker networking, persistent volumes & Compose orchestration",
+                    "Image vulnerability scanning & pushing to Docker Hub / AWS ECR"
+                ]
+            },
+            {
+                phase: "Phase 04",
+                title: "Kubernetes Orchestration & Helm",
+                duration: "Weeks 7–8",
+                goal: "Deploy, scale, and manage production microservices on Kubernetes.",
+                tools: ["Kubernetes", "AWS EKS", "Helm", "Prometheus"],
+                handsOn: "Project: Zero-Downtime Rolling Deployment on Kubernetes Cluster",
+                topics: [
+                    "Control plane vs worker nodes, Pods, ReplicaSets & Deployments",
+                    "Services, Ingress controllers, ConfigMaps & Secrets",
+                    "Horizontal Pod Autoscaler (HPA), liveness/readiness probes & RBAC",
+                    "Packaging apps with Helm charts & Prometheus/Grafana monitoring"
+                ]
+            },
+            {
+                phase: "Phase 05",
+                title: "Terraform IaC & CI/CD Automation",
+                duration: "Weeks 9–10",
+                goal: "Deliver reproducible infrastructure and automated build-test-deploy pipelines.",
+                tools: ["Terraform", "GitHub Actions", "Jenkins", "CloudWatch"],
+                handsOn: "Capstone: End-to-End Terraform + GitHub Actions AWS Deployment",
+                topics: [
+                    "Terraform providers, remote S3 state locking, variables & reusable modules",
+                    "GitHub Actions & Jenkins declarative pipelines for build/test/push",
+                    "Blue/green & canary release strategies with rollback automation",
+                    "DevOps scenario troubleshooting & interview prep"
+                ]
+            }
         ]
     },
     {
@@ -102,10 +238,76 @@ export const courses = [
             "Model deployment with FastAPI & Streamlit for portfolio demos"
         ],
         modules: [
-            { title: "Python, SQL & Exploratory Analytics", duration: "Weeks 1–4", topics: ["Python Data Structures & OOP", "NumPy, Pandas & Matplotlib/Seaborn", "SQL Window Functions & Feature Queries"] },
-            { title: "Applied Statistics & Classical ML", duration: "Weeks 5–8", topics: ["Probability, Hypothesis Testing & A/B Tests", "Linear/Logistic Regression, Trees & XGBoost", "Cross-Validation & Hyperparameter Tuning"] },
-            { title: "Deep Learning & NLP Systems", duration: "Weeks 9–11", topics: ["Neural Networks with TensorFlow/PyTorch", "Text Embeddings, Transformers & NLP", "Prompt Engineering & RAG Applications"] },
-            { title: "MLOps & End-to-End Capstone", duration: "Weeks 12–14", topics: ["Experiment Tracking & Model Serialization", "FastAPI Serving & Cloud Demo Hosting", "Mock Case Studies & Interview Prep"] }
+            {
+                phase: "Phase 01",
+                title: "Python Programming & SQL for Data",
+                duration: "Weeks 1–3",
+                goal: "Write clean analytical Python and extract complex datasets via SQL.",
+                tools: ["Python", "NumPy", "Pandas", "SQL"],
+                handsOn: "Lab: Automated E-Commerce Revenue & Cohort Retention Notebook",
+                topics: [
+                    "Python control flow, functions, comprehensions, OOP & virtual environments",
+                    "NumPy vectorized operations & Pandas joins, groupby, pivot & cleaning",
+                    "SQL joins, CTEs, window functions & analytical aggregations",
+                    "Exploratory Data Analysis (EDA) with Matplotlib & Seaborn"
+                ]
+            },
+            {
+                phase: "Phase 02",
+                title: "Applied Statistics & Feature Engineering",
+                duration: "Weeks 4–5",
+                goal: "Validate data hypotheses rigorously and craft predictive features.",
+                tools: ["SciPy", "Statsmodels", "Scikit-learn"],
+                handsOn: "Mini-Project: Product Experimentation & A/B Test Analyzer",
+                topics: [
+                    "Descriptive stats, probability distributions & Central Limit Theorem",
+                    "Hypothesis testing: t-tests, chi-square, ANOVA & p-value interpretation",
+                    "Missing value imputation, outlier handling, encoding & scaling",
+                    "Class imbalance (SMOTE), multicollinearity & feature selection"
+                ]
+            },
+            {
+                phase: "Phase 03",
+                title: "Supervised & Unsupervised Machine Learning",
+                duration: "Weeks 6–8",
+                goal: "Train, tune, and benchmark production classical ML models.",
+                tools: ["Scikit-learn", "XGBoost", "LightGBM"],
+                handsOn: "Project: Customer Churn & Credit Risk Prediction Engine",
+                topics: [
+                    "Linear & Logistic Regression with regularization (Ridge, Lasso)",
+                    "Decision Trees, Random Forests, Gradient Boosting & XGBoost",
+                    "Clustering (K-Means, DBSCAN), PCA dimensionality reduction",
+                    "Cross-validation, ROC-AUC, precision-recall & Optuna tuning"
+                ]
+            },
+            {
+                phase: "Phase 04",
+                title: "Deep Learning, NLP & Generative AI (RAG)",
+                duration: "Weeks 9–11",
+                goal: "Build neural models and practical LLM Retrieval-Augmented apps.",
+                tools: ["TensorFlow", "PyTorch", "Transformers", "LangChain"],
+                handsOn: "Project: Custom Document Q&A Assistant using Vector Search & RAG",
+                topics: [
+                    "Neural network foundations, backpropagation, optimizers & regularization",
+                    "CNNs for vision & transfer learning fundamentals",
+                    "Text preprocessing, word embeddings & Transformer attention",
+                    "LLM APIs, prompt engineering, chunking, vector DBs & RAG pipelines"
+                ]
+            },
+            {
+                phase: "Phase 05",
+                title: "Model Serving, MLOps & Interview Prep",
+                duration: "Weeks 12–14",
+                goal: "Deploy ML services behind APIs and crack DS/ML case studies.",
+                tools: ["FastAPI", "Streamlit", "MLflow", "Docker"],
+                handsOn: "Capstone: Deployed End-to-End ML + GenAI Web Application",
+                topics: [
+                    "Experiment tracking with MLflow & model versioning",
+                    "Serving predictions via FastAPI & interactive Streamlit dashboards",
+                    "Monitoring data drift & latency in production",
+                    "ML system design, SQL coding rounds & case study mock interviews"
+                ]
+            }
         ]
     },
     {
@@ -135,10 +337,76 @@ export const courses = [
             "Exam-aligned prep for CEH / CompTIA Security+ concepts"
         ],
         modules: [
-            { title: "Networking & Security Foundations", duration: "Weeks 1–2", topics: ["TCP/IP, OSI Security & Wireshark Traffic Analysis", "Linux Hardening & Active Directory Basics", "Cryptography & Identity Controls"] },
-            { title: "Reconnaissance & Network VAPT", duration: "Weeks 3–5", topics: ["Nmap Scanning & Enumeration", "Vulnerability Assessment & Metasploit Labs", "Privilege Escalation & Hardening"] },
-            { title: "Web Application Pentesting", duration: "Weeks 6–8", topics: ["SQL Injection, XSS & Auth Bypass (OWASP)", "Burp Suite Proxy & API Security Testing", "Writing Executive VAPT Audit Reports"] },
-            { title: "SOC Monitoring & Incident Response", duration: "Weeks 9–10", topics: ["SIEM Alerts, Splunk/Wazuh Fundamentals", "Malware Triage & Containment Playbooks", "SOC Analyst Mock Scenarios"] }
+            {
+                phase: "Phase 01",
+                title: "Networking, OS Internals & Security Foundations",
+                duration: "Weeks 1–2",
+                goal: "Understand how packets, OS permissions, and encryption operate under the hood.",
+                tools: ["Kali Linux", "Wireshark", "TCP/IP"],
+                handsOn: "Lab: Packet Capture Forensics & Suspicious Traffic Detection",
+                topics: [
+                    "OSI/TCP-IP stack, ports, protocols, DNS, ARP & TLS handshakes",
+                    "Wireshark packet filtering & protocol anomaly inspection",
+                    "Linux privilege model, Windows Active Directory & Kerberos basics",
+                    "Symmetric/asymmetric cryptography, hashing & PKI"
+                ]
+            },
+            {
+                phase: "Phase 02",
+                title: "Reconnaissance, Scanning & Network VAPT",
+                duration: "Weeks 3–4",
+                goal: "Discover attack surfaces and validate vulnerabilities safely in lab networks.",
+                tools: ["Nmap", "Nessus/OpenVAS", "Metasploit"],
+                handsOn: "Lab: Full Network Enumeration & Vulnerability Audit Report",
+                topics: [
+                    "Passive OSINT footprinting & DNS/subdomain discovery",
+                    "Nmap host discovery, service/OS fingerprinting & NSE scripts",
+                    "Automated vulnerability scanning & false-positive triage",
+                    "Controlled exploitation & privilege escalation concepts"
+                ]
+            },
+            {
+                phase: "Phase 03",
+                title: "Web & API Penetration Testing (OWASP Top 10)",
+                duration: "Weeks 5–6",
+                goal: "Identify and remediate critical web and REST API security flaws.",
+                tools: ["Burp Suite", "OWASP ZAP", "Postman"],
+                handsOn: "Project: End-to-End Web App Pentest & Remediation Report",
+                topics: [
+                    "Burp Suite proxy, Repeater, Intruder & session analysis",
+                    "SQL Injection, Cross-Site Scripting (XSS) & CSRF attacks",
+                    "Broken Access Control (IDOR), SSRF & JWT authentication flaws",
+                    "Secure coding fixes & executive VAPT report writing"
+                ]
+            },
+            {
+                phase: "Phase 04",
+                title: "SOC Operations, SIEM & Threat Hunting",
+                duration: "Weeks 7–8",
+                goal: "Detect, investigate, and escalate security alerts in a SOC environment.",
+                tools: ["Splunk / Wazuh", "MITRE ATT&CK", "Sysmon"],
+                handsOn: "Lab: Phishing & Brute-Force Attack Investigation in SIEM",
+                topics: [
+                    "SIEM log ingestion, correlation rules & alert triage workflows",
+                    "Windows Event Logs, Sysmon & Linux auth log analysis",
+                    "Mapping attacker TTPs to MITRE ATT&CK framework",
+                    "Phishing header forensics & endpoint telemetry analysis"
+                ]
+            },
+            {
+                phase: "Phase 05",
+                title: "Incident Response, Cloud Security & Career Prep",
+                duration: "Weeks 9–10",
+                goal: "Execute incident playbooks and prepare for SOC / VAPT interviews.",
+                tools: ["Python", "AWS IAM", "Playbooks"],
+                handsOn: "Capstone: Simulated Breach Triage & Hardening Defense",
+                topics: [
+                    "NIST incident response lifecycle: containment, eradication, recovery",
+                    "Cloud security misconfigurations (IAM, S3 buckets, security groups)",
+                    "Python scripting for log parsing & security automation",
+                    "CEH / Security+ concept drills & technical mock interviews"
+                ]
+            }
         ]
     },
     {
@@ -146,7 +414,7 @@ export const courses = [
         title: "Mobile App Development",
         subtitle: "Cross-Platform iOS & Android Apps with Flutter & Firebase",
         category: "Dev & Design",
-        tech: ["Flutter", "Dart", "Firebase", "REST APIs", "State Management", "Play Store"],
+        tech: ["Flutter", "Dart", "Firebase", "REST APIs", "Riverpod", "Play Store"],
         duration: "2.5 Months",
         level: "Beginner to Intermediate",
         priceInr: 16999,
@@ -168,10 +436,72 @@ export const courses = [
             "Play Store & App Store build, signing & release workflow"
         ],
         modules: [
-            { title: "Dart Programming & Flutter UI", duration: "Weeks 1–3", topics: ["Dart OOP, Null Safety & Futures", "Widget Trees, Responsive Layouts & Themes", "Animations & Custom Components"] },
-            { title: "Navigation & State Architecture", duration: "Weeks 4–6", topics: ["GoRouter Deep Linking", "Provider / Riverpod State Patterns", "Form Validation & Local Storage (Hive/SQLite)"] },
-            { title: "Firebase & Backend Integration", duration: "Weeks 7–8", topics: ["REST API Integration with Dio", "Firebase Auth, Firestore & Cloud Messaging", "Payment Gateway & Media Uploads"] },
-            { title: "Testing & Store Deployment", duration: "Weeks 9–10", topics: ["Performance Profiling & Unit Tests", "App Signing, Release Bundles & Store Review", "Full E-Commerce App Capstone"] }
+            {
+                phase: "Phase 01",
+                title: "Dart Language & OOP Foundations",
+                duration: "Weeks 1–2",
+                goal: "Master Dart syntax, null safety, and asynchronous streams.",
+                tools: ["Dart", "VS Code", "Git"],
+                handsOn: "Lab: CLI Task & Expense Engine in Null-Safe Dart",
+                topics: [
+                    "Variables, collections, functions & sound null safety",
+                    "Classes, mixins, abstract interfaces & generics",
+                    "Futures, async/await, Streams & isolate concurrency"
+                ]
+            },
+            {
+                phase: "Phase 02",
+                title: "Flutter UI, Responsive Layouts & Animations",
+                duration: "Weeks 3–4",
+                goal: "Craft pixel-perfect Material 3 & Cupertino mobile interfaces.",
+                tools: ["Flutter", "Material 3", "GoRouter"],
+                handsOn: "Mini-Project: Multi-Screen Travel & Booking UI App",
+                topics: [
+                    "Stateless vs Stateful widgets, widget lifecycle & BuildContext",
+                    "Responsive layouts, slivers, custom themes & dark mode",
+                    "Hero transitions, implicit/explicit animations & custom painters",
+                    "Declarative navigation & deep linking with GoRouter"
+                ]
+            },
+            {
+                phase: "Phase 03",
+                title: "State Management & Local Persistence",
+                duration: "Weeks 5–6",
+                goal: "Structure clean, maintainable app state and offline caching.",
+                tools: ["Riverpod", "Hive / SQLite", "SharedPreferences"],
+                handsOn: "Project: Offline-First Habit & Notes Tracker App",
+                topics: [
+                    "Feature-first clean folder architecture",
+                    "Riverpod providers, AsyncNotifier & dependency injection",
+                    "Local persistence with SQLite / Hive & offline sync patterns"
+                ]
+            },
+            {
+                phase: "Phase 04",
+                title: "REST APIs, Firebase & Device Features",
+                duration: "Weeks 7–8",
+                goal: "Connect live backends, real-time databases, notifications, and payments.",
+                tools: ["Dio", "Firebase Auth", "Firestore", "FCM"],
+                handsOn: "Project: Real-Time Chat & Services App with Push Alerts",
+                topics: [
+                    "HTTP networking with Dio, interceptors & JSON serialization",
+                    "Firebase Authentication, Cloud Firestore & Storage uploads",
+                    "Push notifications (FCM), camera/gallery & Razorpay Flutter SDK"
+                ]
+            },
+            {
+                phase: "Phase 05",
+                title: "Testing, Performance & App Store Publishing",
+                duration: "Weeks 9–10",
+                goal: "Profile frames, write widget tests, and ship signed store releases.",
+                tools: ["Flutter DevTools", "Play Console", "Codemagic"],
+                handsOn: "Capstone: Full-Featured Production App + Release Bundle",
+                topics: [
+                    "Widget testing, integration testing & DevTools jank profiling",
+                    "Android keystore signing, AAB builds & iOS provisioning",
+                    "Store listing compliance, crashlytics & mobile interviews"
+                ]
+            }
         ]
     },
     {
@@ -201,10 +531,71 @@ export const courses = [
             "Portfolio defense & design whiteboard interview preparation"
         ],
         modules: [
-            { title: "UX Foundations & Research", duration: "Weeks 1–2", topics: ["Design Thinking, Personas & Empathy Maps", "User Flows & Information Architecture", "Heuristic Evaluation & Competitive Audits"] },
-            { title: "Visual Design & Typography", duration: "Weeks 3–4", topics: ["Color Theory, Contrast & Grid Systems", "Micro-copy, Hierarchy & Accessibility (WCAG)", "Responsive Web vs Mobile Patterns"] },
-            { title: "Figma Systems & Prototyping", duration: "Weeks 5–6", topics: ["Components, Variants & Auto-Layout Mastery", "Smart Animate Interactive Prototypes", "Design Tokens & Dev Handoff Specs"] },
-            { title: "Portfolio Case Studies & Review", duration: "Week 7", topics: ["SaaS Dashboard & Mobile App Redesign", "Structuring UX Storytelling Decks", "1:1 Portfolio Critique & Interview Prep"] }
+            {
+                phase: "Phase 01",
+                title: "Design Thinking & User Research",
+                duration: "Weeks 1–2",
+                goal: "Uncover real user pain points and structure intuitive product flows.",
+                tools: ["FigJam", "Miro", "Notion"],
+                handsOn: "Deliverable: User Persona, Empathy Map & Journey Flow",
+                topics: [
+                    "UX process, problem framing & competitive benchmarking",
+                    "User interviews, surveys & affinity clustering",
+                    "Information architecture, sitemaps & task-flow diagrams"
+                ]
+            },
+            {
+                phase: "Phase 02",
+                title: "Wireframing & Visual UI Craft",
+                duration: "Weeks 3–4",
+                goal: "Translate wireframes into crisp, accessible, high-contrast interfaces.",
+                tools: ["Figma", "WCAG", "Grid Systems"],
+                handsOn: "Mini-Project: Mobile Fintech App Low-to-High Fidelity Screens",
+                topics: [
+                    "Low-fidelity sketching & rapid wireframe iteration",
+                    "8pt spacing grids, typographic hierarchy & color psychology",
+                    "Accessibility standards (WCAG AA contrast) & UX micro-copy"
+                ]
+            },
+            {
+                phase: "Phase 03",
+                title: "Figma Design Systems & Variables",
+                duration: "Week 5",
+                goal: "Architect reusable multi-brand component libraries and tokens.",
+                tools: ["Figma Variables", "Auto Layout", "Tokens"],
+                handsOn: "Deliverable: Reusable SaaS Component Library & Token Set",
+                topics: [
+                    "Nested Auto-Layout, constraints & responsive breakpoints",
+                    "Component properties, variants & interactive states",
+                    "Color/spacing Variables & light/dark theme tokens"
+                ]
+            },
+            {
+                phase: "Phase 04",
+                title: "Interactive Prototyping & Usability Testing",
+                duration: "Week 6",
+                goal: "Validate clickable prototypes with real users before engineering.",
+                tools: ["Figma Prototype", "Maze", "Dev Mode"],
+                handsOn: "Lab: Moderated Usability Test & Iteration Report",
+                topics: [
+                    "Smart Animate micro-interactions, overlays & conditional flows",
+                    "Running usability tests & synthesizing friction points",
+                    "Developer handoff specs, redlines & asset export via Dev Mode"
+                ]
+            },
+            {
+                phase: "Phase 05",
+                title: "Portfolio Case Studies & Design Interviews",
+                duration: "Week 7",
+                goal: "Package 3 compelling case studies ready for hiring managers.",
+                tools: ["Behance", "Dribbble", "Notion Portfolio"],
+                handsOn: "Capstone: 3 Complete UX Case Studies + Live Critique",
+                topics: [
+                    "Storytelling structure: Problem -> Research -> Iterations -> Impact",
+                    "Designing responsive SaaS dashboard + mobile case studies",
+                    "Whiteboard app critique & product design interview mocks"
+                ]
+            }
         ]
     },
     {
@@ -234,10 +625,73 @@ export const courses = [
             "SSRS parameterized, drill-down & scheduled enterprise reporting"
         ],
         modules: [
-            { title: "SQL Server & T-SQL Mastery", duration: "Weeks 1–2", topics: ["Joins, Window Functions & Subqueries", "Stored Procedures, Views & Indexes", "Dimensional Star & Snowflake Schemas"] },
-            { title: "SSIS Data Integration & ETL", duration: "Weeks 3–4", topics: ["Control Flow & Data Flow Transformations", "Incremental Loads, Checkpoints & Logging", "Deploying & Scheduling via SQL Agent"] },
-            { title: "SSAS Analytical Modeling", duration: "Weeks 5–6", topics: ["Tabular vs Multidimensional Cubes", "Hierarchies, KPIs & Partitions", "MDX & DAX Calculation Essentials"] },
-            { title: "SSRS Enterprise Reporting & Capstone", duration: "Week 7", topics: ["Matrix, Sub-reports & Parameterized Reports", "Role Security & Automated Subscriptions", "End-to-End Retail DWH Capstone"] }
+            {
+                phase: "Phase 01",
+                title: "SQL Server & Advanced T-SQL",
+                duration: "Weeks 1–2",
+                goal: "Write high-performance T-SQL queries, procedures, and warehouse schemas.",
+                tools: ["SQL Server", "SSMS", "T-SQL"],
+                handsOn: "Lab: Banking Transactions T-SQL Stored Procedure Suite",
+                topics: [
+                    "DDL/DML, constraints, joins, subqueries & CTEs",
+                    "Window functions (ROW_NUMBER, RANK, LAG/LEAD)",
+                    "Stored procedures, UDFs, triggers & transaction error handling",
+                    "Clustered vs non-clustered indexes & execution plan tuning"
+                ]
+            },
+            {
+                phase: "Phase 02",
+                title: "Data Warehousing & Dimensional Modeling",
+                duration: "Week 3",
+                goal: "Design OLAP star & snowflake schemas for analytical workloads.",
+                tools: ["Star Schema", "Kimball", "SCD"],
+                handsOn: "Deliverable: Enterprise Retail Fact & Dimension Warehouse Model",
+                topics: [
+                    "OLTP vs OLAP, staging layers & Kimball dimensional modeling",
+                    "Fact granularity, conformed dimensions & surrogate keys",
+                    "Slowly Changing Dimensions (SCD Type 1, Type 2 & Type 3)"
+                ]
+            },
+            {
+                phase: "Phase 03",
+                title: "SSIS Enterprise ETL Engineering",
+                duration: "Weeks 4–5",
+                goal: "Build fault-tolerant, incremental ETL pipelines across heterogeneous sources.",
+                tools: ["SSIS", "Visual Studio", "SQL Agent"],
+                handsOn: "Project: Automated Multi-Source CSV/DB Incremental Warehouse Load",
+                topics: [
+                    "Control Flow containers, Foreach loops & Precedence Constraints",
+                    "Data Flow transformations: Lookup, Merge Join, Derived Column, Conditional Split",
+                    "Incremental loads with CDC/watermarks, checkpoints & audit logging",
+                    "SSISDB catalog deployment, environments & SQL Server Agent jobs"
+                ]
+            },
+            {
+                phase: "Phase 04",
+                title: "SSAS Cubes & Tabular Semantic Models",
+                duration: "Week 6",
+                goal: "Accelerate analytical slicing with enterprise semantic models.",
+                tools: ["SSAS", "MDX", "DAX"],
+                handsOn: "Lab: Sales & Inventory Tabular Semantic Model with KPIs",
+                topics: [
+                    "Multidimensional Cubes vs Tabular In-Memory Models",
+                    "Attribute hierarchies, calculated members, partitions & aggregations",
+                    "Essential MDX & DAX expressions + role-based security"
+                ]
+            },
+            {
+                phase: "Phase 05",
+                title: "SSRS Paginated Reporting & Capstone",
+                duration: "Week 7",
+                goal: "Deliver scheduled enterprise reports and ace MSBI interviews.",
+                tools: ["SSRS", "Report Server"],
+                handsOn: "Capstone: Full End-to-End T-SQL + SSIS + SSAS + SSRS Solution",
+                topics: [
+                    "Tablix, Matrix, sub-reports, drill-down & cascading parameters",
+                    "Report Server deployment, caching, snapshots & email subscriptions",
+                    "MSBI real-time scenario questions & interview preparation"
+                ]
+            }
         ]
     },
     {
@@ -267,10 +721,60 @@ export const courses = [
             "PL-300 Microsoft Power BI Analyst exam-aligned practice labs"
         ],
         modules: [
-            { title: "Power Query ETL & Connections", duration: "Week 1", topics: ["Connecting SQL, Excel, APIs & Folders", "Data Cleaning, Unpivot & Merge Queries", "Custom M Functions & Query Folding"] },
-            { title: "Data Modeling & Star Schema", duration: "Week 2", topics: ["Fact vs Dimension Tables & Cardinality", "Date Tables & Relationship Filtering", "Model Size & Performance Optimization"] },
-            { title: "DAX Mastery & Business KPIs", duration: "Weeks 3–4", topics: ["Filter Context vs Row Context", "CALCULATE, Time Intelligence & YoY Growth", "Variables, Ranking & Dynamic Measures"] },
-            { title: "Storytelling, RLS & Service Governance", duration: "Week 5", topics: ["Executive UX Dashboard Design & Bookmarks", "Workspaces, Gateways & Row-Level Security", "Finance & Sales Analytics Capstone"] }
+            {
+                phase: "Phase 01",
+                title: "Power Query ETL & Data Shaping (M)",
+                duration: "Week 1",
+                goal: "Connect, clean, merge, and automate messy multi-source datasets.",
+                tools: ["Power Query", "M Language", "SQL / Excel"],
+                handsOn: "Lab: Automated Multi-File Sales Consolidation Pipeline",
+                topics: [
+                    "Connecting Excel, CSV folders, SQL Server & Web APIs",
+                    "Unpivoting, splitting, custom columns, merge & append queries",
+                    "Parameters, reusable custom M functions & query folding"
+                ]
+            },
+            {
+                phase: "Phase 02",
+                title: "Star Schema & Semantic Data Modeling",
+                duration: "Week 2",
+                goal: "Build fast, accurate dimensional models that eliminate ambiguous filters.",
+                tools: ["Power BI Model View", "Star Schema"],
+                handsOn: "Deliverable: Normalized Multi-Fact Retail Data Model",
+                topics: [
+                    "Fact vs Dimension tables, 1-to-Many cardinality & filter direction",
+                    "Building complete Calendar/Date dimension tables",
+                    "Handling many-to-many, inactive relationships & model size tuning"
+                ]
+            },
+            {
+                phase: "Phase 03",
+                title: "DAX Mastery & Business Intelligence KPIs",
+                duration: "Weeks 3–4",
+                goal: "Write complex dynamic measures using filter context and time intelligence.",
+                tools: ["DAX", "DAX Studio"],
+                handsOn: "Project: Executive P&L, YoY Growth & Cohort Retention Model",
+                topics: [
+                    "Calculated columns vs Measures; Row Context vs Filter Context",
+                    "CALCULATE, ALL, ALLEXCEPT, REMOVEFILTERS & context transition",
+                    "Iterators (SUMX, AVERAGEX), variables (VAR) & virtual tables",
+                    "Time Intelligence: YTD, MTD, SAMEPERIODLASTYEAR & rolling averages"
+                ]
+            },
+            {
+                phase: "Phase 04",
+                title: "Dashboard UX, Storytelling & Power BI Service",
+                duration: "Week 5",
+                goal: "Design executive-grade visuals, deploy workspaces, and enforce RLS.",
+                tools: ["Power BI Service", "RLS", "Gateways"],
+                handsOn: "Capstone: Interactive Finance & Supply Chain Executive Suite",
+                topics: [
+                    "KPI cards, custom tooltips, drill-through pages & bookmark navigation",
+                    "Dynamic field parameters, conditional formatting & mobile layouts",
+                    "Workspaces, scheduled refresh gateways, Apps & Row-Level Security (RLS)",
+                    "PL-300 exam scenarios & Power BI developer mock interviews"
+                ]
+            }
         ]
     },
     {
@@ -300,10 +804,71 @@ export const courses = [
             "High-availability disaster recovery & FinOps cost optimization strategies"
         ],
         modules: [
-            { title: "AWS Core Architecture", duration: "Weeks 1–4", topics: ["AWS IAM, VPC Peering, EC2, ALB & S3", "RDS, DynamoDB, Lambda & API Gateway", "CloudFront & CloudWatch Security"] },
-            { title: "Microsoft Azure Enterprise Cloud", duration: "Weeks 5–7", topics: ["Entra ID, VNet, VMSS & App Services", "Azure Blob Storage, Key Vault & Azure SQL", "Azure Functions & AKS Essentials"] },
-            { title: "Google Cloud Platform (GCP)", duration: "Weeks 8–10", topics: ["GCP IAM, VPC, Compute Engine & GKE", "Cloud Storage, Cloud Run & Pub/Sub", "Cloud Monitoring & Global Load Balancing"] },
-            { title: "Multi-Cloud IaC & Migration Capstone", duration: "Weeks 11–12", topics: ["Multi-Cloud Terraform Provisioning", "Hybrid Identity & Cost Governance (FinOps)", "Enterprise Architecture Design Defense"] }
+            {
+                phase: "Phase 01",
+                title: "Cloud Foundations & AWS Architecture",
+                duration: "Weeks 1–3",
+                goal: "Architect resilient production environments on Amazon Web Services.",
+                tools: ["AWS IAM", "VPC", "EC2", "S3", "Lambda"],
+                handsOn: "Project: Multi-AZ Web Tier & Serverless API on AWS",
+                topics: [
+                    "IAM least-privilege roles, KMS encryption & CloudTrail auditing",
+                    "VPC CIDR design, transit routing, NAT & Application Load Balancers",
+                    "EC2 Auto Scaling, S3, DynamoDB, RDS & AWS Lambda serverless"
+                ]
+            },
+            {
+                phase: "Phase 02",
+                title: "Microsoft Azure Enterprise Platform",
+                duration: "Weeks 4–6",
+                goal: "Design enterprise identity, VNet, and PaaS workloads on Azure.",
+                tools: ["Azure Entra ID", "VNet", "App Service", "AKS"],
+                handsOn: "Project: Hub-Spoke Azure VNet & Containerized App Stack",
+                topics: [
+                    "Subscriptions, Resource Groups, RBAC & Microsoft Entra ID",
+                    "Hub-and-spoke VNets, Private Endpoints, Key Vault & NSGs",
+                    "Azure App Services, Functions, Blob Storage, Azure SQL & AKS"
+                ]
+            },
+            {
+                phase: "Phase 03",
+                title: "Google Cloud Platform (GCP)",
+                duration: "Weeks 7–9",
+                goal: "Leverage GCP global networking, Cloud Run, and Kubernetes Engine.",
+                tools: ["GCP IAM", "VPC", "Cloud Run", "GKE"],
+                handsOn: "Project: Auto-Scaling Microservice on Cloud Run & GKE",
+                topics: [
+                    "GCP Projects, Service Accounts & global VPC architecture",
+                    "Compute Engine, Cloud Run serverless containers & GKE Autopilot",
+                    "Cloud Storage, Pub/Sub, Cloud SQL & Cloud Armor"
+                ]
+            },
+            {
+                phase: "Phase 04",
+                title: "Multi-Cloud Terraform IaC & FinOps",
+                duration: "Weeks 10–11",
+                goal: "Provision and govern cross-cloud infrastructure consistently.",
+                tools: ["Terraform", "FinOps", "DR Strategy"],
+                handsOn: "Lab: Cross-Cloud Terraform Provisioning & Cost Dashboard",
+                topics: [
+                    "Multi-provider Terraform modules across AWS, Azure & GCP",
+                    "Hybrid VPN/Direct Connect/ExpressRoute connectivity patterns",
+                    "FinOps tagging, reserved capacity & multi-region DR planning"
+                ]
+            },
+            {
+                phase: "Phase 05",
+                title: "Enterprise Architecture Capstone",
+                duration: "Week 12",
+                goal: "Defend real-world multi-cloud solution designs in architect interviews.",
+                tools: ["Architecture Diagrams", "DR Runbooks"],
+                handsOn: "Capstone: Multi-Cloud Active-Active Architecture Design Defense",
+                topics: [
+                    "Workload placement matrix: choosing AWS vs Azure vs GCP",
+                    "Well-Architected Framework security & reliability reviews",
+                    "Solutions Architect mock interviews & case study walkthroughs"
+                ]
+            }
         ]
     },
     {
@@ -333,10 +898,72 @@ export const courses = [
             "Databricks Workflows orchestration & Spark UI performance tuning"
         ],
         modules: [
-            { title: "Databricks Architecture & Spark Core", duration: "Weeks 1–2", topics: ["Clusters, Photon Engine & DBFS", "PySpark DataFrames, Transformations & UDFs", "Spark Execution Plans, Shuffles & Partitioning"] },
-            { title: "Delta Lake & Medallion Engineering", duration: "Weeks 3–4", topics: ["ACID Transactions, Schema Evolution & Time Travel", "Bronze-Silver-Gold CDC MERGE Pipelines", "Optimization: Liquid Clustering & Vacuum"] },
-            { title: "Streaming, DLT & Unity Catalog", duration: "Weeks 5–6", topics: ["Auto Loader Incremental File Ingestion", "Delta Live Tables & Data Quality Expectations", "Unity Catalog Governance, Lineage & ACLs"] },
-            { title: "Production Workflows & Tuning", duration: "Week 7", topics: ["Databricks Workflows & Asset Bundles", "Spark UI Bottleneck & Skew Troubleshooting", "Real-Time Streaming Lakehouse Capstone"] }
+            {
+                phase: "Phase 01",
+                title: "Databricks Lakehouse & Spark Internals",
+                duration: "Weeks 1–2",
+                goal: "Understand distributed Spark execution, Photon engine, and clusters.",
+                tools: ["Databricks", "Apache Spark", "Photon"],
+                handsOn: "Lab: Cluster Sizing & Spark UI Execution Plan Analysis",
+                topics: [
+                    "Databricks control plane vs data plane, All-Purpose vs Job clusters",
+                    "Driver, executors, jobs, stages, tasks & wide vs narrow transformations",
+                    "DBFS, Volumes, Databricks Notebooks & Secrets management"
+                ]
+            },
+            {
+                phase: "Phase 02",
+                title: "PySpark & Spark SQL Transformations",
+                duration: "Weeks 3–4",
+                goal: "Build complex distributed ETL pipelines cleanly in PySpark & SQL.",
+                tools: ["PySpark", "Spark SQL"],
+                handsOn: "Mini-Project: Multi-Terabyte Clickstream Aggregation Pipeline",
+                topics: [
+                    "DataFrame API, schemas, nested JSON/Parquet parsing & explode",
+                    "Joins, broadcast joins, window functions & aggregations",
+                    "Handling data skew, AQE (Adaptive Query Execution) & caching"
+                ]
+            },
+            {
+                phase: "Phase 03",
+                title: "Delta Lake & Medallion Architecture",
+                duration: "Week 5",
+                goal: "Implement ACID Bronze-Silver-Gold Lakehouse tables with CDC merges.",
+                tools: ["Delta Lake", "Liquid Clustering"],
+                handsOn: "Project: Medallion Lakehouse with SCD Type-2 MERGE Upserts",
+                topics: [
+                    "Delta transaction log (_delta_log), ACID guarantees & Time Travel",
+                    "Schema enforcement/evolution & MERGE INTO for CDC upserts",
+                    "OPTIMIZE, Z-Ordering, Liquid Clustering & VACUUM retention"
+                ]
+            },
+            {
+                phase: "Phase 04",
+                title: "Auto Loader, Streaming, DLT & Unity Catalog",
+                duration: "Week 6",
+                goal: "Automate incremental streaming ingestion with enterprise governance.",
+                tools: ["Auto Loader", "DLT", "Unity Catalog"],
+                handsOn: "Lab: Declarative DLT Pipeline with Data Quality Expectations",
+                topics: [
+                    "Structured Streaming triggers, watermarks & stateful ops",
+                    "Auto Loader (cloudFiles) schema inference & checkpointing",
+                    "Delta Live Tables (DLT) pipelines & data quality expectations",
+                    "Unity Catalog 3-level namespace, lineage & fine-grained ACLs"
+                ]
+            },
+            {
+                phase: "Phase 05",
+                title: "Workflows, Asset Bundles & Certification Prep",
+                duration: "Week 7",
+                goal: "Orchestrate production DAGs and prepare for Databricks DE interviews.",
+                tools: ["Databricks Workflows", "Asset Bundles"],
+                handsOn: "Capstone: End-to-End Streaming + Batch Lakehouse Project",
+                topics: [
+                    "Multi-task Databricks Workflows, retries, alerts & parameterization",
+                    "Databricks Asset Bundles (DABs) & Git CI/CD integration",
+                    "Databricks Certified Data Engineer Associate exam drills & mocks"
+                ]
+            }
         ]
     },
     {
@@ -366,9 +993,58 @@ export const courses = [
             "Scheduled email reports, white-label portals & access controls"
         ],
         modules: [
-            { title: "Data Ingestion & Connectors", duration: "Week 1", topics: ["Workspace Setup & Data Import Pipelines", "Zoho CRM, Books & Cloud Drive Sync", "Data Types, Blending & Lookup Modeling"] },
-            { title: "Transformations & SQL Query Tables", duration: "Week 2", topics: ["Formula Columns & Aggregate Formulas", "SQL Query Tables & Custom Views", "Cleaning & Automated Sync Schedules"] },
-            { title: "Visualizations, Zia & Dashboards", duration: "Weeks 3–3.5", topics: ["Pivot Views, KPI Widgets & Geo Charts", "Ask Zia Conversational Analytics & Alerts", "Executive Sales/Finance Dashboard Capstone"] }
+            {
+                phase: "Phase 01",
+                title: "Workspace Setup & Data Connectors",
+                duration: "Week 1",
+                goal: "Import, blend, and schedule live syncs from SaaS apps & databases.",
+                tools: ["Zoho Analytics", "Zoho CRM", "Zoho Books"],
+                handsOn: "Lab: Automated CRM + Finance Blended Workspace",
+                topics: [
+                    "Workspaces, data import wizards & automated sync schedules",
+                    "Connecting Zoho CRM, Books, Google Sheets & SQL databases",
+                    "Lookup columns, table relationships & data blending"
+                ]
+            },
+            {
+                phase: "Phase 02",
+                title: "Formulas, Aggregate KPIs & SQL Query Tables",
+                duration: "Week 2",
+                goal: "Transform business metrics cleanly using formulas and SQL queries.",
+                tools: ["SQL Query Tables", "Aggregate Formulas"],
+                handsOn: "Mini-Project: Sales Funnel Conversion & Margin SQL Model",
+                topics: [
+                    "Formula columns vs Aggregate formulas for dynamic ratios",
+                    "Writing multi-table SQL Query Tables inside Zoho Analytics",
+                    "Data preparation rules, deduplication & cleansing pipelines"
+                ]
+            },
+            {
+                phase: "Phase 03",
+                title: "Visualizations, Ask Zia AI & Dashboards",
+                duration: "Week 3",
+                goal: "Build interactive executive dashboards with AI-assisted insights.",
+                tools: ["Ask Zia", "Pivot Views", "KPI Widgets"],
+                handsOn: "Project: Executive Revenue, Pipeline & Cashflow Dashboard",
+                topics: [
+                    "Chart selection, pivot tables, geo-maps & conditional formatting",
+                    "User filters, drill-down paths & Ask Zia natural-language Q&A",
+                    "Threshold data alerts & forecasting trends"
+                ]
+            },
+            {
+                phase: "Phase 04",
+                title: "Sharing, Portals & Capstone Defense",
+                duration: "Days 22–25",
+                goal: "Publish secure role-filtered reports and white-label client portals.",
+                tools: ["Embedded BI", "Access Controls"],
+                handsOn: "Capstone: Multi-Department Zoho BI Portal",
+                topics: [
+                    "Fine-grained workspace sharing & row-level filter criteria",
+                    "Scheduled PDF/HTML email bursts & Slack/Teams alerts",
+                    "Portfolio walkthrough & business analyst interview prep"
+                ]
+            }
         ]
     },
     {
@@ -398,10 +1074,74 @@ export const courses = [
             "Azure Synapse Serverless/Dedicated SQL Pools & CI/CD deployment"
         ],
         modules: [
-            { title: "Azure Storage, Key Vault & SQL Basics", duration: "Weeks 1–2", topics: ["ADLS Gen2 Containers, ACLs & SAS/Managed Identity", "Azure SQL & Key Vault Secret Management", "Dimensional Modeling & SQL Tuning"] },
-            { title: "Azure Data Factory (ADF)", duration: "Weeks 3–5", topics: ["Linked Services, Datasets & Copy Activity", "Mapping Data Flows, Parameters & Triggers", "Dynamic Watermark Incremental Ingestion"] },
-            { title: "Azure Databricks & PySpark ETL", duration: "Weeks 6–8", topics: ["Mounting / Unity Catalog with ADLS Gen2", "PySpark & Spark SQL Transformations", "Delta Lake Upserts & Pipeline Optimization"] },
-            { title: "Azure Synapse, Monitoring & Capstone", duration: "Weeks 9–10", topics: ["Synapse SQL Pools & Serverless Queries", "Azure Monitor, CI/CD with Azure DevOps/Git", "Enterprise Healthcare/Retail Capstone"] }
+            {
+                phase: "Phase 01",
+                title: "SQL, Python & Azure Cloud Foundations",
+                duration: "Weeks 1–2",
+                goal: "Master Azure storage, IAM security, and analytical SQL/Python basics.",
+                tools: ["ADLS Gen2", "Azure SQL", "Key Vault", "SQL"],
+                handsOn: "Lab: Secure ADLS Gen2 Bronze/Silver/Gold Zone Setup with Key Vault",
+                topics: [
+                    "Azure Resource Groups, Entra ID RBAC & Managed Identities",
+                    "ADLS Gen2 hierarchical namespaces, ACLs & lifecycle tiers",
+                    "Azure Key Vault secret scopes & Azure SQL Database basics",
+                    "SQL window functions & Python essentials for data pipelines"
+                ]
+            },
+            {
+                phase: "Phase 02",
+                title: "Azure Data Factory (ADF) Orchestration",
+                duration: "Weeks 3–5",
+                goal: "Build dynamic, metadata-driven ingestion and transformation pipelines.",
+                tools: ["Azure Data Factory", "Mapping Data Flows", "SHIR"],
+                handsOn: "Project: Metadata-Driven Multi-Table Incremental ADF Framework",
+                topics: [
+                    "Linked Services, Integration Runtimes (Azure & Self-Hosted IR)",
+                    "Copy Activity, ForEach, Lookup, GetMetadata & If Condition",
+                    "Dynamic expressions, pipeline parameters & tumbling window triggers",
+                    "Watermark incremental loads, error handling & Mapping Data Flows"
+                ]
+            },
+            {
+                phase: "Phase 03",
+                title: "Azure Databricks & PySpark Medallion ETL",
+                duration: "Weeks 6–7",
+                goal: "Process large-scale semi-structured data into Delta Lakehouse layers.",
+                tools: ["Azure Databricks", "PySpark", "Delta Lake"],
+                handsOn: "Project: ADF + Databricks Automated Medallion Pipeline",
+                topics: [
+                    "Connecting Azure Databricks to ADLS Gen2 & Unity Catalog",
+                    "PySpark transformations, complex JSON flattening & Spark SQL",
+                    "Delta Lake MERGE SCD Type-2 upserts & table optimization",
+                    "Triggering Databricks notebooks directly from ADF pipelines"
+                ]
+            },
+            {
+                phase: "Phase 04",
+                title: "Azure Synapse Analytics & Serving",
+                duration: "Weeks 8–9",
+                goal: "Build enterprise data warehouses and serve Power BI analytical models.",
+                tools: ["Azure Synapse", "Serverless SQL", "Dedicated Pool"],
+                handsOn: "Lab: Synapse Dedicated SQL Pool Partitioned Star Schema",
+                topics: [
+                    "Synapse Workspace architecture, Serverless vs Dedicated SQL Pools",
+                    "Distribution strategies (Hash, Round-Robin, Replicated) & CETAS",
+                    "PolyBase / COPY INTO high-speed loading & Power BI integration"
+                ]
+            },
+            {
+                phase: "Phase 05",
+                title: "Monitoring, CI/CD & DP-203 Interview Prep",
+                duration: "Week 10",
+                goal: "Automate DevOps releases and prepare for Azure DE interviews.",
+                tools: ["Azure DevOps", "Azure Monitor", "Git"],
+                handsOn: "Capstone: End-to-End Enterprise Azure Retail/Healthcare Platform",
+                topics: [
+                    "ADF & Synapse Git integration + ARM template CI/CD pipelines",
+                    "Azure Monitor, Log Analytics & pipeline cost/alert tuning",
+                    "DP-203 architecture scenarios & 1:1 mock technical interviews"
+                ]
+            }
         ]
     },
     {
@@ -431,10 +1171,72 @@ export const courses = [
             "Real-time Kinesis Data Streams & Airflow DAG scheduling"
         ],
         modules: [
-            { title: "AWS Core, IAM & S3 Data Lakes", duration: "Weeks 1–2", topics: ["IAM Roles, KMS Encryption & S3 Lifecycle", "Partitioning Strategies & Parquet/Iceberg Formats", "Python Boto3 & SQL Foundations"] },
-            { title: "AWS Glue, Athena & Serverless ETL", duration: "Weeks 3–5", topics: ["Glue Crawlers, Catalog & PySpark Glue Jobs", "Amazon Athena SQL & Cost Optimization", "AWS Lambda Event-Driven Ingestion"] },
-            { title: "Redshift Data Warehousing & Airflow", duration: "Weeks 6–8", topics: ["Redshift Serverless, Sort/Dist Keys & COPY", "Apache Airflow / MWAA DAG Orchestration", "Step Functions Workflow Automation"] },
-            { title: "Kinesis Streaming & Capstone", duration: "Weeks 9–10", topics: ["Kinesis Data Streams & Firehose Ingestion", "CloudWatch Alerts & Glue Data Quality", "E-Commerce Clickstream Lakehouse Capstone"] }
+            {
+                phase: "Phase 01",
+                title: "AWS Core, Python Boto3 & S3 Data Lakes",
+                duration: "Weeks 1–2",
+                goal: "Set up secure, partitioned S3 data lakes and Python automation.",
+                tools: ["Amazon S3", "AWS IAM", "KMS", "Python Boto3"],
+                handsOn: "Lab: Partitioned S3 Raw-Processed-Curated Lake with Boto3",
+                topics: [
+                    "IAM roles, policies, KMS encryption & S3 bucket security",
+                    "S3 storage classes, lifecycle rules & Parquet/ORC/Iceberg formats",
+                    "Python Boto3 SDK & SQL analytical foundations"
+                ]
+            },
+            {
+                phase: "Phase 02",
+                title: "AWS Glue, Crawlers, PySpark & Athena",
+                duration: "Weeks 3–5",
+                goal: "Run serverless distributed ETL and interactive SQL queries on S3.",
+                tools: ["AWS Glue", "Glue Catalog", "Amazon Athena", "PySpark"],
+                handsOn: "Project: Serverless AWS Glue PySpark ETL + Athena BI Layer",
+                topics: [
+                    "Glue Crawlers, Data Catalog & Lake Formation permissions",
+                    "Glue DynamicFrames vs Spark DataFrames & Job Bookmarks",
+                    "Amazon Athena partitioning, CTAS, Iceberg ACID tables & cost control",
+                    "AWS Lambda event-driven S3 triggers"
+                ]
+            },
+            {
+                phase: "Phase 03",
+                title: "Amazon Redshift Data Warehousing",
+                duration: "Weeks 6–7",
+                goal: "Design petabyte-scale Redshift clusters and Serverless warehouses.",
+                tools: ["Amazon Redshift", "Redshift Spectrum"],
+                handsOn: "Lab: Redshift Star Schema with COPY, Sort/Dist Keys & Tuning",
+                topics: [
+                    "Redshift MPP architecture, node slices & Redshift Serverless",
+                    "Distribution styles (KEY, ALL, EVEN) & Compound/Interleaved Sort Keys",
+                    "High-throughput COPY/UNLOAD, Spectrum & WLM query tuning"
+                ]
+            },
+            {
+                phase: "Phase 04",
+                title: "Orchestration: Airflow (MWAA) & Step Functions",
+                duration: "Week 8",
+                goal: "Schedule resilient, dependency-aware enterprise data DAGs.",
+                tools: ["Apache Airflow", "Step Functions", "EventBridge"],
+                handsOn: "Project: Production Airflow DAG Orchestrating Glue & Redshift",
+                topics: [
+                    "Airflow architecture, Operators, Sensors, XComs & MWAA",
+                    "AWS Step Functions state machines & retry/backoff handling",
+                    "EventBridge schedules & SNS failure alerting"
+                ]
+            },
+            {
+                phase: "Phase 05",
+                title: "Kinesis Streaming & DEA-C01 Capstone",
+                duration: "Weeks 9–10",
+                goal: "Build real-time streaming pipelines and prepare for AWS DE roles.",
+                tools: ["Kinesis Streams", "Firehose", "CloudWatch"],
+                handsOn: "Capstone: Real-Time E-Commerce Clickstream Lakehouse on AWS",
+                topics: [
+                    "Kinesis Data Streams shards, Data Firehose & S3/Redshift delivery",
+                    "AWS Glue Data Quality rules & CloudWatch pipeline observability",
+                    "DEA-C01 exam scenarios & AWS Data Engineer mock interviews"
+                ]
+            }
         ]
     },
     {
@@ -464,10 +1266,72 @@ export const courses = [
             "Event-driven Cloud Pub/Sub ingestion & GCP Professional Data Engineer prep"
         ],
         modules: [
-            { title: "GCP Storage & BigQuery Mastery", duration: "Weeks 1–3", topics: ["GCS Buckets, IAM & Service Accounts", "BigQuery Architecture, Slots, Partitioning & Clustering", "SQL Optimization, Nested Fields & UDFs"] },
-            { title: "Dataflow & Pub/Sub Streaming", duration: "Weeks 4–6", topics: ["Cloud Pub/Sub Topics & Subscriptions", "Apache Beam / Dataflow Transforms & Windows", "Streaming Ingestion into BigQuery"] },
-            { title: "Dataproc Spark & Cloud Composer", duration: "Weeks 7–8", topics: ["Dataproc Clusters & Serverless PySpark", "Cloud Composer (Managed Airflow) DAGs", "Dataform & dbt on BigQuery Concepts"] },
-            { title: "Governance, Security & Capstone", duration: "Weeks 9–10", topics: ["Dataplex Governance & PII Masking", "Cloud Monitoring & Cost Guardrails", "Real-Time FinTech Analytics Capstone"] }
+            {
+                phase: "Phase 01",
+                title: "GCP Storage, IAM & SQL Foundations",
+                duration: "Weeks 1–2",
+                goal: "Configure secure GCS data lakes and service account governance.",
+                tools: ["Cloud Storage (GCS)", "GCP IAM", "Cloud Shell"],
+                handsOn: "Lab: Multi-Zone GCS Data Lake with IAM & Retention Policies",
+                topics: [
+                    "GCP Projects, Service Accounts, IAM roles & Cloud KMS",
+                    "GCS storage classes, lifecycle rules & gsutil/gcloud CLI",
+                    "Python & analytical SQL refresher for GCP workloads"
+                ]
+            },
+            {
+                phase: "Phase 02",
+                title: "BigQuery Enterprise Data Warehousing",
+                duration: "Weeks 3–4",
+                goal: "Design cost-efficient, high-speed analytical schemas in BigQuery.",
+                tools: ["BigQuery", "Dataform", "BQML"],
+                handsOn: "Project: Partitioned & Clustered BigQuery Analytics Warehouse",
+                topics: [
+                    "BigQuery Dremel/Colossus architecture, slots & on-demand vs capacity pricing",
+                    "Time/range partitioning, clustering, nested/repeated fields (STRUCT/ARRAY)",
+                    "Materialized views, BigLake external tables & Dataform SQLX pipelines",
+                    "BigQuery ML (BQML) SQL model training basics"
+                ]
+            },
+            {
+                phase: "Phase 03",
+                title: "Pub/Sub & Apache Beam Dataflow Streaming",
+                duration: "Weeks 5–6",
+                goal: "Ingest and transform continuous event streams in real time.",
+                tools: ["Cloud Pub/Sub", "Dataflow", "Apache Beam"],
+                handsOn: "Project: Real-Time Pub/Sub -> Dataflow -> BigQuery Pipeline",
+                topics: [
+                    "Pub/Sub topics, pull/push subscriptions, dead-letter queues & schemas",
+                    "Apache Beam PCollections, ParDo transforms, Windowing & Watermarks",
+                    "Dataflow serverless autoscaling, templates & streaming error handling"
+                ]
+            },
+            {
+                phase: "Phase 04",
+                title: "Dataproc Spark & Cloud Composer (Airflow)",
+                duration: "Weeks 7–8",
+                goal: "Run Spark workloads and orchestrate enterprise GCP workflows.",
+                tools: ["Dataproc", "Cloud Composer", "PySpark"],
+                handsOn: "Project: Cloud Composer DAG Driving Dataproc & BigQuery",
+                topics: [
+                    "Dataproc ephemeral clusters vs Dataproc Serverless Spark batches",
+                    "Cloud Composer (Managed Airflow) operators, sensors & variables",
+                    "Cross-service DAG orchestration with alerting & SLAs"
+                ]
+            },
+            {
+                phase: "Phase 05",
+                title: "Dataplex Governance & PDE Capstone",
+                duration: "Weeks 9–10",
+                goal: "Apply data governance, masking, and prepare for GCP PDE roles.",
+                tools: ["Dataplex", "Cloud DLP", "Cloud Monitoring"],
+                handsOn: "Capstone: End-to-End FinTech Batch + Streaming GCP Platform",
+                topics: [
+                    "Dataplex data catalog, lineage & Cloud DLP PII masking",
+                    "BigQuery row/column-level security & slot cost guardrails",
+                    "GCP Professional Data Engineer (PDE) scenarios & mock interviews"
+                ]
+            }
         ]
     },
     {
@@ -497,10 +1361,113 @@ export const courses = [
             "Instant Power BI DirectLake semantic models & Git workspace CI/CD"
         ],
         modules: [
-            { title: "Microsoft Fabric & OneLake Architecture", duration: "Weeks 1–2", topics: ["Capacities, Workspaces & Unified OneLake", "Delta-Parquet Storage & ADLS/S3 Shortcuts", "Lakehouse SQL Analytics Endpoint"] },
-            { title: "Ingestion: Data Factory & Dataflows Gen2", duration: "Weeks 3–4", topics: ["Copy Jobs & Parameterized Pipelines", "Dataflows Gen2 M-Transforms into Lakehouse", "Medallion Bronze-Silver-Gold Design"] },
-            { title: "Spark Notebooks & Fabric Warehouse", duration: "Week 5", topics: ["PySpark Notebooks & Delta Optimizations", "Fabric Data Warehouse Cross-DB T-SQL Queries", "KQL Databases & Real-Time Intelligence Intro"] },
-            { title: "DirectLake BI, CI/CD & Capstone", duration: "Week 6", topics: ["Zero-Copy Power BI DirectLake Mode", "Deployment Pipelines & Workspace Git Integration", "End-to-End Enterprise Fabric Capstone"] }
+            {
+                phase: "Phase 01",
+                title: "Microsoft Fabric SaaS & OneLake Foundations",
+                duration: "Week 1",
+                goal: "Navigate Fabric capacities, workspaces, and OneLake zero-copy shortcuts.",
+                tools: ["Microsoft Fabric", "OneLake", "Shortcuts"],
+                handsOn: "Lab: Workspace Setup & ADLS/S3 Cross-Cloud OneLake Shortcuts",
+                topics: [
+                    "Fabric unified SaaS architecture & F-SKU Capacities",
+                    "OneLake single-copy Delta-Parquet storage & OneLake File Explorer",
+                    "Creating internal & external ADLS Gen2 / AWS S3 Shortcuts"
+                ]
+            },
+            {
+                phase: "Phase 02",
+                title: "Ingestion: Data Factory Pipelines & Dataflows Gen2",
+                duration: "Week 2",
+                goal: "Ingest and shape batch data into Lakehouse Bronze & Silver layers.",
+                tools: ["Fabric Data Factory", "Dataflows Gen2"],
+                handsOn: "Mini-Project: Parameterized Ingestion into Fabric Lakehouse",
+                topics: [
+                    "Fabric Copy Jobs, parameterized Pipelines & Foreach orchestration",
+                    "Dataflows Gen2 Power Query transforms writing to Lakehouse/Warehouse",
+                    "Scheduling, failure alerts & Medallion Bronze-Silver-Gold patterns"
+                ]
+            },
+            {
+                phase: "Phase 03",
+                title: "Synapse Data Engineering & Spark Notebooks",
+                duration: "Week 3",
+                goal: "Build high-speed PySpark notebooks and Delta optimizations inside Fabric.",
+                tools: ["Fabric Spark", "PySpark", "Delta Lake"],
+                handsOn: "Project: Medallion PySpark Notebook Pipeline with V-Order",
+                topics: [
+                    "Fabric Spark starter pools, environments & Lakehouse SQL endpoint",
+                    "PySpark Bronze-to-Gold curation, MERGE upserts & V-Order optimization",
+                    "Notebookutils orchestration & Lakehouse table maintenance"
+                ]
+            },
+            {
+                phase: "Phase 04",
+                title: "Fabric Data Warehouse & Real-Time Intelligence",
+                duration: "Weeks 4–5",
+                goal: "Query unified warehouses with T-SQL and stream live events in KQL.",
+                tools: ["Fabric Warehouse", "T-SQL", "Eventstream", "KQL"],
+                handsOn: "Lab: Cross-DB T-SQL Warehouse + Real-Time Eventstream KQL Alert",
+                topics: [
+                    "Fabric Warehouse T-SQL DDL/DML & zero-copy cross-database joins",
+                    "Warehouse time travel, cloning & workload isolation",
+                    "Real-Time Intelligence: Eventstreams, Eventhouse & KQL queries"
+                ]
+            },
+            {
+                phase: "Phase 05",
+                title: "DirectLake Power BI, Git CI/CD & DP-600/700 Prep",
+                duration: "Week 6",
+                goal: "Publish blazing-fast DirectLake models and manage deployment pipelines.",
+                tools: ["Power BI DirectLake", "Deployment Pipelines", "Git"],
+                handsOn: "Capstone: Full End-to-End Fabric Lakehouse -> DirectLake BI Suite",
+                topics: [
+                    "Power BI DirectLake mode vs Import/DirectQuery & framing",
+                    "Workspace Git integration & Dev-Test-Prod Deployment Pipelines",
+                    "DP-600 & DP-700 exam scenarios & Fabric Engineer mock interviews"
+                ]
+            }
+        ]
+    },
+    {
+        id: 16,
+        title: "Razorpay Payment Test Course (₹1)",
+        subtitle: "Live ₹1 Gateway Verification Track for Payment Testing",
+        category: "Dev & Design",
+        tech: ["Razorpay Live", "UPI / Cards", "HMAC Verify"],
+        duration: "Test Access (1 Day)",
+        level: "Testing Only",
+        priceInr: 1,
+        isTest: true,
+        rating: 5.0,
+        reviews: 1,
+        targetRole: "Payment Gateway QA Check",
+        salaryRange: "Test Mode",
+        projectsCount: "1 Live Checkout Test",
+        schedule: "Instant 24x7 Verification",
+        mode: "Razorpay Live Checkout Flow",
+        prerequisites: "Added specifically for testing ₹1 live Razorpay checkout and signature verification.",
+        certification: "Instant Razorpay Test Payment Receipt",
+        image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=1200&auto=format&fit=crop",
+        overview: "Dedicated ₹1 test item so you can verify end-to-end live Razorpay order creation, UPI/Card checkout popup, HMAC-SHA256 verification, and confirmation receipt.",
+        highlights: [
+            "Tests real /api/razorpay/create-order with ₹1 (100 paise)",
+            "Verifies live Razorpay UPI, Card & NetBanking checkout modal",
+            "Tests /api/razorpay/verify cryptographic signature receipt"
+        ],
+        modules: [
+            {
+                phase: "Step 01",
+                title: "Order Creation & Checkout Test",
+                duration: "1 Min",
+                goal: "Confirm live Razorpay order generation and popup rendering for ₹1.",
+                tools: ["Razorpay Orders API", "Checkout.js"],
+                handsOn: "Test: Click Enroll & Pay ₹1 and complete UPI/Card checkout",
+                topics: [
+                    "Server-side amount calculation (100 paise = ₹1)",
+                    "Live Checkout popup & customer prefill",
+                    "HMAC-SHA256 signature verification & instant receipt display"
+                ]
+            }
         ]
     }
 ];
