@@ -492,7 +492,7 @@ const ServiceModalContent = () => {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 onClick={closeServiceModal}
-                className="absolute inset-0 bg-slate-950/65 backdrop-blur-sm"
+                className="absolute inset-0 bg-slate-900/35 backdrop-blur-sm"
             />
 
             <motion.div
@@ -502,19 +502,19 @@ const ServiceModalContent = () => {
                 className={`relative w-full ${isRazorpayCheckout ? 'max-w-xl' : 'max-w-lg'} bg-white rounded-3xl shadow-2xl z-10 border border-slate-200/80 max-h-[92vh] overflow-hidden flex flex-col`}
             >
                 {isRazorpayCheckout ? (
-                    <div className={`${isSpiritualCheckout ? 'bg-[#1F1209]' : 'bg-slate-950'} text-white px-6 py-5 flex items-start justify-between gap-4 flex-shrink-0`}>
+                    <div className={`${isSpiritualCheckout ? 'bg-gradient-to-r from-amber-50/90 via-gold-50/90 to-orange-50/70 border-b border-amber-200/80' : 'bg-gradient-to-r from-slate-50 via-blue-50/80 to-indigo-50/70 border-b border-slate-200'} px-6 py-5 flex items-start justify-between gap-4 flex-shrink-0`}>
                         <div>
-                            <div className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider mb-2 border ${isSpiritualCheckout ? 'bg-amber-500/15 border-amber-400/25 text-amber-300' : 'bg-blue-500/15 border-blue-400/25 text-blue-300'}`}>
+                            <div className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider mb-2 border ${isSpiritualCheckout ? 'bg-amber-100/90 border-amber-200 text-amber-800' : 'bg-blue-100/90 border-blue-200 text-blue-700'}`}>
                                 <Lock size={10} /> {isSpiritualCheckout ? 'Master Avinash • Razorpay Checkout' : 'Sri Kanishka • Razorpay Checkout'}
                             </div>
-                            <h2 className="text-lg sm:text-xl font-bold text-white font-display leading-snug">
+                            <h2 className="text-lg sm:text-xl font-bold text-slate-900 font-display leading-snug">
                                 {status === 'done'
                                     ? 'Payment Confirmed'
                                     : isSpiritualCheckout
                                         ? 'Book Spiritual Consultation'
                                         : 'Complete Course Enrollment'}
                             </h2>
-                            <p className="text-xs text-slate-300/80 mt-0.5">
+                            <p className="text-xs text-slate-600 mt-0.5">
                                 {status === 'done'
                                     ? 'Your payment has been verified securely'
                                     : isSpiritualCheckout
@@ -526,7 +526,7 @@ const ServiceModalContent = () => {
                             type="button"
                             onClick={closeServiceModal}
                             aria-label="Close modal"
-                            className="p-2 bg-white/10 hover:bg-white/20 rounded-full text-slate-300 hover:text-white transition-colors flex-shrink-0 cursor-pointer"
+                            className="p-2 bg-white hover:bg-slate-100 rounded-full text-slate-500 hover:text-slate-900 border border-slate-200 shadow-sm transition-colors flex-shrink-0 cursor-pointer"
                         >
                             <X size={17} />
                         </button>

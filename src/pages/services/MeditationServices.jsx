@@ -485,20 +485,20 @@ const MeditationServices = () => {
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        className="mt-14 rounded-[2.25rem] bg-gradient-to-br from-[#1F1209] via-gray-900 to-[#2b1a0e] text-white p-8 md:p-10 shadow-2xl border border-gold-500/25 relative overflow-hidden"
+                        className="mt-14 rounded-[2.25rem] bg-gradient-to-br from-white via-amber-50/60 to-gold-50/80 text-gray-900 p-8 md:p-10 shadow-xl border border-gold-200 relative overflow-hidden"
                     >
-                        <div className="absolute -top-20 -right-20 w-72 h-72 bg-gold-500/10 rounded-full blur-3xl pointer-events-none" />
+                        <div className="absolute -top-20 -right-20 w-72 h-72 bg-gold-200/30 rounded-full blur-3xl pointer-events-none" />
 
                         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                             <div className="lg:col-span-7 space-y-4">
-                                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-bold uppercase tracking-widest">
+                                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-100/80 border border-amber-200 text-amber-800 text-xs font-bold uppercase tracking-widest">
                                     <Sparkles size={13} /> Live Consultation Booking • Master Avinash
                                 </div>
-                                <h3 className="text-2xl md:text-4xl font-bold font-display text-white leading-snug">
+                                <h3 className="text-2xl md:text-4xl font-bold font-display text-gray-900 leading-snug">
                                     Consultation Charges &amp; Instant Slot Booking
                                 </h3>
-                                <p className="text-gold-100/75 text-sm md:text-base leading-relaxed max-w-2xl">
-                                    Book a dedicated 1:1 session with <strong className="text-white">Master Avinash</strong> for yoga, meditation, spiritual healing, home Vastu correction, switch words, or pooja &amp; havan guidance.
+                                <p className="text-gray-600 text-sm md:text-base leading-relaxed max-w-2xl">
+                                    Book a dedicated 1:1 session with <strong className="text-gray-900">Master Avinash</strong> for yoga, meditation, spiritual healing, home Vastu correction, switch words, or pooja &amp; havan guidance.
                                 </p>
 
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
@@ -508,8 +508,8 @@ const MeditationServices = () => {
                                         'Tailored Vastu, Mantra & Ritual Action Plan',
                                         'Instant Razorpay Receipt & Email Confirmation',
                                     ].map((point) => (
-                                        <div key={point} className="flex items-start gap-2 text-xs text-gold-100/85">
-                                            <CheckCircle size={14} className="text-emerald-400 mt-0.5 flex-shrink-0" />
+                                        <div key={point} className="flex items-start gap-2 text-xs text-gray-700 font-medium">
+                                            <CheckCircle size={14} className="text-emerald-600 mt-0.5 flex-shrink-0" />
                                             <span>{point}</span>
                                         </div>
                                     ))}
@@ -517,19 +517,19 @@ const MeditationServices = () => {
                             </div>
 
                             <div className="lg:col-span-5">
-                                <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-6 text-center space-y-4">
-                                    <div className="text-xs font-bold uppercase tracking-widest text-amber-300">
+                                <div className="bg-white border border-gold-200/90 rounded-3xl p-6 text-center space-y-4 shadow-md">
+                                    <div className="text-xs font-bold uppercase tracking-widest text-amber-700">
                                         1:1 Consultation Fee
                                     </div>
                                     <div className="flex items-baseline justify-center gap-3">
-                                        <span className="text-lg text-gold-100/50 line-through font-semibold">
+                                        <span className="text-lg text-gray-400 line-through font-semibold">
                                             ₹{SPIRITUAL_CONSULTATION.regularFeeInr}
                                         </span>
-                                        <span className="text-4xl md:text-5xl font-black text-white font-display">
+                                        <span className="text-4xl md:text-5xl font-black text-gray-900 font-display">
                                             ₹{SPIRITUAL_CONSULTATION.feeInr}
                                         </span>
                                     </div>
-                                    <p className="text-xs text-gold-100/70">
+                                    <p className="text-xs text-gray-500">
                                         Regular charge ₹{SPIRITUAL_CONSULTATION.regularFeeInr} • Special Consultation Offer ₹{SPIRITUAL_CONSULTATION.feeInr}
                                     </p>
                                     <button
@@ -543,12 +543,12 @@ const MeditationServices = () => {
                                                 amountInr: SPIRITUAL_CONSULTATION.feeInr,
                                             }
                                         )}
-                                        className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-amber-500 to-gold-600 hover:from-amber-400 hover:to-gold-500 text-white font-bold text-sm shadow-lg shadow-amber-950/40 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                                        className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-amber-500 to-gold-600 hover:from-amber-600 hover:to-gold-700 text-white font-bold text-sm shadow-lg shadow-amber-200/60 transition-all flex items-center justify-center gap-2 cursor-pointer"
                                     >
                                         <CreditCard size={16} /> Pay ₹{SPIRITUAL_CONSULTATION.feeInr} &amp; Book Live <ArrowRight size={16} />
                                     </button>
-                                    <div className="flex items-center justify-center gap-1.5 text-[11px] text-gold-100/60">
-                                        <ShieldCheck size={13} className="text-emerald-400" />
+                                    <div className="flex items-center justify-center gap-1.5 text-[11px] text-gray-500">
+                                        <ShieldCheck size={13} className="text-emerald-600" />
                                         <span>Secured by Razorpay (UPI, Cards, NetBanking)</span>
                                     </div>
                                 </div>

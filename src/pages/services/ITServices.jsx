@@ -707,32 +707,32 @@ const ITServices = () => {
                             className="bg-white w-full max-w-4xl rounded-3xl shadow-2xl overflow-hidden border border-slate-200 max-h-[90vh] flex flex-col"
                         >
                             {/* Modal Header Banner */}
-                            <div className="relative bg-slate-950 text-white p-6 sm:p-8 flex-shrink-0">
+                            <div className="relative bg-gradient-to-r from-slate-50 via-blue-50/80 to-indigo-50/70 border-b border-slate-200 text-slate-900 p-6 sm:p-8 flex-shrink-0">
                                 <button
                                     type="button"
                                     onClick={() => setSelectedCourseModal(null)}
                                     aria-label="Close syllabus modal"
-                                    className="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+                                    className="absolute top-5 right-5 w-9 h-9 rounded-full bg-white hover:bg-slate-100 text-slate-500 hover:text-slate-900 border border-slate-200 shadow-sm flex items-center justify-center transition-colors cursor-pointer"
                                 >
                                     <X size={18} />
                                 </button>
 
                                 <div className="flex flex-wrap items-center gap-2 mb-3 pr-10">
-                                    <span className="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold">
+                                    <span className="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800 border border-blue-200 text-xs font-bold">
                                         {selectedCourseModal.category}
                                     </span>
-                                    <span className="px-2.5 py-1 rounded-lg bg-white/10 text-slate-200 text-xs font-semibold">
+                                    <span className="px-2.5 py-1 rounded-lg bg-white text-slate-700 border border-slate-200 text-xs font-semibold">
                                         {selectedCourseModal.duration}
                                     </span>
-                                    <span className="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/25 text-xs font-bold">
+                                    <span className="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">
                                         Launch Fee: ₹{formatInr(selectedCourseModal.priceInr)}
                                     </span>
                                 </div>
 
-                                <h3 className="text-2xl sm:text-3xl font-bold font-display text-white">
+                                <h3 className="text-2xl sm:text-3xl font-bold font-display text-slate-900">
                                     {selectedCourseModal.title}
                                 </h3>
-                                <p className="text-sky-300 text-sm font-medium mt-1">
+                                <p className="text-blue-700 text-sm font-medium mt-1">
                                     {selectedCourseModal.subtitle}
                                 </p>
                             </div>
