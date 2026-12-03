@@ -101,18 +101,18 @@ const ITServices = () => {
 
     return (
         <div className="-mt-24 pt-24 min-h-screen bg-slate-50 text-slate-900">
-            {/* Light Executive Hero Section */}
-            <section className="relative overflow-hidden bg-gradient-to-br from-sky-50/90 via-white to-indigo-50/80 border-b border-slate-200/80 pt-10 pb-14 md:pt-14 md:pb-16">
+            {/* Light Gold Executive Hero Section */}
+            <section className="relative overflow-hidden bg-gradient-to-br from-[#FDF8E7] via-[#FBF1CE] to-[#F3DF9B] border-b border-amber-200/80 pt-10 pb-14 md:pt-14 md:pb-16">
                 <div className="absolute inset-0 pointer-events-none">
                     <div
-                        className="absolute inset-0 opacity-40"
+                        className="absolute inset-0 opacity-35"
                         style={{
-                            backgroundImage: 'linear-gradient(to right, #e2e8f0 1px, transparent 1px), linear-gradient(to bottom, #e2e8f0 1px, transparent 1px)',
+                            backgroundImage: 'linear-gradient(to right, #e5c878 1px, transparent 1px), linear-gradient(to bottom, #e5c878 1px, transparent 1px)',
                             backgroundSize: '42px 42px',
                         }}
                     />
-                    <div className="absolute -top-24 -right-24 w-[460px] h-[460px] rounded-full bg-blue-200/40 blur-3xl" />
-                    <div className="absolute -bottom-24 -left-20 w-[380px] h-[380px] rounded-full bg-sky-200/40 blur-3xl" />
+                    <div className="absolute -top-24 -right-24 w-[460px] h-[460px] rounded-full bg-amber-300/35 blur-3xl" />
+                    <div className="absolute -bottom-24 -left-20 w-[380px] h-[380px] rounded-full bg-yellow-200/45 blur-3xl" />
                 </div>
 
                 <div className="container-custom relative z-10">
@@ -124,7 +124,7 @@ const ITServices = () => {
                             transition={{ duration: 0.45 }}
                             className="lg:col-span-6"
                         >
-                            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-blue-200 text-blue-700 text-xs font-bold uppercase tracking-wider mb-5 shadow-xs">
+                            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 border border-amber-300/90 text-amber-900 text-xs font-bold uppercase tracking-wider mb-5 shadow-xs">
                                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                                 Enterprise IT Academy • Launch Batches Open
                             </div>
@@ -158,7 +158,7 @@ const ITServices = () => {
                                 <button
                                     type="button"
                                     onClick={openEnrollment}
-                                    className="px-5 py-3.5 rounded-xl bg-blue-50/90 hover:bg-blue-100 text-blue-700 border border-blue-200/80 font-semibold text-sm transition-all cursor-pointer"
+                                    className="px-5 py-3.5 rounded-xl bg-white/90 hover:bg-white text-amber-900 border border-amber-300/90 font-semibold text-sm transition-all shadow-xs cursor-pointer"
                                 >
                                     Free Counselling
                                 </button>
@@ -188,7 +188,7 @@ const ITServices = () => {
                             transition={{ duration: 0.5, delay: 0.08 }}
                             className="lg:col-span-6 space-y-3"
                         >
-                            <div className="rounded-3xl bg-white border border-slate-200 p-3.5 shadow-xl shadow-blue-900/5">
+                            <div className="rounded-3xl bg-white border border-amber-200/90 p-3.5 shadow-xl shadow-amber-900/10">
                                 <div className="relative rounded-2xl overflow-hidden aspect-[16/9] bg-slate-100">
                                     <img
                                         src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop"
