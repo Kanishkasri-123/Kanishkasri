@@ -157,22 +157,20 @@ const Footer = () => {
                 >
                     <p>&copy; {new Date().getFullYear()} Kanishka Sri Associates. All rights reserved.</p>
                     <div className="flex space-x-8 mt-6 md:mt-0">
-                        <button
-                            type="button"
-                            onClick={() => showToast('Privacy Policy details are provided upon request via our Contact page.', 'info')}
+                        <Link
+                            to="/privacy-policy"
                             className="hover:text-gold-400 transition-colors relative group"
                         >
                             Privacy Policy
                             <span className="absolute -bottom-1 left-0 w-0 h-px bg-gold-400 group-hover:w-full transition-all duration-300"></span>
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => showToast('Terms of Service details are provided upon request via our Contact page.', 'info')}
+                        </Link>
+                        <Link
+                            to="/terms-and-conditions"
                             className="hover:text-gold-400 transition-colors relative group"
                         >
                             Terms of Service
                             <span className="absolute -bottom-1 left-0 w-0 h-px bg-gold-400 group-hover:w-full transition-all duration-300"></span>
-                        </button>
+                        </Link>
                     </div>
                 </motion.div>
             </div>

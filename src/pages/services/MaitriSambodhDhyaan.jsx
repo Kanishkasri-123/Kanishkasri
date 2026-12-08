@@ -30,21 +30,21 @@ const MaitriSambodhDhyaan = () => {
                         animate={{ opacity: 1, x: 0 }}
                         className="max-w-3xl text-white"
                     >
-                        <h1 className="text-5xl md:text-7xl font-bold font-display mb-6 text-white drop-shadow-lg leading-tight">
-                            21-day Maitri <br />
-                            <span className="text-[#E67E22]">Sambodh Dhyaan</span>
+                        <h1 className="text-4xl md:text-6xl font-bold font-display mb-6 text-white drop-shadow-lg leading-tight">
+                            MBSR, MBIs, MBCT, MMTP <br />
+                            <span className="text-[#E67E22]">&amp; Sambodh Dhyaan</span>
                         </h1>
                         <nav className="flex items-center gap-2 text-gold-300 font-medium tracking-wide mb-8">
                             <Link to="/" className="hover:text-white transition-colors">Home</Link>
                             <span>|</span>
-                            <span>Maitri Sambodh Dhyaan</span>
+                            <span>MBSR, MBIs, MBCT, MMTP, Sambodh Dhyaan</span>
                         </nav>
                         <p className="text-xl text-gray-200 leading-relaxed mb-10 max-w-xl">
-                            A powerful meditation devised for the current time to Bond with your Divine. Cleanses the Body, Mind and Soul.
+                            Joining a mindfulness-based programme gives participants a structured opportunity to learn and practise skills for paying attention to present-moment experience and responding to challenges more deliberately.
                         </p>
                         <div className="flex flex-wrap gap-4">
                             <button
-                                onClick={() => openServiceModal('meditation', 'Participate in 21-day Dhyaan')}
+                                onClick={() => openServiceModal('meditation', 'Participate in MBSR, MBIs, MBCT, MMTP & Sambodh Dhyaan')}
                                 className="px-8 py-4 bg-[#E67E22] text-white font-bold rounded-full hover:bg-[#D35400] transition-all shadow-xl shadow-orange-500/20"
                             >
                                 Participate Now
@@ -57,7 +57,7 @@ const MaitriSambodhDhyaan = () => {
             {/* Core Essence Section */}
             <section className="py-24">
                 <div className="container-custom text-center mb-16">
-                    <span className="text-gray-400 font-bold tracking-[0.3em] uppercase text-xs mb-3 block">Maitribodh Parivaar</span>
+                    <span className="text-gray-400 font-bold tracking-[0.3em] uppercase text-xs mb-3 block">Kanishka Sri</span>
                     <h2 className="text-4xl md:text-5xl font-bold font-display text-gray-900 tracking-tight">The Path to Awakening</h2>
                 </div>
 
@@ -72,7 +72,7 @@ const MaitriSambodhDhyaan = () => {
                             <div className="absolute -inset-4 bg-gold-50 rounded-3xl -z-10 transform -rotate-2 group-hover:rotate-0 transition-transform duration-500"></div>
                             <img
                                 src="/images/meditation/group-class.jpg"
-                                alt="Meditation Practice"
+                                alt="Mindfulness & Sambodh Dhyaan Practice"
                                 className="rounded-2xl shadow-2xl w-full object-cover h-[500px]"
                             />
                         </motion.div>
@@ -83,32 +83,35 @@ const MaitriSambodhDhyaan = () => {
                             viewport={{ once: true }}
                         >
                             <div className="flex items-baseline gap-2 mb-6">
-                                <h3 className="text-3xl font-bold font-display text-[#E67E22]">Cleansing</h3>
-                                <span className="text-3xl font-light text-gray-500 font-display italic">Body & Soul</span>
+                                <h3 className="text-3xl font-bold font-display text-[#E67E22]">Mindfulness</h3>
+                                <span className="text-3xl font-light text-gray-500 font-display italic">Programmes</span>
                             </div>
                             <div className="prose prose-lg text-gray-600 leading-relaxed font-sans font-normal space-y-6">
                                 <p>
-                                    The 21-day Maitri Sambodh Dhyaan is not just a meditation; it's a journey of inner purification. Over the course of three weeks, you are guided through stages that systematically address the layers of the human experience.
+                                    Joining a mindfulness-based programme gives participants a structured opportunity to learn and practise skills for paying attention to present-moment experience and responding to challenges more deliberately. MBSR is suited to people seeking skills for working with stress; MBCT is a more specialized option for people with recurrent depression who want relapse-prevention skills, ideally with appropriate professional guidance. An MMTP serves a different goal: developing the personal practice and teaching skills needed to guide others. These programmes can support learning and well-being, but they do not guarantee results or replace needed healthcare.
                                 </p>
-                                <p>
-                                    By focusing on specific energy centers and using sacred sounds and intentions, the practice helps to release deep-seated emotional blockages, quiet the mental chatter, and awaken the third-eye chakra. This leads to a state of heightened awareness and a profound sense of peace.
-                                </p>
+                                <div className="bg-amber-50/70 border-l-4 border-[#E67E22] p-5 rounded-r-xl">
+                                    <h4 className="text-sm font-bold uppercase tracking-wider text-[#E67E22] mb-2">Info About Programme</h4>
+                                    <p className="text-sm text-gray-700 leading-relaxed">
+                                        This systematic review evaluates the effects of Mindfulness-Based Stress Reduction (MBSR) on the psychological well-being and provide a broader contextual understanding, the review also considers studies on related Mindfulness-Based Therapies (MBTs) that share conceptual and methodological similarities with MBSR. These include Mindfulness-Based Cognitive Therapy (MBCT), Dispositional Mindfulness, Acceptance and Commitment Therapy (ACT), Mindfulness Meditation Training Program (MMTP), Mindfulness-Based Interventions (MBIs), and Mindfulness-Based Student Training (MBST). While the primary focus remains on MBSR, incorporating these related interventions allows for a more comprehensive synthesis of findings regarding mindfulness-based approaches.
+                                    </p>
+                                </div>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-8">
                                     <div className="flex items-start gap-3">
                                         <CheckCircle className="text-gold-500 mt-1 shrink-0" size={20} />
-                                        <p className="text-sm font-medium text-gray-700">Awakens Intuition</p>
+                                        <p className="text-sm font-medium text-gray-700">MBSR (Stress Reduction)</p>
                                     </div>
                                     <div className="flex items-start gap-3">
                                         <CheckCircle className="text-gold-500 mt-1 shrink-0" size={20} />
-                                        <p className="text-sm font-medium text-gray-700">Reduces Stress</p>
+                                        <p className="text-sm font-medium text-gray-700">MBCT &amp; MBIs</p>
                                     </div>
                                     <div className="flex items-start gap-3">
                                         <CheckCircle className="text-gold-500 mt-1 shrink-0" size={20} />
-                                        <p className="text-sm font-medium text-gray-700">Emotional Balance</p>
+                                        <p className="text-sm font-medium text-gray-700">MMTP Teacher Training</p>
                                     </div>
                                     <div className="flex items-start gap-3">
                                         <CheckCircle className="text-gold-500 mt-1 shrink-0" size={20} />
-                                        <p className="text-sm font-medium text-gray-700">Spiritual Growth</p>
+                                        <p className="text-sm font-medium text-gray-700">Sambodh Dhyaan</p>
                                     </div>
                                 </div>
                             </div>
@@ -217,7 +220,7 @@ const MaitriSambodhDhyaan = () => {
                                 Registration for the upcoming batch is now open. Secure your spot in this life-changing process.
                             </p>
                             <button
-                                onClick={() => openServiceModal('meditation', 'Participate in 21-day Dhyaan')}
+                                onClick={() => openServiceModal('meditation', 'Participate in MBSR, MBIs, MBCT, MMTP & Sambodh Dhyaan')}
                                 className="w-full py-4 bg-white text-gray-900 font-bold rounded-full hover:bg-gold-500 hover:text-white transition-all shadow-xl"
                             >
                                 Register Now

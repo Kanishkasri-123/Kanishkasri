@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Send, Loader2, CheckCircle, ShieldCheck, ArrowRight, User, CreditCard, FileText, Lock, Mail, Phone, Clock, BookOpen } from 'lucide-react';
+import { X, Send, Loader2, CheckCircle, ShieldCheck, ArrowRight, User, CreditCard, FileText, Lock, Mail, Phone, Clock, BookOpen, Calendar, Download, Copy } from 'lucide-react';
 import { useUI } from '../context/useUI';
 import api from '../api/client';
 import { courses, ENROLLMENT_FEE_INR, SPIRITUAL_CONSULTATION } from '../data/mockData';
@@ -17,6 +17,7 @@ const getDobBounds = () => {
 };
 
 const { dobMax, dobMin } = getDobBounds();
+const todayIso = new Date().toISOString().split('T')[0];
 
 const parseUserName = (fullName = '') => {
     const parts = fullName.trim().split(/\s+/).filter(Boolean);
@@ -104,6 +105,7 @@ const ServiceModalContent = () => {
         qualification: '',
         experience: isSpiritualCheckout ? 'First-Time Consultation' : 'Student / Fresher',
         batchMode: isSpiritualCheckout ? 'Online (WhatsApp / Zoom / Google Meet)' : 'Weekday Morning (IST)',
+        preferredDate: '',
         notes: '',
         courseId: serviceModal.payload?.courseId ?? courses[0]?.id ?? 1,
         serviceTitle: serviceModal.payload?.serviceTitle || SPIRITUAL_CONSULTATION.services[0],
@@ -305,6 +307,7 @@ const ServiceModalContent = () => {
                         qualification: checkoutForm.qualification.trim(),
                         experience: checkoutForm.experience,
                         batchMode: checkoutForm.batchMode,
+                        preferredDate: checkoutForm.preferredDate,
                     },
                 }),
             });
@@ -372,6 +375,7 @@ const ServiceModalContent = () => {
                                     qualification: checkoutForm.qualification.trim(),
                                     experience: checkoutForm.experience,
                                     batchMode: checkoutForm.batchMode,
+                                    preferredDate: checkoutForm.preferredDate,
                                     notes: checkoutForm.notes.trim(),
                                 },
                             }),
@@ -410,7 +414,9 @@ const ServiceModalContent = () => {
                             courseTitle: verifyData.courseTitle || activeItemTitle,
                             customerName: fullName,
                             batchMode: checkoutForm.batchMode,
+                            preferredDate: checkoutForm.preferredDate,
                             emailSent: Boolean(verifyData.emailSent),
+                            paidAt: new Date().toLocaleString('en-IN'),
                         });
                         showToast(
                             isSpiritualCheckout
@@ -602,14 +608,14 @@ const ServiceModalContent = () => {
                             </div>
                             <h3 className="text-xl font-bold text-gray-900 mb-2 font-display">
                                 {paymentReceipt
-                                    ? 'Enrollment Confirmed!'
+                                    ? (isSpiritualCheckout ? 'Consultation Confirmed!' : 'Enrollment Confirmed!')
                                     : isMatrimony
                                         ? 'Profile Complete!'
                                         : 'Request Received!'}
                             </h3>
                             <p className="text-gray-500 text-sm mb-6">
                                 {paymentReceipt
-                                    ? `Thank you, ${paymentReceipt.customerName}. Your course registration is verified.`
+                                    ? `Thank you, ${paymentReceipt.customerName}. Your ${isSpiritualCheckout ? 'consultation booking' : 'course registration'} is verified.`
                                     : isMatrimony
                                         ? 'Your matrimony profile is now fully active. Start finding your match!'
                                         : 'Our team will get back to you within 24 hours.'}
@@ -618,12 +624,12 @@ const ServiceModalContent = () => {
                             {paymentReceipt && (
                                 <div className="bg-blue-50/70 border border-blue-100 rounded-2xl p-4 mb-6 text-left text-xs space-y-2">
                                     <div className="flex justify-between gap-4">
-                                        <span className="text-gray-500 font-semibold">Course</span>
+                                        <span className="text-gray-500 font-semibold">{isSpiritualCheckout ? 'Service' : 'Course'}</span>
                                         <span className="text-gray-900 font-bold text-right">{paymentReceipt.courseTitle}</span>
                                     </div>
                                     <div className="flex justify-between gap-4">
                                         <span className="text-gray-500 font-semibold">Amount Paid</span>
-                                        <span className="text-emerald-700 font-bold">₹{Number(paymentReceipt.amountInr || 0).toLocaleString('en-IN')}</span>
+                                        <span className="text-emerald-700 font-bold font-sans">&#8377;{Number(paymentReceipt.amountInr || 0).toLocaleString('en-IN')}</span>
                                     </div>
                                     <div className="flex justify-between gap-4">
                                         <span className="text-gray-500 font-semibold">Payment ID</span>
@@ -633,16 +639,65 @@ const ServiceModalContent = () => {
                                         <span className="text-gray-500 font-semibold">Order ID</span>
                                         <span className="text-gray-700 font-mono break-all text-right">{paymentReceipt.orderId}</span>
                                     </div>
+                                    {paymentReceipt.preferredDate && (
+                                        <div className="flex justify-between gap-4">
+                                            <span className="text-gray-500 font-semibold">Preferred Date</span>
+                                            <span className="text-gray-800 font-semibold text-right">{paymentReceipt.preferredDate}</span>
+                                        </div>
+                                    )}
                                     {paymentReceipt.batchMode && (
                                         <div className="flex justify-between gap-4">
-                                            <span className="text-gray-500 font-semibold">Preferred Batch</span>
+                                            <span className="text-gray-500 font-semibold">{isSpiritualCheckout ? 'Session Mode' : 'Preferred Batch'}</span>
                                             <span className="text-gray-800 font-semibold text-right">{paymentReceipt.batchMode}</span>
                                         </div>
                                     )}
-                                    <div className="pt-2 border-t border-blue-100 text-[11px] font-medium text-blue-700">
-                                        {paymentReceipt.emailSent
-                                            ? 'Confirmation email & receipt have been sent via Nodemailer.'
-                                            : 'Payment verified! Save your Payment ID for instant onboarding.'}
+                                    <div className="pt-2 border-t border-blue-100 text-[11px] font-medium text-blue-700 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                        <span>
+                                            {paymentReceipt.emailSent
+                                                ? 'Confirmation email & receipt have been sent via Nodemailer.'
+                                                : 'Payment verified! Save your Payment ID for instant onboarding.'}
+                                        </span>
+                                        <div className="flex items-center gap-2 shrink-0">
+                                            <button
+                                                type="button"
+                                                onClick={() => {
+                                                    navigator.clipboard?.writeText(paymentReceipt.paymentId || '');
+                                                    showToast('Payment ID copied!', 'success');
+                                                }}
+                                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-blue-200 text-blue-700 font-bold hover:bg-blue-100 transition-colors cursor-pointer"
+                                            >
+                                                <Copy size={12} /> Copy ID
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={() => {
+                                                    const lines = [
+                                                        'SRI KANISHKA ASSOCIATES — PAYMENT RECEIPT',
+                                                        '========================================',
+                                                        `Customer Name : ${paymentReceipt.customerName}`,
+                                                        `Service/Course: ${paymentReceipt.courseTitle}`,
+                                                        `Amount Paid   : INR ${Number(paymentReceipt.amountInr || 0).toLocaleString('en-IN')}`,
+                                                        `Payment ID    : ${paymentReceipt.paymentId}`,
+                                                        `Order ID      : ${paymentReceipt.orderId}`,
+                                                        paymentReceipt.preferredDate ? `Preferred Date: ${paymentReceipt.preferredDate}` : null,
+                                                        paymentReceipt.batchMode ? `Session/Batch : ${paymentReceipt.batchMode}` : null,
+                                                        `Verified At   : ${paymentReceipt.paidAt || new Date().toLocaleString('en-IN')}`,
+                                                        '========================================',
+                                                    ].filter(Boolean).join('\n');
+                                                    const blob = new Blob([lines], { type: 'text/plain;charset=utf-8' });
+                                                    const url = URL.createObjectURL(blob);
+                                                    const a = document.createElement('a');
+                                                    a.href = url;
+                                                    a.download = `Receipt_${paymentReceipt.paymentId || 'payment'}.txt`;
+                                                    a.click();
+                                                    URL.revokeObjectURL(url);
+                                                    showToast('Receipt saved to your device!', 'success');
+                                                }}
+                                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors cursor-pointer"
+                                            >
+                                                <Download size={12} /> Save Receipt
+                                            </button>
+                                        </div>
                                     </div>
                                 </div>
                             )}
@@ -719,14 +774,14 @@ const ServiceModalContent = () => {
                                         <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
                                             {isSpiritualCheckout ? 'Consultation Fee' : 'Total Payable'}
                                         </span>
-                                        <div className="flex items-baseline justify-end gap-2">
+                                        <div className="flex items-baseline justify-end gap-2.5">
                                             {isSpiritualCheckout && (
-                                                <span className="text-sm text-slate-400 line-through font-semibold">
-                                                    ₹{SPIRITUAL_CONSULTATION.regularFeeInr}
+                                                <span className="text-sm text-slate-400 line-through font-semibold font-sans">
+                                                    &#8377;{SPIRITUAL_CONSULTATION.regularFeeInr}
                                                 </span>
                                             )}
-                                            <span className="text-2xl font-extrabold text-slate-900 font-display">
-                                                ₹{Number(amountInr).toLocaleString('en-IN')}
+                                            <span className="text-2xl font-extrabold text-slate-900 font-sans tracking-tight">
+                                                &#8377;{Number(amountInr).toLocaleString('en-IN')}
                                             </span>
                                         </div>
                                     </div>
@@ -897,7 +952,25 @@ const ServiceModalContent = () => {
 
                                 <div>
                                     <label className={labelCls}>
-                                        {isSpiritualCheckout ? 'Preferred Date / Notes' : 'Learning Goals / Notes'}{' '}
+                                        Preferred Consultation Date *
+                                    </label>
+                                    <div className="relative">
+                                        <Calendar size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                                        <input
+                                            required
+                                            type="date"
+                                            min={todayIso}
+                                            name="preferredDate"
+                                            value={checkoutForm.preferredDate}
+                                            onChange={handleCheckoutChange}
+                                            className={`${inputCls} pl-9`}
+                                        />
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label className={labelCls}>
+                                        {isSpiritualCheckout ? 'Notes / Questions' : 'Learning Goals / Notes'}{' '}
                                         <span className="font-normal text-slate-400">(Optional)</span>
                                     </label>
                                     <textarea
@@ -907,7 +980,7 @@ const ServiceModalContent = () => {
                                         onChange={handleCheckoutChange}
                                         className={`${inputCls} resize-none`}
                                         placeholder={isSpiritualCheckout
-                                            ? 'Preferred date/time slot or any specific spiritual/Vastu questions...'
+                                            ? 'Preferred time slot or any specific spiritual/Vastu questions...'
                                             : 'Share your preferred start date, career goals, or questions...'}
                                     />
                                 </div>
@@ -1021,6 +1094,31 @@ const ServiceModalContent = () => {
                                         <textarea name="message" value={otherForm.message} onChange={handleOtherChange} rows="2" className={`${inputCls} resize-none`} placeholder="Specific requirements or questions..." />
                                     </div>
                                 </>
+                            )}
+                            {serviceModal.type !== 'abroad' && (
+                                <div className="grid grid-cols-2 gap-3">
+                                    <div className="space-y-1">
+                                        <label className={labelCls}>Preferred Date *</label>
+                                        <input
+                                            required
+                                            type="date"
+                                            min={todayIso}
+                                            name="preferredDate"
+                                            value={otherForm.preferredDate}
+                                            onChange={handleOtherChange}
+                                            className={inputCls}
+                                        />
+                                    </div>
+                                    <div className="space-y-1">
+                                        <label className={labelCls}>Preferred Time</label>
+                                        <select name="preferredTime" value={otherForm.preferredTime} onChange={handleOtherChange} className={inputCls}>
+                                            <option value="">Select time slot</option>
+                                            <option value="Morning">Morning (9 AM - 12 PM)</option>
+                                            <option value="Afternoon">Afternoon (12 PM - 4 PM)</option>
+                                            <option value="Evening">Evening (4 PM - 7 PM)</option>
+                                        </select>
+                                    </div>
+                                </div>
                             )}
                             <button type="submit" disabled={status === 'loading'} className="w-full py-3 bg-gray-900 text-white font-bold rounded-xl flex items-center justify-center gap-2 text-sm hover:bg-rose-600 transition-colors mt-2">
                                 {status === 'loading' ? <Loader2 className="animate-spin" size={18} /> : <><Send size={16} /> Submit Application</>}

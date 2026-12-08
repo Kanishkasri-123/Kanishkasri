@@ -19,6 +19,8 @@ import AbroadConsultancy from './pages/services/AbroadConsultancy';
 import Exams from './pages/services/Exams';
 import Groceries from './pages/services/Groceries';
 import MatchDiscovery from './pages/services/MatchDiscovery';
+import PrivacyPolicy from './pages/PrivacyPolicy';
+import TermsAndConditions from './pages/TermsAndConditions';
 import NotFound from './pages/NotFound';
 
 // Scroll to top on route change
@@ -60,6 +62,8 @@ const AnimatedRoutes = () => {
         <Route path="/services/marriage/matches" element={<PageTransition><MatchDiscovery /></PageTransition>} />
         <Route path="/about" element={<PageTransition><About /></PageTransition>} />
         <Route path="/contact" element={<PageTransition><Contact /></PageTransition>} />
+        <Route path="/privacy-policy" element={<PageTransition><PrivacyPolicy /></PageTransition>} />
+        <Route path="/terms-and-conditions" element={<PageTransition><TermsAndConditions /></PageTransition>} />
         <Route path="*" element={<PageTransition><NotFound /></PageTransition>} />
       </Routes>
     </AnimatePresence>

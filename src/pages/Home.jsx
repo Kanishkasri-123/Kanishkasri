@@ -312,56 +312,6 @@ const Home = () => {
                 </div>
             </section>
 
-            {/* Impact Section - Combined with How It Works visually */}
-            <section className="py-24 relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-gold-50/50 rounded-full blur-3xl -mr-40 -mt-40 pointer-events-none"></div>
-
-                <div className="container-custom relative z-10">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-                        <div>
-                            <span className="text-gold-600 font-bold uppercase tracking-widest text-xs mb-2 block">Our Approach</span>
-                            <h2 className="text-3xl md:text-5xl font-bold mb-6 font-display text-gray-900">Simple Steps To <br />Start Your Journey</h2>
-                            <p className="text-gray-600 text-lg mb-10">Whether you are looking to upskill, find a partner, or seek peace, our onboarding is seamless and supportive.</p>
-
-                            <div className="space-y-8">
-                                {[
-                                    { title: "Discover", desc: "Browse our diverse range of services to find what matches your current life goals.", icon: Sparkles, iconClass: "bg-gold-50 text-gold-600" },
-                                    { title: "Connect", desc: "Reach out to our experts for a personalized consultation and guidance.", icon: Users, iconClass: "bg-blue-50 text-blue-600" },
-                                    { title: "Transform", desc: "Begin your program and experience the positive change in your life.", icon: Star, iconClass: "bg-purple-50 text-purple-600" }
-                                ].map((step, idx) => (
-                                    <div key={idx} className="flex gap-6 group">
-                                        <div className={`w-16 h-16 rounded-2xl ${step.iconClass} flex items-center justify-center shrink-0 shadow-sm group-hover:scale-110 transition-transform duration-300`}>
-                                            <step.icon size={28} />
-                                        </div>
-                                        <div>
-                                            <h4 className="font-bold text-xl text-gray-900 mb-2">{step.title}</h4>
-                                            <p className="text-gray-600 leading-relaxed">{step.desc}</p>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-
-                        <div className="relative">
-                            <div className="absolute inset-0 bg-gradient-to-tr from-gold-100 to-blue-50 rounded-[3rem] transform rotate-3 scale-105 opacity-50"></div>
-                            <div className="bg-gray-900 rounded-[3rem] shadow-2xl overflow-hidden relative border border-gray-100 h-[600px] group">
-                                <img
-                                    src="/images/hero-home.png"
-                                    onError={(e) => { e.currentTarget.src = 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=800'; }}
-                                    alt="Collaboration"
-                                    className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
-                                />
-                                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-10">
-                                    <Quote className="text-gold-400 mb-4" size={40} />
-                                    <p className="text-white font-medium text-2xl font-display leading-snug">"The first step towards change is awareness. The second step is acceptance."</p>
-                                    <p className="text-gold-400 mt-4 font-bold uppercase tracking-widest text-xs">- Nathaniel Branden</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
             {/* Testimonials */}
             <section className="py-24 relative overflow-hidden">
                 <div className="container-custom relative">
@@ -496,11 +446,9 @@ const Home = () => {
                             viewport={{ once: true }}
                             className="space-y-6"
                         >
-                            <h3 className="text-2xl md:text-3xl font-bold text-gray-900 font-display">21-day Maitri Sambodh Dhyaan</h3>
+                            <h3 className="text-2xl md:text-3xl font-bold text-gray-900 font-display">MBSR, MBIs, MBCT, MMTP, Sambodh Dhyaan</h3>
                             <p className="text-gray-600 text-lg leading-relaxed max-w-3xl mx-auto">
-                                A powerful meditation devised for the current time to Bond with your Divine. Cleanses the Body, Mind and Soul and awakens the third-eye chakra.
-                                <br />
-                                <span className="text-gray-500 text-base font-medium">(Online, no charges applicable)</span>
+                                Joining a mindfulness-based programme gives participants a structured opportunity to learn and practise skills for paying attention to present-moment experience and responding to challenges more deliberately.
                             </p>
                             <Link
                                 to="/services/maitri-sambodh-dhyaan"
@@ -530,11 +478,108 @@ const Home = () => {
                             </p>
                             <Link
                                 to="/services/maitri-havan"
-                                className="text-gold-600 font-bold hover:text-gold-700 transition-colors uppercase tracking-[0.2em] text-sm"
+                                className="inline-block text-gold-600 font-bold hover:text-gold-700 transition-colors uppercase tracking-[0.2em] text-sm"
                             >
                                 Book A Havan
                             </Link>
+
+                            {/* Sacred Havan & Kalasham Showcase */}
+                            <div className="pt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
+                                {[
+                                    {
+                                        src: '/Yoga/havan.webp',
+                                        title: 'Sacred Agni Kund',
+                                        desc: 'Purifies your surroundings through consecrated Vedic fire and sacred herbs. Invites positivity, clarity, and divine protection into your home.',
+                                    },
+                                    {
+                                        src: '/Yoga/kalasham.jfif.jpeg',
+                                        title: 'Purna Kalasham',
+                                        desc: 'Symbolizes abundance, peace, and cosmic harmony with coconut and mango leaves. Anchors auspicious energy before every pooja and havan.',
+                                    },
+                                    {
+                                        src: '/Yoga/havan1.jfif.jpeg',
+                                        title: 'Vedic Ahuti Offerings',
+                                        desc: 'Traditional ghee and herbal oblations offered with authentic Vedic mantras. Supports health, prosperity, and emotional well-being.',
+                                    },
+                                    {
+                                        src: '/Yoga/havan5.jfif.jpeg',
+                                        title: 'Collective Sankalp Havan',
+                                        desc: 'Group fire rituals performed on auspicious Ekadashi and Navratri days. Participate from anywhere to receive collective spiritual blessings.',
+                                    },
+                                ].map((item) => (
+                                    <Link
+                                        key={item.src}
+                                        to="/services/maitri-havan"
+                                        className="group bg-white/95 rounded-2xl overflow-hidden shadow-md hover:shadow-xl border border-gold-100 transition-all duration-300 flex flex-col"
+                                    >
+                                        <div className="aspect-[4/3] overflow-hidden">
+                                            <img
+                                                src={item.src}
+                                                alt={item.title}
+                                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                            />
+                                        </div>
+                                        <div className="p-4 flex-1 flex flex-col">
+                                            <h4 className="font-bold text-gray-900 font-display text-base mb-1.5 group-hover:text-gold-700 transition-colors">
+                                                {item.title}
+                                            </h4>
+                                            <p className="text-xs text-gray-600 leading-relaxed line-clamp-2">
+                                                {item.desc}
+                                            </p>
+                                        </div>
+                                    </Link>
+                                ))}
+                            </div>
                         </motion.div>
+                    </div>
+                </div>
+            </section>
+
+            {/* Impact Section - Combined with How It Works visually (Bottom Section with Master Avinash) */}
+            <section className="py-24 relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-gold-50/50 rounded-full blur-3xl -mr-40 -mt-40 pointer-events-none"></div>
+
+                <div className="container-custom relative z-10">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                        <div>
+                            <span className="text-gold-600 font-bold uppercase tracking-widest text-xs mb-2 block">Our Approach</span>
+                            <h2 className="text-3xl md:text-5xl font-bold mb-6 font-display text-gray-900">Simple Steps To <br />Start Your Journey</h2>
+                            <p className="text-gray-600 text-lg mb-10">Whether you are looking to upskill, find a partner, or seek peace, our onboarding is seamless and supportive.</p>
+
+                            <div className="space-y-8">
+                                {[
+                                    { title: "Discover", desc: "Browse our diverse range of services to find what matches your current life goals.", icon: Sparkles, iconClass: "bg-gold-50 text-gold-600" },
+                                    { title: "Connect", desc: "Reach out to our experts for a personalized consultation and guidance.", icon: Users, iconClass: "bg-blue-50 text-blue-600" },
+                                    { title: "Transform", desc: "Begin your program and experience the positive change in your life.", icon: Star, iconClass: "bg-purple-50 text-purple-600" }
+                                ].map((step, idx) => (
+                                    <div key={idx} className="flex gap-6 group">
+                                        <div className={`w-16 h-16 rounded-2xl ${step.iconClass} flex items-center justify-center shrink-0 shadow-sm group-hover:scale-110 transition-transform duration-300`}>
+                                            <step.icon size={28} />
+                                        </div>
+                                        <div>
+                                            <h4 className="font-bold text-xl text-gray-900 mb-2">{step.title}</h4>
+                                            <p className="text-gray-600 leading-relaxed">{step.desc}</p>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+
+                        <div className="relative">
+                            <div className="absolute inset-0 bg-gradient-to-tr from-gold-100 to-blue-50 rounded-[3rem] transform rotate-3 scale-105 opacity-50"></div>
+                            <div className="bg-gray-900 rounded-[3rem] shadow-2xl overflow-hidden relative border border-gray-100 h-[600px] group">
+                                <img
+                                    src="/Yoga/master_Avinash.jpeg"
+                                    alt="Master Avinash"
+                                    className="w-full h-full object-cover object-top opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
+                                />
+                                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-10">
+                                    <Quote className="text-gold-400 mb-4" size={40} />
+                                    <p className="text-white font-medium text-2xl font-display leading-snug">"The first step towards change is awareness. The second step is acceptance."</p>
+                                    <p className="text-gold-400 mt-4 font-bold uppercase tracking-widest text-xs">- Master Avinash</p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
