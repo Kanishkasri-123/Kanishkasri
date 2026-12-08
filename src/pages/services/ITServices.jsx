@@ -667,6 +667,55 @@ const ITServices = () => {
                 </AnimatePresence>
             </div>
 
+            {/* Our IT Students Showcase */}
+            <section className="py-20 bg-white border-t border-slate-200">
+                <div className="container-custom">
+                    <div className="text-center max-w-2xl mx-auto mb-12">
+                        <span className="text-xs font-bold uppercase tracking-widest text-blue-600 mb-2 block">
+                            Our Students
+                        </span>
+                        <h2 className="text-3xl md:text-5xl font-bold font-display text-slate-900 mb-3">
+                            Meet Our IT Learners
+                        </h2>
+                        <p className="text-slate-600 text-base">
+                            Aspiring engineers and professionals training across Full Stack, Cloud, Data Science, and AI cohorts.
+                        </p>
+                    </div>
+
+                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
+                        {[
+                            '/IT/WhatsApp Image 2026-12-03 at 11.00.40 PM.jpeg',
+                            '/IT/WhatsApp Image 2026-12-03 at 11.00.40 PM (1).jpeg',
+                            '/IT/WhatsApp Image 2026-12-03 at 11.00.40 PM (2).jpeg',
+                            '/IT/WhatsApp Image 2026-12-03 at 11.00.40 PM (3).jpeg',
+                            '/IT/WhatsApp Image 2026-12-03 at 11.00.41 PM.jpeg',
+                            '/IT/WhatsApp Image 2026-12-03 at 11.00.41 PM (1).jpeg',
+                            '/IT/WhatsApp Image 2026-12-03 at 11.00.41 PM (2).jpeg',
+                            '/IT/WhatsApp Image 2026-12-03 at 11.00.41 PM (3).jpeg',
+                            '/IT/WhatsApp Image 2026-12-03 at 11.00.41 PM (4).jpeg',
+                            '/IT/WhatsApp Image 2026-12-03 at 11.00.41 PM (5).jpeg',
+                        ].map((src, idx) => (
+                            <motion.div
+                                key={src}
+                                initial={{ opacity: 0, y: 16 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ delay: idx * 0.04 }}
+                                className="group rounded-2xl overflow-hidden bg-slate-50 border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300"
+                            >
+                                <div className="aspect-[3/4] overflow-hidden">
+                                    <img
+                                        src={src}
+                                        alt={`IT Course Student ${idx + 1}`}
+                                        className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                                    />
+                                </div>
+                            </motion.div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
             {/* Testimonials */}
             <section className="py-20 bg-slate-950 text-white overflow-hidden relative">
                 <div className="absolute -top-24 -right-24 w-96 h-96 bg-blue-600/15 rounded-full blur-3xl pointer-events-none" />
