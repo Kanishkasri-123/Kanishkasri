@@ -20,16 +20,29 @@ const Contact = () => {
         setFormData((p) => ({ ...p, [name]: value }));
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
         setLoading(true);
-        setTimeout(() => {
+        try {
+            await fetch('/api/send-enquiry', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    formType: 'Contact Page',
+                    subject: formData.subject ? `Contact: ${formData.subject}` : 'New Contact Form Message',
+                    replyTo: formData.email,
+                    fields: formData,
+                }),
+            });
+        } catch {
+            // Non-blocking fallback
+        } finally {
             setLoading(false);
             setSubmitted(true);
             setFormData(EMPTY_FORM);
             setFocused({});
             showToast('Message received! We will get back to you within 24 hours.', 'success');
-        }, 800);
+        }
     };
 
     return (
@@ -83,7 +96,7 @@ const Contact = () => {
                             {[
                                 { icon: MapPin, title: "Our Office", text: "Kanishka Sri Associates, #123, Tech Park", sub: "Bangalore, Karnataka 560001", iconBoxClass: "bg-blue-50 text-blue-600 group-hover:bg-blue-100" },
                                 { icon: Phone, title: "Phone Support", text: "+91 9441809692", sub: "Name: Chanakya", iconBoxClass: "bg-gold-50 text-gold-600 group-hover:bg-gold-100" },
-                                { icon: Mail, title: "Email Us", text: "hello@kanishkasri.com", sub: "We reply within 24 hours", iconBoxClass: "bg-purple-50 text-purple-600 group-hover:bg-purple-100" }
+                                { icon: Mail, title: "Email Us", text: "kanishkasri1111@gmail.com", sub: "We reply within 24 hours", iconBoxClass: "bg-purple-50 text-purple-600 group-hover:bg-purple-100" }
                             ].map((item, idx) => (
                                 <motion.div
                                     key={idx}

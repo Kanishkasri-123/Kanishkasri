@@ -1076,6 +1076,17 @@ const EnrollmentForm = ({ onClose }) => {
         const whatsappUrl = `https://api.whatsapp.com/send?phone=919441809692&text=${encodeURIComponent(whatsappMessage)}`;
 
         try {
+            fetch('/api/send-enquiry', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    formType: 'IT Career Counselling',
+                    subject: `IT Career Counselling — ${form.course || 'General'} (${form.name})`,
+                    replyTo: form.email,
+                    fields: form,
+                }),
+            }).catch(() => {});
+
             const res = await api.post('/it-training/enquiry', form, { timeout: 6000 });
             if (res.data?.success) {
                 setSuccess('Success! Our counselor will call you within 24 hours.');

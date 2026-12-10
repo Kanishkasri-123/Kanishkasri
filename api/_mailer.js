@@ -50,7 +50,7 @@ export async function sendEnrollmentEmails({
     }
 
     const senderEmail = process.env.MAIL_USER || process.env.SMTP_USER;
-    const adminRecipient = process.env.NOTIFY_EMAIL || 'srikanishka111@gmail.com';
+    const adminRecipient = process.env.NOTIFY_EMAIL || 'kanishkasri1111@gmail.com';
 
     const fullName =
         String(customer.name || `${customer.firstName || ''} ${customer.lastName || ''}`).trim() ||
@@ -151,5 +151,58 @@ export async function sendEnrollmentEmails({
     }
 
     await Promise.all(jobs);
+    return { sent: true, reason: null };
+}
+
+/**
+ * Sends any website form submission (Contact, Vedic Havan, Counselling, Service Enquiry)
+ * to the admin inbox (kanishkasri1111@gmail.com).
+ */
+export async function sendEnquiryEmail({ formType = 'Website Enquiry', subject, fields = {}, replyTo = '' }) {
+    const transporter = createTransporter();
+    if (!transporter) {
+        return { sent: false, reason: 'MAIL_USER / MAIL_PASS not configured' };
+    }
+
+    const senderEmail = process.env.MAIL_USER || process.env.SMTP_USER;
+    const adminRecipient = process.env.NOTIFY_EMAIL || 'kanishkasri1111@gmail.com';
+    const submittedAt = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+
+    const rowsHtml = Object.entries(fields)
+        .filter(([, val]) => val !== undefined && val !== null && String(val).trim() !== '')
+        .map(([key, val]) => `
+            <tr>
+                <td style="padding: 10px 14px; color: #64748b; font-size: 13px; width: 170px; border-bottom: 1px solid #f1f5f9; text-transform: capitalize;">${escapeHtml(key.replace(/([A-Z])/g, ' $1'))}</td>
+                <td style="padding: 10px 14px; color: #0f172a; font-size: 13px; font-weight: 500; border-bottom: 1px solid #f1f5f9;">${escapeHtml(String(val))}</td>
+            </tr>
+        `)
+        .join('');
+
+    const html = `
+    <div style="font-family: Arial, sans-serif; max-width: 640px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; background: #ffffff;">
+      <div style="background: #0f172a; padding: 22px 28px; color: #ffffff;">
+        <p style="margin: 0 0 6px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #fbbf24; font-weight: 700;">Sri Kanishka Associates</p>
+        <h1 style="margin: 0; font-size: 20px;">${escapeHtml(formType)}</h1>
+        <p style="margin: 6px 0 0; font-size: 12px; color: #cbd5e1;">Submitted at ${escapeHtml(submittedAt)} IST</p>
+      </div>
+      <div style="padding: 24px 28px; background: #f8fafc;">
+        <table style="width: 100%; border-collapse: collapse; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px;">
+          ${rowsHtml}
+        </table>
+      </div>
+      <div style="padding: 14px 28px; background: #ffffff; border-top: 1px solid #e2e8f0; text-align: center; font-size: 12px; color: #94a3b8;">
+        Automated Form Notification • Sri Kanishka Associates
+      </div>
+    </div>
+    `;
+
+    await transporter.sendMail({
+        from: `"Sri Kanishka Website" <${senderEmail}>`,
+        to: adminRecipient,
+        ...(replyTo && String(replyTo).includes('@') ? { replyTo: String(replyTo).trim() } : {}),
+        subject: subject || `[${formType}] New Submission — Sri Kanishka Associates`,
+        html,
+    });
+
     return { sent: true, reason: null };
 }

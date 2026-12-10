@@ -39,7 +39,7 @@ async function sendITEnquiryNotification(enquiry) {
 
   await transporter.sendMail({
     from: `"Sri Kanishka Admin" <${process.env.MAIL_USER}>`,
-    to: 'srikanishka111@gmail.com',
+    to: process.env.NOTIFY_EMAIL || 'kanishkasri1111@gmail.com',
     subject: `📚 New IT Training Enquiry — ${enquiry.course}`,
     html,
   });

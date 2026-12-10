@@ -461,12 +461,30 @@ const ServiceModalContent = () => {
                 name: `${otherForm.firstName || ''} ${otherForm.lastName || ''}`.trim(),
             };
 
-            const res = await api.post(endpoint, payload);
-            const data = res.data;
-            if (data.success) {
+            const emailReq = fetch('/api/send-enquiry', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    formType: serviceModal.title || `Service Enquiry (${serviceModal.type})`,
+                    subject: `New Enquiry: ${serviceModal.title || serviceModal.type} — ${payload.name}`,
+                    replyTo: otherForm.email,
+                    fields: payload,
+                }),
+            }).then((r) => r.ok).catch(() => false);
+
+            let backendOk = false;
+            try {
+                const res = await api.post(endpoint, payload, { timeout: 6000 });
+                backendOk = Boolean(res.data?.success);
+            } catch {
+                backendOk = false;
+            }
+
+            const emailOk = await emailReq;
+            if (backendOk || emailOk) {
                 setStatus('done');
             } else {
-                setError(data.message || 'Submission failed.');
+                setError('Could not connect to server.');
                 setStatus('idle');
             }
         } catch {

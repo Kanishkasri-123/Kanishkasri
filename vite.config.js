@@ -2,6 +2,7 @@ import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import createOrderHandler from './api/razorpay/create-order.js';
 import verifyPaymentHandler from './api/razorpay/verify.js';
+import sendEnquiryHandler from './api/send-enquiry.js';
 
 function localRazorpayApiPlugin(env) {
     return {
@@ -23,6 +24,10 @@ function localRazorpayApiPlugin(env) {
 
             server.middlewares.use('/api/razorpay/verify', (req, res, next) => {
                 verifyPaymentHandler(req, res).catch(next);
+            });
+
+            server.middlewares.use('/api/send-enquiry', (req, res, next) => {
+                sendEnquiryHandler(req, res).catch(next);
             });
         },
     };

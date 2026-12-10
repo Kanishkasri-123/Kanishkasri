@@ -393,51 +393,71 @@ const MaitriHavan = () => {
 
                         <form
                             className="grid grid-cols-1 md:grid-cols-2 gap-8 bg-white/90 backdrop-blur-sm p-10 rounded-[2.5rem] border border-gray-100 shadow-xl"
-                            onSubmit={(e) => {
+                            onSubmit={async (e) => {
                                 e.preventDefault();
+                                const formEl = e.currentTarget;
+                                const formValues = Object.fromEntries(new FormData(formEl).entries());
+                                try {
+                                    await fetch('/api/send-enquiry', {
+                                        method: 'POST',
+                                        headers: { 'Content-Type': 'application/json' },
+                                        body: JSON.stringify({
+                                            formType: 'Vedic Havan Booking',
+                                            subject: `Vedic Havan Request: ${selectedHavanType || 'General'} — ${formValues.fullName || 'Devotee'}`,
+                                            replyTo: formValues.email || '',
+                                            fields: {
+                                                havanType: selectedHavanType || 'Not selected',
+                                                ...formValues,
+                                            },
+                                        }),
+                                    });
+                                } catch {
+                                    // Non-blocking
+                                }
                                 showToast('Your Vedic Havan request has been received! Our team will contact you shortly.', 'success');
+                                formEl.reset();
                             }}
                         >
                             {/* Row 1 */}
                             <div className="space-y-1.5">
                                 <label className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Full Name *</label>
-                                <input required type="text" placeholder="Enter your full name" className="w-full bg-gray-50/50 border border-gray-100 rounded-lg px-4 py-3 text-sm focus:bg-white focus:ring-2 focus:ring-[#E67E22]/20 transition-all outline-none" />
+                                <input required name="fullName" type="text" placeholder="Enter your full name" className="w-full bg-gray-50/50 border border-gray-100 rounded-lg px-4 py-3 text-sm focus:bg-white focus:ring-2 focus:ring-[#E67E22]/20 transition-all outline-none" />
                             </div>
                             <div className="space-y-1.5">
                                 <label className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Email ID *</label>
-                                <input required type="email" placeholder="eMail ID" className="w-full bg-gray-50/50 border border-gray-100 rounded-lg px-4 py-3 text-sm focus:bg-white focus:ring-2 focus:ring-[#E67E22]/20 transition-all outline-none" />
+                                <input required name="email" type="email" placeholder="eMail ID" className="w-full bg-gray-50/50 border border-gray-100 rounded-lg px-4 py-3 text-sm focus:bg-white focus:ring-2 focus:ring-[#E67E22]/20 transition-all outline-none" />
                             </div>
 
                             {/* Row 2 */}
                             <div className="space-y-1.5">
                                 <label className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Address *</label>
-                                <input required type="text" placeholder="address" className="w-full bg-gray-50/50 border border-gray-100 rounded-lg px-4 py-3 text-sm focus:bg-white focus:ring-2 focus:ring-[#E67E22]/20 transition-all outline-none" />
+                                <input required name="address" type="text" placeholder="address" className="w-full bg-gray-50/50 border border-gray-100 rounded-lg px-4 py-3 text-sm focus:bg-white focus:ring-2 focus:ring-[#E67E22]/20 transition-all outline-none" />
                             </div>
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="space-y-1.5">
                                     <label className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">City *</label>
-                                    <input required type="text" placeholder="city name" className="w-full bg-gray-50/50 border border-gray-100 rounded-lg px-4 py-3 text-sm focus:bg-white focus:ring-2 focus:ring-[#E67E22]/20 transition-all outline-none" />
+                                    <input required name="city" type="text" placeholder="city name" className="w-full bg-gray-50/50 border border-gray-100 rounded-lg px-4 py-3 text-sm focus:bg-white focus:ring-2 focus:ring-[#E67E22]/20 transition-all outline-none" />
                                 </div>
                                 <div className="space-y-1.5">
                                     <label className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">State *</label>
-                                    <input required type="text" placeholder="state name" className="w-full bg-gray-50/50 border border-gray-100 rounded-lg px-4 py-3 text-sm focus:bg-white focus:ring-2 focus:ring-[#E67E22]/20 transition-all outline-none" />
+                                    <input required name="state" type="text" placeholder="state name" className="w-full bg-gray-50/50 border border-gray-100 rounded-lg px-4 py-3 text-sm focus:bg-white focus:ring-2 focus:ring-[#E67E22]/20 transition-all outline-none" />
                                 </div>
                             </div>
 
                             {/* Row 3 */}
                             <div className="space-y-1.5">
                                 <label className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Mobile number *</label>
-                                <input required type="tel" placeholder="mobile number" className="w-full bg-gray-50/50 border border-gray-100 rounded-lg px-4 py-3 text-sm focus:bg-white focus:ring-2 focus:ring-[#E67E22]/20 transition-all outline-none" />
+                                <input required name="mobile" type="tel" placeholder="mobile number" className="w-full bg-gray-50/50 border border-gray-100 rounded-lg px-4 py-3 text-sm focus:bg-white focus:ring-2 focus:ring-[#E67E22]/20 transition-all outline-none" />
                             </div>
                             <div className="space-y-1.5">
                                 <label className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Preferred Date *</label>
-                                <input required type="date" min={new Date().toISOString().split('T')[0]} className="w-full bg-gray-50/50 border border-gray-100 rounded-lg px-4 py-3 text-sm focus:bg-white focus:ring-2 focus:ring-[#E67E22]/20 transition-all outline-none" />
+                                <input required name="preferredDate" type="date" min={new Date().toISOString().split('T')[0]} className="w-full bg-gray-50/50 border border-gray-100 rounded-lg px-4 py-3 text-sm focus:bg-white focus:ring-2 focus:ring-[#E67E22]/20 transition-all outline-none" />
                             </div>
 
                             {/* Row 4 */}
                             <div className="space-y-1.5">
                                 <label className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">How did you get to know about the havan? *</label>
-                                <select className="w-full bg-gray-50/50 border border-gray-100 rounded-lg px-4 py-3 text-sm focus:bg-white focus:ring-2 focus:ring-[#E67E22]/20 transition-all outline-none text-gray-500">
+                                <select name="referralSource" className="w-full bg-gray-50/50 border border-gray-100 rounded-lg px-4 py-3 text-sm focus:bg-white focus:ring-2 focus:ring-[#E67E22]/20 transition-all outline-none text-gray-500">
                                     <option>Other</option>
                                     <option>Friend/Family</option>
                                     <option>Social Media</option>
@@ -446,7 +466,7 @@ const MaitriHavan = () => {
                             </div>
                             <div className="space-y-1.5">
                                 <label className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Havan category *</label>
-                                <select className="w-full bg-gray-50/50 border border-gray-100 rounded-lg px-4 py-3 text-sm focus:bg-white focus:ring-2 focus:ring-[#E67E22]/20 transition-all outline-none text-gray-500">
+                                <select name="havanCategory" className="w-full bg-gray-50/50 border border-gray-100 rounded-lg px-4 py-3 text-sm focus:bg-white focus:ring-2 focus:ring-[#E67E22]/20 transition-all outline-none text-gray-500">
                                     <option>Nothing selected</option>
                                     <option>Health</option>
                                     <option>Wealth</option>
@@ -459,7 +479,7 @@ const MaitriHavan = () => {
                             {/* Row 5 */}
                             <div className="col-span-1 md:col-span-2 space-y-1.5">
                                 <label className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Havan to be performed for *</label>
-                                <input required type="text" placeholder="Full name(s), separated by comma" className="w-full bg-gray-50/50 border border-gray-100 rounded-lg px-4 py-3 text-sm focus:bg-white focus:ring-2 focus:ring-[#E67E22]/20 transition-all outline-none" />
+                                <input required name="performedFor" type="text" placeholder="Full name(s), separated by comma" className="w-full bg-gray-50/50 border border-gray-100 rounded-lg px-4 py-3 text-sm focus:bg-white focus:ring-2 focus:ring-[#E67E22]/20 transition-all outline-none" />
                             </div>
 
                             {/* Consent & Links */}
