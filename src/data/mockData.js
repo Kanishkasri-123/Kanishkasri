@@ -20,13 +20,14 @@ export const SPIRITUAL_CONSULTATION = {
 
 export const COURSE_CATEGORIES = [
     'All',
+    'Foundations & Healthcare',
     'Data Engineering',
     'BI & AI',
     'Cloud & Security',
     'Dev & Design',
 ];
 
-export const courses = [
+const rawCourseList = [
     {
         id: 1,
         title: "Full Stack Development",
@@ -231,24 +232,24 @@ export const courses = [
     },
     {
         id: 3,
-        title: "Data Science & AI",
-        subtitle: "Applied Machine Learning, Deep Learning & Generative AI",
+        title: "GenAI & Agentic AI (Data Science & AI)",
+        subtitle: "Generative AI, Agentic Workflows, Applied ML & Deep Learning",
         category: "BI & AI",
-        tech: ["Python", "Pandas", "Scikit-learn", "TensorFlow", "SQL", "GenAI / LLMs"],
+        tech: ["Python", "LLMs", "Agentic AI", "RAG", "Scikit-learn", "TensorFlow"],
         duration: "3.5 Months",
         level: "Beginner to Advanced",
         priceInr: 24999,
-        rating: 4.8,
+        rating: 4.9,
         reviews: 214,
-        targetRole: "Data Scientist / ML Engineer",
-        salaryRange: "12 - 26 LPA",
-        projectsCount: "6+ ML & AI Capstones",
-        schedule: "Weekday & Weekend Batches • 2 Hrs/Day",
+        targetRole: "GenAI & Agentic AI Engineer",
+        salaryRange: "12 - 28 LPA",
+        projectsCount: "6+ GenAI & ML Capstones",
+        schedule: "Weekday & Weekend Batches • Separate Non-IT Batch",
         mode: "Live Interactive Coding Labs",
         prerequisites: "Analytical mindset; Python & statistics foundations taught from scratch.",
-        certification: "Kanishka Sri Applied Data Science & AI Credential",
+        certification: "Kanishka Sri Certified GenAI & Agentic AI Specialist",
         image: "/images/it/ai-data.png",
-        overview: "Transition from Python analytics and statistics into supervised/unsupervised ML, neural networks, NLP, and LLM-powered workflows built on real industry datasets.",
+        overview: "Master Python analytics, supervised/unsupervised ML, neural networks, Generative AI, RAG pipelines, and autonomous Agentic AI systems built on real industry datasets.",
         highlights: [
             "Hands-on Python, NumPy, Pandas, SQL & exploratory analytics",
             "End-to-end regression, classification, forecasting & clustering models",
@@ -797,7 +798,7 @@ export const courses = [
     },
     {
         id: 9,
-        title: "Azure, AWS & GCP Cloud",
+        title: "Multi Cloud (Azure, GCP & AWS)",
         subtitle: "Multi-Cloud Solutions Architecture across All 3 Hyperscalers",
         category: "Cloud & Security",
         tech: ["Microsoft Azure", "AWS", "Google Cloud (GCP)", "IAM & VPC", "Serverless", "Terraform"],
@@ -907,7 +908,7 @@ export const courses = [
         mode: "Live Databricks Workspace Labs",
         prerequisites: "SQL familiarity and basic Python programming helpful.",
         certification: "Kanishka Sri Databricks Lakehouse Credential (DE Associate Aligned)",
-        image: "https://images.unsplash.com/photo-1518186285589-2f7649de83e0?q=80&w=2074&auto=format&fit=crop",
+        image: "/images/it/databricks.png",
         overview: "Architect high-throughput Medallion (Bronze/Silver/Gold) Lakehouse pipelines with Apache Spark, Delta Lake ACID transactions, Structured Streaming, and Unity Catalog governance.",
         highlights: [
             "Distributed PySpark & Spark SQL transformations at petabyte scale",
@@ -1354,7 +1355,7 @@ export const courses = [
     },
     {
         id: 15,
-        title: "Fabrics (Microsoft Fabric)",
+        title: "Microsoft Fabric",
         subtitle: "Unified OneLake, Lakehouse, Data Factory, Warehouse & DirectLake BI",
         category: "Data Engineering",
         tech: ["Microsoft Fabric", "OneLake", "Fabric Lakehouse", "Data Factory", "Synapse Warehouse", "Power BI DirectLake"],
@@ -1487,8 +1488,353 @@ export const courses = [
                 ]
             }
         ]
+    },
+    {
+        id: 17,
+        title: "IT Launchpad : Non-Tech to IT Beginner",
+        subtitle: "Complete Workplace Readiness & Career Transition Program",
+        category: "Foundations & Healthcare",
+        tech: ["Workplace Communication", "SDLC", "Git & Repos", "Resume & Portfolio", "Jira / Work Mgmt", "Interview Prep"],
+        duration: "2 Weeks / 27 Hrs",
+        level: "Non-IT to IT Beginner",
+        priceInr: 2999,
+        rating: 4.9,
+        reviews: 312,
+        targetRole: "IT Career Entrant (Any Role)",
+        salaryRange: "4 - 9 LPA",
+        projectsCount: "Portfolio + GitHub + Resume Kit",
+        schedule: "2 Weeks • 27 Hrs Live + Separate Non-IT Batch",
+        mode: "Live Interactive Career Bootcamp",
+        prerequisites: "Designed specifically for Non-IT graduates, career restarters & freshers.",
+        certification: "Kanishka Sri IT Launchpad Readiness Certificate",
+        image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop",
+        overview: "Bridge the gap from a non-technical background into modern IT teams. Master workplace email & chat terminology, identify toxic work environments, understand the software lifecycle, build a standout resume & portfolio, and master work & repository management.",
+        highlights: [
+            "Workspace communication: professional terminology in emails & Slack/Teams chat",
+            "How to identify & navigate toxic work environments and corporate culture",
+            "Software Development Lifecycle (SDLC), Agile ceremonies & Jira work management",
+            "Resume preparation, AI interview guidance tools, portfolio & Git repository management"
+        ],
+        modules: [
+            {
+                phase: "Phase 01",
+                title: "Workspace Communication & Culture",
+                duration: "4 Hrs",
+                goal: "Communicate confidently in corporate emails, standups, and team chats.",
+                tools: ["Email Etiquette", "Slack / Teams", "Corporate Terminology"],
+                handsOn: "Lab: Real-World Status Updates, Escalation Emails & Standup Scripts",
+                topics: [
+                    "Workspace communication: terminology used in professional emails & chat",
+                    "Communicating with managers, QA, product & client stakeholders",
+                    "Identifying toxic work environments, red flags & healthy boundaries"
+                ]
+            },
+            {
+                phase: "Phase 02",
+                title: "Software Lifecycle, Work & Repository Management",
+                duration: "11 Hrs",
+                goal: "Understand how modern engineering teams plan, build, and ship software.",
+                tools: ["SDLC", "Agile / Jira", "Git", "GitHub"],
+                handsOn: "Project: Agile Sprint Board + Git Branching & Pull Request Workflow",
+                topics: [
+                    "Software Development Lifecycle (SDLC): requirements, dev, QA, staging & prod",
+                    "Work management with Jira/Trello: tickets, sprints, story points & bug triage",
+                    "Repository management: Git init, commits, branches, merges & GitHub workflows"
+                ]
+            },
+            {
+                phase: "Phase 03",
+                title: "Resume, Portfolio Building & Interview Guidance",
+                duration: "12 Hrs",
+                goal: "Launch your job search with an ATS-ready resume, live portfolio & interview mastery.",
+                tools: ["ATS Resume", "GitHub Portfolio", "LinkedIn", "Interview Tools"],
+                handsOn: "Capstone: ATS-Optimized Resume + Live Portfolio + 1:1 Mock Interview",
+                topics: [
+                    "Resume preparation tailored for Non-IT to IT career transitions",
+                    "Portfolio building & showcasing beginner projects professionally",
+                    "Interview guidance, AI prep tools, HR & behavioural question frameworks"
+                ]
+            }
+        ]
+    },
+    {
+        id: 18,
+        title: "FDE (Full Stack AI Engineering)",
+        subtitle: "AI Forward Deployed Engineer (AI FDE) • 20 Yrs Experienced Mentor",
+        category: "BI & AI",
+        tech: ["Python & Linux", "Full Stack", "Cloud & K8s", "LLM & RAG", "Agentic AI & MCP", "Enterprise Security"],
+        duration: "4 Months (6 Days/Week)",
+        level: "Beginner to Enterprise Architect",
+        priceInr: 29999,
+        rating: 5.0,
+        reviews: 94,
+        targetRole: "AI Forward Deployed Engineer (FDE)",
+        salaryRange: "16 - 35 LPA",
+        projectsCount: "Enterprise AI Capstone",
+        schedule: "4 Months • 6 Days/Week • 20 Yrs Real-Time Experience Mentor",
+        mode: "Intensive Live Engineering + Incident Labs",
+        prerequisites: "Open to motivated learners; separate batch available for Non-IT to IT.",
+        certification: "Kanishka Sri Certified AI Forward Deployed Engineer (AI FDE)",
+        image: "/images/it/ai-fde.jpeg",
+        overview: "Learn • Build • Deploy • Deliver Real-World Impact. Taught by a 20-year real-time industry professional over 4 intensive months (6 days a week), this flagship program takes you from Python & Full Stack Cloud through LLM, RAG, Agentic AI & MCP to Enterprise Delivery.",
+        highlights: [
+            "Taught by a 20-year real-time experience industry professional (6 days/week)",
+            "Full Stack + Cloud + Containers, Kubernetes, CI/CD & System Design",
+            "LLM, RAG, Agentic AI, Orchestration, MCP & Multimodal AI Applications",
+            "Enterprise integration, IAM security, customer delivery & production incident labs"
+        ],
+        modules: [
+            {
+                phase: "Phase I",
+                title: "Foundations: Python, Software Engineering & Data",
+                duration: "Month 1",
+                goal: "Build rock-solid engineering, Linux, Git, and database foundations.",
+                tools: ["Python", "Linux", "Git", "SQL & Databases"],
+                handsOn: "Lab: Production Python CLI + Relational & Analytical Data Pipeline",
+                topics: [
+                    "1. Python & Linux administration and scripting",
+                    "2. Software Engineering principles & Git workflows",
+                    "3. Databases & Data Engineering fundamentals"
+                ]
+            },
+            {
+                phase: "Phase II",
+                title: "Full Stack, Cloud & Solution Architecture",
+                duration: "Month 2",
+                goal: "Engineer scalable backends, modern frontends, and containerized cloud systems.",
+                tools: ["APIs", "React / UI/UX", "Cloud", "Docker & Kubernetes", "CI/CD"],
+                handsOn: "Project: Containerized Full-Stack Cloud Application with CI/CD",
+                topics: [
+                    "4. Backend & API Engineering",
+                    "5. Frontend Engineering & UI/UX",
+                    "6. Cloud, Networking & Infrastructure",
+                    "7. Containers, Kubernetes, CI/CD & Deployment",
+                    "8. System Design & Solution Architecture"
+                ]
+            },
+            {
+                phase: "Phase III",
+                title: "AI Engineering: LLMs, RAG & Agentic Systems",
+                duration: "Month 3",
+                goal: "Design and evaluate production Generative AI, RAG, and MCP agentic workflows.",
+                tools: ["LLMs", "RAG", "Agentic AI", "MCP", "AI Security"],
+                handsOn: "Project: Multi-Agent MCP & RAG Enterprise Assistant",
+                topics: [
+                    "9. LLM & Generative AI",
+                    "10. RAG, Search & Knowledge Engineering",
+                    "11. Agentic AI, Orchestration & MCP",
+                    "12. Multimodal & Advanced AI Applications",
+                    "13. AI Security, Evaluation & Production"
+                ]
+            },
+            {
+                phase: "Phase IV",
+                title: "Enterprise & Delivery + Capstone",
+                duration: "Month 4",
+                goal: "Ship and operate real-world Enterprise AI solutions end-to-end.",
+                tools: ["Enterprise Integration", "IAM", "Incident Labs"],
+                handsOn: "Capstone: Enterprise AI Solution (Discover → Design → Build → Secure → Deploy → Operate)",
+                topics: [
+                    "14. Enterprise Integration & Legacy Systems",
+                    "15. Identity, Access Management & Enterprise Security",
+                    "16. Customer Engineering & Delivery",
+                    "17. Production Engineering & Incident Labs"
+                ]
+            }
+        ]
+    },
+    {
+        id: 19,
+        title: "SQL",
+        subtitle: "Relational Databases, Query Optimization & Analytical SQL",
+        category: "Foundations & Healthcare",
+        tech: ["SQL", "PostgreSQL / MySQL", "Joins & CTEs", "Window Functions", "Indexing", "Stored Procedures"],
+        duration: "4 Weeks",
+        level: "Beginner to Intermediate",
+        priceInr: 5999,
+        rating: 4.9,
+        reviews: 245,
+        targetRole: "SQL Developer / Data Analyst",
+        salaryRange: "5 - 12 LPA",
+        projectsCount: "3 Real-World Database Projects",
+        schedule: "4 Weeks • Live Labs + Separate Non-IT Batch",
+        mode: "Live Interactive SQL Lab",
+        prerequisites: "Zero prior coding needed; ideal for beginners & non-IT learners.",
+        certification: "Kanishka Sri Certified SQL Specialist",
+        image: "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?q=80&w=1200&auto=format&fit=crop",
+        overview: "Master SQL from scratch in 4 weeks—covering database design, complex joins, subqueries, CTEs, window functions, stored procedures, and query performance tuning for analyst and engineering interviews.",
+        highlights: [
+            "Complete SQL foundations from SELECT/WHERE to multi-table JOINs",
+            "Analytical SQL: CTEs, Window Functions (RANK, LAG, LEAD) & aggregations",
+            "Database normalization, constraints, views & stored procedures",
+            "50+ real MNC SQL interview coding challenges"
+        ],
+        modules: [
+            {
+                phase: "Phase 01",
+                title: "SQL Foundations & Filtering",
+                duration: "Week 1",
+                goal: "Query and aggregate single-table datasets confidently.",
+                tools: ["SQL", "PostgreSQL / MySQL"],
+                handsOn: "Lab: E-Commerce Sales Query Suite",
+                topics: [
+                    "DDL & DML commands, data types & constraints",
+                    "SELECT, WHERE, ORDER BY, GROUP BY, HAVING & aggregates"
+                ]
+            },
+            {
+                phase: "Phase 02",
+                title: "Joins, Subqueries & CTEs",
+                duration: "Week 2",
+                goal: "Combine normalized tables and write readable modular queries.",
+                tools: ["INNER/LEFT JOIN", "CTEs", "Subqueries"],
+                handsOn: "Lab: Multi-Table HR & Finance Reporting Queries",
+                topics: [
+                    "INNER, LEFT, RIGHT, FULL & SELF JOINs",
+                    "Nested subqueries & Common Table Expressions (CTEs)"
+                ]
+            },
+            {
+                phase: "Phase 03",
+                title: "Window Functions & Optimization",
+                duration: "Weeks 3–4",
+                goal: "Solve advanced analytical problems and optimize slow queries.",
+                tools: ["Window Functions", "Indexes", "Stored Procedures"],
+                handsOn: "Capstone: Cohort Retention & Revenue Ranking SQL Project",
+                topics: [
+                    "ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD & running totals",
+                    "Indexing basics, execution plans, views & interview drills"
+                ]
+            }
+        ]
+    },
+    {
+        id: 20,
+        title: "Python",
+        subtitle: "Core Python Programming, Automation, OOP & Data Foundations",
+        category: "Foundations & Healthcare",
+        tech: ["Python 3", "OOP", "File & API Handling", "Pandas Basics", "Automation", "Problem Solving"],
+        duration: "4 Weeks",
+        level: "Beginner to Intermediate",
+        priceInr: 5999,
+        rating: 4.9,
+        reviews: 268,
+        targetRole: "Python Developer / Automation Engineer",
+        salaryRange: "5 - 12 LPA",
+        projectsCount: "4 Python Automation & API Projects",
+        schedule: "4 Weeks • Live Coding + Separate Non-IT Batch",
+        mode: "Live Interactive Coding Bootcamp",
+        prerequisites: "No prior programming required; designed for beginners & non-IT switchers.",
+        certification: "Kanishka Sri Certified Python Programmer",
+        image: "https://images.unsplash.com/photo-1526379095098-d400fd0bf935?q=80&w=1200&auto=format&fit=crop",
+        overview: "Build a strong programming foundation in 4 weeks with Python—covering data structures, functions, OOP, file automation, REST API consumption, and introductory data processing with Pandas.",
+        highlights: [
+            "Step-by-step Python syntax, loops, lists, dicts, sets & comprehensions",
+            "Functions, modules, error handling & Object-Oriented Programming (OOP)",
+            "Automating CSV/Excel files, JSON APIs & web data extraction",
+            "Coding interview practice & transition path into Data, Cloud, or AI"
+        ],
+        modules: [
+            {
+                phase: "Phase 01",
+                title: "Python Basics & Data Structures",
+                duration: "Weeks 1–2",
+                goal: "Write clean, bug-free Python scripts using core data structures.",
+                tools: ["Python 3", "VS Code"],
+                handsOn: "Lab: CLI Expense & Task Manager",
+                topics: [
+                    "Variables, control flow, loops & functions",
+                    "Lists, tuples, dictionaries, sets & comprehensions"
+                ]
+            },
+            {
+                phase: "Phase 02",
+                title: "OOP, Files, APIs & Automation",
+                duration: "Weeks 3–4",
+                goal: "Build modular Python applications and automate real-world workflows.",
+                tools: ["OOP", "Requests", "Pandas", "JSON/CSV"],
+                handsOn: "Capstone: Automated API Data Fetcher & Excel Report Generator",
+                topics: [
+                    "Classes, inheritance, exception handling & virtual environments",
+                    "File I/O, REST APIs with requests, Pandas basics & interview prep"
+                ]
+            }
+        ]
+    },
+    {
+        id: 21,
+        title: "Medical Coding",
+        subtitle: "ICD-10-CM, CPT, HCPCS & Healthcare Revenue Cycle Training",
+        category: "Foundations & Healthcare",
+        tech: ["ICD-10-CM", "CPT Coding", "HCPCS Level II", "Medical Terminology", "Anatomy", "CPC Prep"],
+        duration: "2 Months",
+        level: "Beginner to Job-Ready",
+        priceInr: 14999,
+        rating: 4.9,
+        reviews: 140,
+        targetRole: "Certified Medical Coder",
+        salaryRange: "4 - 10 LPA",
+        projectsCount: "100+ Real Clinical Case Charts",
+        schedule: "Weekday & Weekend Batches • Life Sciences & Non-IT Friendly",
+        mode: "Live Case-Study & Chart Auditing Labs",
+        prerequisites: "Open to Life Sciences, B.Pharm, Nursing, B.Sc & Non-IT graduates.",
+        certification: "Kanishka Sri Medical Coding & CPC Exam Prep Credential",
+        image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=1200&auto=format&fit=crop",
+        overview: "Launch a high-demand healthcare IT career in Medical Coding. Master human anatomy, medical terminology, ICD-10-CM diagnosis coding, CPT procedural coding, HCPCS Level II, and payer compliance with CPC exam preparation.",
+        highlights: [
+            "Complete Anatomy, Physiology & Medical Terminology foundations",
+            "ICD-10-CM, CPT-4 & HCPCS Level II coding guidelines and modifiers",
+            "Hands-on practice with 100+ real outpatient & inpatient medical charts",
+            "AAPC CPC certification mock tests & healthcare RCM placement prep"
+        ],
+        modules: [
+            {
+                phase: "Phase 01",
+                title: "Anatomy, Physiology & Medical Terminology",
+                duration: "Weeks 1–2",
+                goal: "Read and interpret clinical documentation accurately.",
+                tools: ["Medical Terminology", "Anatomy Charts"],
+                handsOn: "Lab: Clinical Operative Note Breakdown",
+                topics: [
+                    "Prefixes, suffixes, root words & body systems",
+                    "Pathology, pharmacology & clinical documentation review"
+                ]
+            },
+            {
+                phase: "Phase 02",
+                title: "ICD-10-CM, CPT & HCPCS Coding",
+                duration: "Weeks 3–6",
+                goal: "Assign accurate diagnostic and procedural codes per official guidelines.",
+                tools: ["ICD-10-CM", "CPT", "HCPCS"],
+                handsOn: "Project: Multi-Specialty Outpatient & Inpatient Chart Coding",
+                topics: [
+                    "ICD-10-CM conventions, chapter-specific guidelines & sequencing",
+                    "CPT E/M, surgery, radiology, pathology & HCPCS Level II modifiers"
+                ]
+            },
+            {
+                phase: "Phase 03",
+                title: "Compliance, CPC Mock Exams & Placement",
+                duration: "Weeks 7–8",
+                goal: "Clear CPC certification mocks and healthcare RCM interviews.",
+                tools: ["HIPAA", "CPC Mock Exams", "RCM"],
+                handsOn: "Capstone: Timed 100-Question CPC Simulation & Interview Prep",
+                topics: [
+                    "HIPAA compliance, claim denial prevention & payer rules",
+                    "Timed CPC exam strategies & healthcare BPO/RCM mock interviews"
+                ]
+            }
+        ]
     }
 ];
+
+const COURSE_ORDER = [17, 18, 3, 10, 9, 15, 12, 14, 13, 19, 20, 4, 1, 6, 5, 7, 8, 11, 21, 16];
+
+export const courses = [...rawCourseList].sort((a, b) => {
+    const idxA = COURSE_ORDER.indexOf(a.id);
+    const idxB = COURSE_ORDER.indexOf(b.id);
+    return (idxA === -1 ? 999 : idxA) - (idxB === -1 ? 999 : idxB);
+});
 
 export const jobOffers = [
     {
@@ -1546,8 +1892,8 @@ export const testimonials = [
 ];
 
 export const stats = [
-    { label: "Students Trained", value: "5000+" },
-    { label: "Job Offers", value: "3500+" },
+    { label: "Students Trained", value: "3600+" },
+    { label: "Job Offers", value: "300+" },
     { label: "Happy Couples", value: "1200+" },
     { label: "Retreats Held", value: "500+" }
 ];

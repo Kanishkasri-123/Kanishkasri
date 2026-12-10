@@ -136,9 +136,14 @@ const ITServices = () => {
                                 </span>
                             </h1>
 
-                            <p className="text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed mb-7">
+                            <p className="text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed mb-4">
                                 Job-ready programs across Data Engineering, Multi-Cloud, AI, BI Analytics, Full Stack, and Cybersecurity — taught live by practicing MNC architects.
                             </p>
+
+                            <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-50 border border-blue-200 text-blue-800 text-xs sm:text-sm font-bold mb-6">
+                                <Users size={15} className="text-blue-600 shrink-0" />
+                                <span>Separate batch for Non-IT to IT people.</span>
+                            </div>
 
                             <div className="flex flex-wrap items-center gap-3">
                                 <button
@@ -175,7 +180,7 @@ const ITServices = () => {
                                     <div className="text-xs text-slate-500 font-medium mt-0.5">Special Launch Fees</div>
                                 </div>
                                 <div className="bg-white/95 backdrop-blur-sm border border-slate-200 rounded-2xl p-3.5 shadow-sm">
-                                    <div className="text-base sm:text-lg font-extrabold text-blue-700 font-sans whitespace-nowrap">3.5 Wks – 3.5 Mos</div>
+                                    <div className="text-base sm:text-lg font-extrabold text-blue-700 font-sans whitespace-nowrap">2 Wks – 4 Mos</div>
                                     <div className="text-xs text-slate-500 font-medium mt-0.5">Structured Cohorts</div>
                                 </div>
                             </div>
@@ -216,7 +221,7 @@ const ITServices = () => {
                                 {/* Quick-Jump Popular Tracks */}
                                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-3">
                                     {rawCourses
-                                        .filter((c) => [1, 12, 15].includes(c.id))
+                                        .filter((c) => [17, 18, 3].includes(c.id))
                                         .map((track) => (
                                             <button
                                                 key={track.id}
@@ -276,7 +281,7 @@ const ITServices = () => {
                             Specialized Tracks
                         </h2>
                         <p className="text-slate-600 mt-2 text-base max-w-2xl">
-                            Compare durations, full module curricula, and launch fees across all {rawCourses.length} tracks — inspect full syllabus or enroll directly via Razorpay.
+                            Compare durations, full module curricula, and launch fees across all {rawCourses.length} tracks — with a <strong className="text-slate-900">separate batch for Non-IT to IT people</strong>.
                         </p>
                     </div>
 
@@ -430,7 +435,7 @@ const ITServices = () => {
                                                             <div className="text-xs text-slate-500 mt-0.5">{course.level} • {course.salaryRange}</div>
                                                         </td>
                                                         <td className="py-4 px-5 whitespace-nowrap">
-                                                            <div className={`text-lg font-extrabold font-display ${course.isTest ? 'text-amber-600' : 'text-emerald-700'}`}>
+                                                            <div className={`text-lg font-extrabold font-sans ${course.isTest ? 'text-amber-600' : 'text-emerald-700'}`}>
                                                                 ₹{formatInr(course.priceInr)}
                                                             </div>
                                                             <div className="text-[10px] uppercase tracking-wider text-slate-400 font-bold">
@@ -593,7 +598,7 @@ const ITServices = () => {
                                                             {course.isTest ? 'Payment Test Mode' : 'Launch Offer Fee'}
                                                         </span>
                                                         <div className="flex items-baseline gap-2 mt-1">
-                                                            <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display">
+                                                            <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-sans">
                                                                 ₹{formatInr(course.priceInr)}
                                                             </span>
                                                             <span className="text-xs text-slate-500 font-medium">
@@ -759,10 +764,10 @@ const ITServices = () => {
                     </span>
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 mt-4">
                         <a
-                            href="tel:9441809692"
-                            className="inline-flex items-center gap-3 text-3xl md:text-5xl font-bold text-slate-900 hover:text-blue-600 transition-colors font-display"
+                            href="tel:+919441809692"
+                            className="inline-flex items-center gap-3 text-3xl md:text-5xl font-bold text-slate-900 hover:text-blue-600 transition-colors font-sans tracking-tight"
                         >
-                            <Phone size={28} className="text-blue-600" /> 9441809692
+                            <Phone size={28} className="text-blue-600" /> +91 94418 09692
                         </a>
                         <button
                             type="button"
@@ -971,7 +976,7 @@ const ITServices = () => {
                             <div className="p-5 sm:px-8 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-4 flex-shrink-0">
                                 <div>
                                     <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Launch Fee</div>
-                                    <div className="text-2xl font-extrabold text-slate-900 font-display">
+                                    <div className="text-2xl font-extrabold text-slate-900 font-sans">
                                         ₹{formatInr(selectedCourseModal.priceInr)}
                                         <span className="text-xs font-medium text-slate-500 ml-2">({selectedCourseModal.duration})</span>
                                     </div>
@@ -1052,6 +1057,7 @@ const EnrollmentForm = ({ onClose }) => {
         phone: user?.phone || '',
         course: '',
         experience: '',
+        preferredDate: '',
         message: ''
     });
     const [loading, setLoading] = useState(false);
@@ -1065,34 +1071,35 @@ const EnrollmentForm = ({ onClose }) => {
         setLoading(true);
         setError('');
         setSuccess('');
+
+        const whatsappMessage = `🎓 *NEW IT TRAINING APPLICATION*\n━━━━━━━━━━━━━━━━━━━━━━\n👤 *Name:* ${form.name}\n📧 *Email:* ${form.email}\n📞 *Phone:* ${form.phone}\n📚 *Course:* ${form.course}\n🎓 *Experience:* ${form.experience || 'Not Specified'}\n📅 *Preferred Date:* ${form.preferredDate || 'Flexible'}\n🎯 *Goals:* ${form.message || 'Not Specified'}\n━━━━━━━━━━━━━━━━━━━━━━\n_Sent securely from Sri Kanishka Platform_`;
+        const whatsappUrl = `https://api.whatsapp.com/send?phone=919441809692&text=${encodeURIComponent(whatsappMessage)}`;
+
         try {
-            const res = await api.post('/it-training/enquiry', form);
-            if (res.data.success) {
+            const res = await api.post('/it-training/enquiry', form, { timeout: 6000 });
+            if (res.data?.success) {
                 setSuccess('Success! Our counselor will call you within 24 hours.');
-
-                const message = `🎓 *NEW IT TRAINING APPLICATION*\n━━━━━━━━━━━━━━━━━━━━━━\n👤 *Name:* ${form.name}\n📧 *Email:* ${form.email}\n📞 *Phone:* ${form.phone}\n📚 *Course:* ${form.course}\n🎓 *Experience:* ${form.experience || 'Not Specified'}\n🎯 *Goals:* ${form.message || 'Not Specified'}\n━━━━━━━━━━━━━━━━━━━━━━\n_Sent securely from Sri Kanishka Platform_`;
-                const whatsappUrl = `https://api.whatsapp.com/send?phone=919441809692&text=${encodeURIComponent(message)}`;
-                window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-
-                setForm({
-                    name: user?.name || '',
-                    email: user?.email || '',
-                    phone: user?.phone || '',
-                    course: '',
-                    experience: '',
-                    message: ''
-                });
-
-                setTimeout(() => {
-                    if (onClose) onClose();
-                }, 3000);
             } else {
-                setError(res.data.message || 'Submission failed.');
+                setSuccess('Application received! Redirecting to WhatsApp counselor desk...');
             }
-        } catch (err) {
-            setError(err.response?.data?.message || 'Could not connect to server.');
+        } catch {
+            // Backend API may be offline in static/dev mode — still complete via WhatsApp desk
+            setSuccess('Application submitted! Opening WhatsApp to connect with our counselor.');
         } finally {
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+            setForm({
+                name: user?.name || '',
+                email: user?.email || '',
+                phone: user?.phone || '',
+                course: '',
+                experience: '',
+                preferredDate: '',
+                message: ''
+            });
             setLoading(false);
+            setTimeout(() => {
+                if (onClose) onClose();
+            }, 3000);
         }
     };
 
@@ -1128,14 +1135,28 @@ const EnrollmentForm = ({ onClose }) => {
                         </select>
                     </div>
                 </div>
-                <div className="space-y-1">
-                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-1">Experience Level</label>
-                    <select name="experience" value={form.experience} onChange={handleChange} className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all text-sm font-medium appearance-none">
-                        <option value="">Choose Level</option>
-                        <option value="Beginner">Student / New Graduate</option>
-                        <option value="Intermediate">1-3 Years Experience</option>
-                        <option value="Advanced">3+ Years Experience (Senior Role)</option>
-                    </select>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div className="space-y-1">
+                        <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-1">Experience Level</label>
+                        <select name="experience" value={form.experience} onChange={handleChange} className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all text-sm font-medium appearance-none">
+                            <option value="">Choose Level</option>
+                            <option value="Non-IT to IT Beginner">Non-IT to IT Beginner (Separate Batch)</option>
+                            <option value="Beginner">Student / New Graduate</option>
+                            <option value="Intermediate">1-3 Years Experience</option>
+                            <option value="Advanced">3+ Years Experience (Senior Role)</option>
+                        </select>
+                    </div>
+                    <div className="space-y-1">
+                        <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-1">Preferred Call Date</label>
+                        <input
+                            type="date"
+                            min={new Date().toISOString().split('T')[0]}
+                            name="preferredDate"
+                            value={form.preferredDate}
+                            onChange={handleChange}
+                            className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all text-sm font-medium"
+                        />
+                    </div>
                 </div>
                 <div className="space-y-1">
                     <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-1">Your Goals</label>
